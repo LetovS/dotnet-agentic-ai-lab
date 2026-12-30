@@ -42,6 +42,99 @@ Open Swagger UI at `https://localhost:5005/swagger`.
 
 Health check: `GET /api/health`.
 
+
+## Developer workstation setup
+
+The following setup is intended for Windows development machines.
+
+### PowerShell 7
+
+Install the current stable PowerShell 7 release with WinGet:
+
+```powershell
+winget install --id Microsoft.PowerShell --exact --source winget
+```
+
+Close and reopen Windows Terminal, then start PowerShell 7:
+
+```powershell
+pwsh
+$PSVersionTable
+```
+
+Verify that `PSEdition` is `Core` and `PSVersion` is `7.x`. Windows PowerShell 5.1 remains installed side by side; use `pwsh` to start PowerShell 7 and `powershell.exe` to start Windows PowerShell 5.1.
+
+### GitHub CLI
+
+Install GitHub CLI:
+
+```powershell
+winget install --id GitHub.cli --exact --source winget
+```
+
+Close and reopen the terminal, then verify the installation and authenticate:
+
+```powershell
+gh --version
+gh auth login
+```
+
+In the interactive prompts, select `GitHub.com`, `HTTPS`, and `Login with a web browser`. After browser authentication, configure Git to use GitHub CLI credentials and verify the session:
+
+```powershell
+gh auth setup-git
+gh auth status
+```
+
+Run this from the repository root to verify the remote repository:
+
+```powershell
+gh repo view --json nameWithOwner,url,isPrivate
+```
+
+The repository should be `dotnet-agentic-ai-lab` and `isPrivate` should be `true`.
+
+### PowerShell execution policy
+
+Inspect execution policies and their scopes:
+
+```powershell
+Get-ExecutionPolicy -List
+```
+
+For a trusted repository script blocked by the local execution policy, allow script execution **only in the current PowerShell process**:
+
+```powershell
+Set-ExecutionPolicy `
+    -Scope Process `
+    -ExecutionPolicy Bypass `
+    -Force
+```
+
+This setting is discarded when the PowerShell window is closed. Run the command again in a new session when needed.
+
+If a trusted script downloaded from the Internet is marked as blocked, unblock only that specific file:
+
+```powershell
+Unblock-File -Path .\scripts\github\Initialize-GitHubMetadata.ps1
+```
+
+`Unblock-File` removes the file's Internet zone marker; it does not change the execution policy. Use it only for files from sources you trust.
+
+Do not set `Unrestricted` or `Bypass` globally (`CurrentUser` or `LocalMachine`) just to run project scripts. If `MachinePolicy` or `UserPolicy` is configured by Group Policy, it takes precedence; follow your organization's policy.
+
+Preview GitHub metadata changes before applying them:
+
+```powershell
+.\scripts\github\Initialize-GitHubMetadata.ps1 -WhatIf
+```
+
+After reviewing the proposed changes, run the script without `-WhatIf`:
+
+```powershell
+.\scripts\github\Initialize-GitHubMetadata.ps1
+```
+
 ## Local AI infrastructure
 
 The inference host is a separate machine running Ollama. Do not hard-code local addresses in application logic. Keep non-secret settings in configuration and local credentials in ASP.NET Core User Secrets. Never commit credentials, private datasets, or model binaries.

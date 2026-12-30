@@ -34,6 +34,99 @@ Swagger UI: `https://localhost:5005/swagger`.
 
 Проверка API: `GET /api/health`.
 
+
+## Настройка рабочей станции
+
+Инструкция для рабочих машин под Windows.
+
+### PowerShell 7
+
+Установите PowerShell 7 через WinGet:
+
+```powershell
+winget install --id Microsoft.PowerShell --exact --source winget
+```
+
+Закройте и заново откройте Windows Terminal, затем запустите PowerShell 7:
+
+```powershell
+pwsh
+$PSVersionTable
+```
+
+Проверьте, что `PSEdition` равен `Core`, а `PSVersion` начинается с `7.`. Windows PowerShell 5.1 остаётся установленным параллельно: `pwsh` запускает PowerShell 7, а `powershell.exe` — Windows PowerShell 5.1.
+
+### GitHub CLI
+
+Установите GitHub CLI:
+
+```powershell
+winget install --id GitHub.cli --exact --source winget
+```
+
+Закройте и заново откройте терминал, затем выполните авторизацию:
+
+```powershell
+gh --version
+gh auth login
+```
+
+В мастере выберите `GitHub.com`, `HTTPS` и `Login with a web browser`. После входа в браузере настройте Git на использование учётных данных GitHub CLI и проверьте сессию:
+
+```powershell
+gh auth setup-git
+gh auth status
+```
+
+Из корня репозитория проверьте удалённый remote:
+
+```powershell
+gh repo view --json nameWithOwner,url,isPrivate
+```
+
+Ожидаемый репозиторий — `dotnet-agentic-ai-lab`, а `isPrivate` должен быть `true`.
+
+### Политика выполнения PowerShell
+
+Проверить текущие политики и области их действия:
+
+```powershell
+Get-ExecutionPolicy -List
+```
+
+Для доверенного скрипта, который блокируется локальной политикой, разрешите запуск **только в текущем процессе PowerShell**:
+
+```powershell
+Set-ExecutionPolicy `
+    -Scope Process `
+    -ExecutionPolicy Bypass `
+    -Force
+```
+
+Настройка действует только до закрытия окна PowerShell. В новом сеансе команду нужно выполнить заново.
+
+Если доверенный файл из интернета имеет метку блокировки, снимите её только с этого файла:
+
+```powershell
+Unblock-File -Path .\scripts\github\Initialize-GitHubMetadata.ps1
+```
+
+`Unblock-File` удаляет метку зоны Интернета, но не меняет Execution Policy. Используйте его только для файлов из доверенных источников.
+
+Не устанавливайте `Unrestricted` или `Bypass` глобально (`CurrentUser` или `LocalMachine`). Если `MachinePolicy` или `UserPolicy` заданы через Group Policy, они имеют приоритет; следуйте политикам организации.
+
+Предварительная проверка GitHub metadata:
+
+```powershell
+.\scripts\github\Initialize-GitHubMetadata.ps1 -WhatIf
+```
+
+Если план корректен, запустите скрипт без `-WhatIf`:
+
+```powershell
+.\scripts\github\Initialize-GitHubMetadata.ps1
+```
+
 ## Локальная AI-инфраструктура
 
 Inference Host — отдельный компьютер с Ollama. Интеграцию провайдера и конфигурацию моделей добавим отдельным этапом. Не добавлять в Git модели, частные датасеты, API-ключи и локальные секреты.
