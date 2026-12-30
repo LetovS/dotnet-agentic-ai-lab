@@ -21,12 +21,15 @@ public sealed class HealthEndpointTests : IClassFixture<WebApplicationFactory<Pr
     [Fact]
     public async Task GetHealth_ReturnsOkAndServiceInformation()
     {
-        var response = await _client.GetAsync("/api/health");
+        // Arrange
+        const string requestUri = "/api/health";
 
-        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
-
+        // Act
+        var response = await а_client.GetAsync(requestUri);
         var result = await response.Content.ReadFromJsonAsync<HealthResponse>();
 
+        // Assert
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         Assert.NotNull(result);
         Assert.Equal("ok", result.Status);
         Assert.Equal("AgenticAI.Api", result.Service);
@@ -35,10 +38,16 @@ public sealed class HealthEndpointTests : IClassFixture<WebApplicationFactory<Pr
     [Fact]
     public async Task GetSwaggerDocument_ReturnsOk()
     {
-        var response = await _client.GetAsync("/swagger/v1/swagger.json");
+        // Arrange
+        const string requestUri = "/swagger/v1/swagger.json";
 
+        // Act
+        var response = await _client.GetAsync(requestUri);
+        var content = await response.Content.ReadAsStringAsync();
+
+        // Assert
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
-        Assert.Contains("Agentic AI Lab API", await response.Content.ReadAsStringAsync());
+        Assert.Contains("Agentic AI Lab API", content);
     }
 
     private sealed record HealthResponse(string Status, string Service);

@@ -1,0 +1,53 @@
+name: Roadmap task
+description: Implement one planned roadmap substage.
+title: "[XX.X] Short task description"
+labels:
+  - "type: feature"
+body:
+  - type: input
+    id: roadmap_id
+    attributes:
+      label: Roadmap ID
+      description: Stable ID from ROADMAP.md, for example 01.1.
+      placeholder: "01.1"
+    validations:
+      required: true
+  - type: textarea
+    id: objective
+    attributes:
+      label: Objective
+      description: What outcome should this Issue deliver?
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: Describe included work and explicitly list exclusions.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Use verifiable checkboxes.
+      placeholder: |
+        - [ ] Expected behavior is implemented.
+        - [ ] Tests cover the behavior using AAA.
+        - [ ] Documentation is updated.
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: Test and verification plan
+      description: List automated tests and any required manual checks.
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies and notes
+      description: Related Issues, ADRs, external documentation, or constraints.
+    validations:
+      required: false

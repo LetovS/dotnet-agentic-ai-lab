@@ -1,0 +1,41 @@
+name: Research task
+description: Investigate a technology or architecture decision and record a conclusion.
+title: "[Research] Short topic"
+labels:
+  - "type: research"
+body:
+  - type: input
+    id: roadmap_id
+    attributes:
+      label: Roadmap ID
+      placeholder: "04.1"
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Research question
+      description: What decision or uncertainty should this research resolve?
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context and constraints
+      description: Current architecture, hardware, runtime, and relevant limitations.
+    validations:
+      required: true
+  - type: textarea
+    id: investigation
+    attributes:
+      label: Investigation plan
+      description: Technologies, alternatives, documentation, and experiments to compare.
+    validations:
+      required: true
+  - type: textarea
+    id: deliverable
+    attributes:
+      label: Expected deliverable
+      description: For example, a comparison table, benchmark, prototype, or ADR.
+    validations:
+      required: true

@@ -4,7 +4,7 @@
 
 ## Текущее состояние
 
-- ASP.NET Core Web API на .NET 9.
+- ASP.NET Core Web API на .NET 9 (временно).
 - Классический Swagger UI на Swashbuckle.AspNetCore.
 - Health endpoint для smoke-тестов.
 - Интеграционные тесты API и Swagger-документа.
@@ -12,7 +12,7 @@
 
 ## Технологический стек
 
-- .NET 9
+- .NET 9 (temporary; migration to .NET 10 LTS is tracked in ROADMAP.md)
 - ASP.NET Core Web API
 - Swashbuckle.AspNetCore
 - xUnit v3
@@ -20,7 +20,7 @@
 
 ## Запуск
 
-Требуется .NET 9 SDK.
+Требуется .NET 9 SDK (temporary).
 
 ```powershell
 dotnet --info
@@ -42,7 +42,7 @@ Inference Host — отдельный компьютер с Ollama. Интегр
 
 - `main` — стабильные контрольные точки.
 - `develop` — интеграционная ветка разработки.
-- `feature/*` — отдельные задачи.
+- `feat/*` — отдельные задачи.
 
 ## CI
 
@@ -56,3 +56,10 @@ GitHub Actions выполняет restore, build и test при push и Pull Req
 4. Выделение конфигурации Ollama и `IChatClient`.
 5. Тестирование контрактов и обработки ошибок.
 6. Начало реализации AI Agents и Workflows.
+
+
+## Roadmap и правила разработки
+
+- [ROADMAP.md](ROADMAP.md) — подробная дорожная карта (EN).
+- [ROADMAP.ru.md](ROADMAP.ru.md) — краткая русская версия.
+- [CONTRIBUTING.md](CONTRIBUTING.md) — Issues, Pull Requests, Conventional Commits, AAA и правила разработки (EN).

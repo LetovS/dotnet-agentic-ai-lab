@@ -1,0 +1,54 @@
+name: PR title
+
+on:
+  pull_request:
+    types:
+      - opened
+      - edited
+      - reopened
+      - synchronize
+
+permissions:
+  pull-requests: read
+
+jobs:
+  validate-title:
+    name: Validate Conventional Commit title
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate PR title
+        uses: amannn/action-semantic-pull-request@v6.1.5
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          types: |
+            feat
+            fix
+            refactor
+            perf
+            test
+            docs
+            ci
+            build
+            chore
+            revert
+          scopes: |
+            api
+            chat
+            ollama
+            llm
+            support
+            structured-output
+            tools
+            agents
+            workflows
+            hitl
+            rag
+            knowledge
+            evaluation
+            infra
+            tests
+            docs
+            ci
+            repo
+          requireScope: true
