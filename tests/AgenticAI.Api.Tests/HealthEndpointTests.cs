@@ -1,0 +1,45 @@
+using System.Net;
+using System.Net.Http.Json;
+using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.AspNetCore.Hosting;
+using Xunit;
+
+namespace AgenticAI.Api.Tests;
+
+public sealed class HealthEndpointTests : IClassFixture<WebApplicationFactory<Program>>
+{
+    private readonly HttpClient _client;
+
+    public HealthEndpointTests(WebApplicationFactory<Program> factory)
+    {
+        var developmentFactory = factory.WithWebHostBuilder(builder =>
+            builder.UseEnvironment("Development"));
+
+        _client = developmentFactory.CreateClient();
+    }
+
+    [Fact]
+    public async Task GetHealth_ReturnsOkAndServiceInformation()
+    {
+        var response = await _client.GetAsync("/api/health");
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+
+        var result = await response.Content.ReadFromJsonAsync<HealthResponse>();
+
+        Assert.NotNull(result);
+        Assert.Equal("ok", result.Status);
+        Assert.Equal("AgenticAI.Api", result.Service);
+    }
+
+    [Fact]
+    public async Task GetSwaggerDocument_ReturnsOk()
+    {
+        var response = await _client.GetAsync("/swagger/v1/swagger.json");
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.Contains("Agentic AI Lab API", await response.Content.ReadAsStringAsync());
+    }
+
+    private sealed record HealthResponse(string Status, string Service);
+}
