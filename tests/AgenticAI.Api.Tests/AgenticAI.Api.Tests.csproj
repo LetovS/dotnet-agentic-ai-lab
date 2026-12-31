@@ -9,8 +9,7 @@
 
         <OutputType>Exe</OutputType>
 
-        <TestingPlatformDotnetTestSupport
-          Condition="$([MSBuild]::VersionLessThan('$(NETCoreSdkVersion)', '10.0.100'))">
+        <TestingPlatformDotnetTestSupport Condition="$([MSBuild]::VersionLessThan('$(NETCoreSdkVersion)', '10.0.100'))">
             true
         </TestingPlatformDotnetTestSupport>
     </PropertyGroup>
