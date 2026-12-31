@@ -1,3 +1,4 @@
+
 name: CI
 
 on:
@@ -5,10 +6,12 @@ on:
     branches:
       - main
       - develop
+
   pull_request:
     branches:
       - main
       - develop
+
   workflow_dispatch:
 
 permissions:
@@ -23,17 +26,34 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      # Temporary SDK target. Update to 10.0.x together with the .NET 10 migration (Roadmap 00.5).
+      # Install both SDKs:
+      # .NET 9 for the current target framework and runtime.
+      # .NET 10 for the native Microsoft Testing Platform runner.
       - name: Setup .NET
         uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: 9.0.x
+          dotnet-version: |
+            9.0.x
+            10.0.x
+
+      - name: Show SDK information
+        run: |
+          dotnet --version
+          dotnet --list-sdks
 
       - name: Restore
         run: dotnet restore AgenticAI.sln
 
       - name: Build
-        run: dotnet build AgenticAI.sln --configuration Release --no-restore
+        run: >
+          dotnet build AgenticAI.sln
+          --configuration Release
+          --no-restore
 
       - name: Test
-        run: dotnet test AgenticAI.sln --configuration Release --no-build --no-restore
+        run: >
+            dotnet test
+            --solution AgenticAI.sln
+            --configuration Release
+            --no-build
+            --no-restore
