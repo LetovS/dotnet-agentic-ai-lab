@@ -1,3 +1,4 @@
+using AgenticAI.Api.Application.Chat;
 using AgenticAI.Api.DI;
 
 using Microsoft.OpenApi.Models;
@@ -10,6 +11,8 @@ builder.Services.AddEndpointsApiExplorer();
 
 builder.Services.AddAiOptions()
     .AddOllamaChatClient();
+
+builder.Services.AddScoped<IChatService, ChatService>();
 
 builder.Services.AddSwaggerGen(options =>
 {
