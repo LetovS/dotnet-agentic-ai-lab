@@ -25,8 +25,8 @@ public sealed class HealthEndpointTests : IClassFixture<WebApplicationFactory<Pr
         const string requestUri = "/api/health";
 
         // Act
-        var response = await а_client.GetAsync(requestUri);
-        var result = await response.Content.ReadFromJsonAsync<HealthResponse>();
+        var response = await _client.GetAsync(requestUri, TestContext.Current.CancellationToken);
+        var result = await response.Content.ReadFromJsonAsync<HealthResponse>(TestContext.Current.CancellationToken);
 
         // Assert
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
@@ -42,8 +42,8 @@ public sealed class HealthEndpointTests : IClassFixture<WebApplicationFactory<Pr
         const string requestUri = "/swagger/v1/swagger.json";
 
         // Act
-        var response = await _client.GetAsync(requestUri);
-        var content = await response.Content.ReadAsStringAsync();
+        var response = await _client.GetAsync(requestUri, TestContext.Current.CancellationToken);
+        var content = await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken);
 
         // Assert
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
