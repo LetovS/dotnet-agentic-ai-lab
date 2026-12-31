@@ -8,7 +8,7 @@ A .NET laboratory for building local LLM applications, AI agents, intelligent wo
 - Classic Swagger UI powered by Swashbuckle.AspNetCore.
 - Health endpoint and initial API integration tests.
 - Ollama inference on a separate PC; `qwen2.5:3b` has been verified in CPU-only mode.
-- The original PoC successfully connected through `IChatClient` and `OllamaApiClient`; migration into this repository is tracked in the roadmap.
+- `IChatClient` is registered through `OllamaSharp` (`OllamaApiClient`); the Ollama endpoint and model are loaded from `AI:Ollama` configuration and validated at startup.
 
 > **Framework support:** .NET 9 reached end of support on November 10, 2026. The project must move to .NET 10 LTS before it becomes a long-lived or public portfolio artifact. The migration is tracked as Roadmap `00.5`.
 
@@ -21,8 +21,8 @@ A .NET laboratory for building local LLM applications, AI agents, intelligent wo
 ## Technology
 
 - ASP.NET Core Web API
-- Microsoft.Extensions.AI / `IChatClient` (planned migration from PoC)
-- Ollama / OllamaSharp (planned migration from PoC)
+- Microsoft.Extensions.AI / `IChatClient`
+- Ollama / OllamaSharp
 - Swashbuckle.AspNetCore
 - xUnit v3
 - GitHub Actions
@@ -137,7 +137,27 @@ After reviewing the proposed changes, run the script without `-WhatIf`:
 
 ## Local AI infrastructure
 
-The inference host is a separate machine running Ollama. Do not hard-code local addresses in application logic. Keep non-secret settings in configuration and local credentials in ASP.NET Core User Secrets. Never commit credentials, private datasets, or model binaries.
+The inference host may be a separate machine running Ollama. Provider settings live under `AI:Ollama` in `appsettings.json`:
+
+```json
+{
+  "AI": {
+    "Ollama": {
+      "Endpoint": "http://127.0.0.1:11434",
+      "Model": "qwen2.5:3b"
+    }
+  }
+}
+```
+
+Override machine-specific values with environment variables when the API and Ollama run on different computers:
+
+```powershell
+$env:AI__Ollama__Endpoint = "http://<inference-host>:11434"
+$env:AI__Ollama__Model = "qwen2.5:3b"
+```
+
+The endpoint must be an absolute HTTP or HTTPS URL; configuration is validated at application startup. Do not hard-code machine-specific addresses in application logic. Keep credentials in ASP.NET Core User Secrets and never commit credentials, private datasets, or model binaries.
 
 ## Branches
 

@@ -38,7 +38,7 @@ The project is educational and portfolio-oriented. It is API-first, uses local O
 | API documentation | Classic Swagger UI via Swashbuckle |
 | Tests | xUnit v3; AAA is the required test structure |
 | Local inference | Ollama on a separate PC; `qwen2.5:3b` verified in CPU-only mode |
-| AI abstraction | PoC successfully used `IChatClient` with `OllamaApiClient`; migration into this repository is pending |
+| AI abstraction | `IChatClient` is registered through `OllamaSharp`; endpoint and model are loaded from validated `AI:Ollama` configuration |
 | Coding style | `.editorconfig`: no primary constructors, private `_camelCase` fields, uppercase constants |
 | Secrets | Local credentials belong in ASP.NET Core User Secrets; never commit secrets |
 | Branches | `main` for stable milestones, `develop` for integration |
@@ -64,7 +64,7 @@ The project is educational and portfolio-oriented. It is API-first, uses local O
 
 **Goal:** understand and implement the application-to-model boundary before introducing agent orchestration.
 
-- [ ] **01.1 — Ollama provider integration**: register `IChatClient` using `OllamaSharp`; move endpoint and model selection into configuration.
+- [ ] **01.1 — Ollama provider integration**: register `IChatClient` using `OllamaSharp`; load endpoint and model from validated `AI:Ollama` configuration; automated registration and validation tests are implemented, pending local build/test verification.
 - [ ] **01.2 — Chat API contract**: define request/response DTOs and implement the first chat endpoint.
 - [ ] **01.3 — Conversation messages**: support system, user, and assistant roles; define how conversation history is passed and bounded.
 - [ ] **01.4 — Generation options**: configure temperature, context length, output token limit, and other supported parameters without leaking provider details into controllers.
