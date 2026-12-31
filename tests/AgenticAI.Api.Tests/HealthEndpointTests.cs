@@ -25,7 +25,7 @@ public sealed class HealthEndpointTests : IClassFixture<WebApplicationFactory<Pr
         const string requestUri = "/api/health";
 
         // Act
-        var response = await а_client.GetAsync(requestUri);
+        var response = await _client.GetAsync(requestUri);
         var result = await response.Content.ReadFromJsonAsync<HealthResponse>();
 
         // Assert
