@@ -7,7 +7,9 @@ A .NET laboratory for building local LLM applications, AI agents, intelligent wo
 - ASP.NET Core Web API, currently targeting `net9.0` as a temporary compatibility baseline for the current IDE/tooling baseline.
 - Classic Swagger UI powered by Swashbuckle.AspNetCore.
 - `POST /api/chat` accepts one user message and returns the generated text through `IChatService` and the provider-independent `IChatClient` abstraction.
-- ASP.NET Core `[ApiController]` validation rejects empty or whitespace-only messages with HTTP 400.
+- `POST /api/chat/conversation` accepts an ordered message history with `system`, `user`, and `assistant` roles; the API is stateless and preserves the supplied order.
+- ASP.NET Core `[ApiController]` validation rejects invalid messages and conversation histories with HTTP 400.
+- Live single-message and multi-turn requests have been verified with `qwen2.5:3b`; the observed output quality varies.
 - Unit and API integration tests cover DTO validation, `ChatService`, the HTTP contract, and Swagger. Tests use `FakeChatClient` and do not require a running Ollama instance.
 - Ollama inference is hosted on a separate PC; `qwen2.5:3b` has been verified in CPU-only mode.
 - `IChatClient` is registered through `OllamaSharp` (`OllamaApiClient`); the Ollama endpoint and model are loaded from `AI:Ollama` configuration and validated at startup.
@@ -46,7 +48,7 @@ Health check: `GET /api/health`.
 
 ## Chat API
 
-The first synchronous chat endpoint is available at `POST /api/chat`.
+The non-streaming single-message endpoint is available at `POST /api/chat`. It remains backward compatible with stage 01.2.
 
 ### Request
 
@@ -80,6 +82,53 @@ Invoke-RestMethod `
 
 Automated unit and integration tests replace `IChatClient` with `FakeChatClient`; they validate application and HTTP behavior without starting Ollama. A live provider smoke test requires the configured Ollama endpoint and model to be reachable. Standardized provider-failure handling is tracked separately in Roadmap `01.6`.
 
+
+### Conversation API (01.3) — `POST /api/chat/conversation`
+
+Send the entire relevant history in order, followed by the current user message:
+
+```json
+{
+  "messages": [
+    { "role": "system", "content": "Answer briefly in English." },
+    { "role": "user", "content": "My favorite language is C#." },
+    { "role": "assistant", "content": "C# is a great language." },
+    { "role": "user", "content": "What is my favorite language?" }
+  ]
+}
+```
+
+Illustrative successful response (`200 OK`):
+
+```json
+{
+  "response": "Your favorite language is C#."
+}
+```
+
+| Contract rule | Requirement |
+|---|---|
+| `messages` | Required; 1–20 non-null messages |
+| `role` | Exact lowercase `system`, `user`, or `assistant` |
+| `content` | Required, non-whitespace; at most 4,000 UTF-16 code units per message |
+| Total content length | At most 8,000 UTF-16 code units |
+| System message | Optional; at most one, in the first position |
+| Final message | Must have the `user` role |
+
+Invalid requests return `400 Bad Request` with `ValidationProblemDetails` before the provider is invoked. Strict alternation of user/assistant messages is not required by the API. These fixed character-based limits are educational API rules, not a token budget or a guarantee that the model context window will fit the input.
+
+**Design decisions:**
+
+- The API is stateless: the caller supplies the history, including any previous assistant responses. No conversation ID, server-side history, or persistent memory is implemented.
+- Message order carries semantic meaning. The API validates it and preserves it rather than silently rearranging or repairing the history.
+- `ConversationMessageDto` maps to the application `ConversationMessage`/`ConversationRole`, which maps to `Microsoft.Extensions.AI.ChatMessage`/`ChatRole`. Both endpoints use the same service implementation and return `ChatResponseDto`.
+- The entire history is forwarded in one `IChatClient.GetResponseAsync` call, with cancellation propagated. Tool calling is deferred to Stage 03.
+- Client-provided system instructions and synthetic assistant messages are supported for laboratory experiments, not trusted as server authorization or evidence of earlier model output. In a production agent, the server should control privileged instructions, trusted context, and tool permissions.
+- Context augmentation can improve answers without retraining the model; it does not guarantee factual accuracy or persist knowledge between requests. The live RAG explanation experiment is a qualitative observation, not an automated evaluation or a RAG implementation.
+
+### Testing conventions
+
+Use AAA (Arrange–Act–Assert). Keep simple theories with up to five short cases as `InlineData`. Move bulky or complex cases into feature-specific `TestData` classes using typed `TheoryData` and `ClassData` (for example, `TestData/Chat/InvalidConversationRequestData.cs`). Use `MemberData` where a member is a better fit for generated data. Keep inputs explicit and deterministic. Automated tests use `FakeChatClient`; live model quality is a separate evaluation concern.
 
 ## Developer workstation setup
 
@@ -201,7 +250,7 @@ The endpoint must be an absolute HTTP or HTTPS URL; configuration is validated a
 
 - `main` — stable milestones.
 - `develop` — integration branch.
-- `feat/*`, `fix/*`, `docs/*`, etc. — short-lived work branches.
+- `feat/*`, `fix/*`, `docs/*`, etc. — short-lived work branches, linked to the corresponding Issue where applicable (`gh issue develop <issue> --base develop --name <branch> --checkout`). Merge feature PRs into `develop`; close the Issue manually when the PR targets a non-default branch.
 
 ## CI
 
