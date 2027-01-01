@@ -27,8 +27,11 @@ public sealed class ChatController : ControllerBase
         [FromBody] ChatRequestDto request,
         CancellationToken cancellationToken)
     {
+        var options = MapOptions(request.Options);
+
         var response = await _chatService.GetResponseAsync(
             request.Message,
+            options,
             cancellationToken);
 
         return Ok(new ChatResponseDto
@@ -52,8 +55,11 @@ public sealed class ChatController : ControllerBase
             .Select(MapMessage)
             .ToArray();
 
+        var options = MapOptions(request.Options);
+
         var response = await _chatService.GetConversationResponseAsync(
             messages,
+            options,
             cancellationToken);
 
         return Ok(new ChatResponseDto
@@ -78,5 +84,23 @@ public sealed class ChatController : ControllerBase
         };
 
         return new ConversationMessage(role, message.Content);
+    }
+
+    private static GenerationOptions? MapOptions(
+        GenerationOptionsDto? options)
+    {
+        if (options is null)
+        {
+            return null;
+        }
+
+        return new GenerationOptions
+        {
+            Temperature = options.Temperature,
+            TopP = options.TopP,
+            TopK = options.TopK,
+            MaxOutputTokens = options.MaxOutputTokens,
+            Seed = options.Seed
+        };
     }
 }
