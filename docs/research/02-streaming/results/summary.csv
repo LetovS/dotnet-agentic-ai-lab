@@ -1,0 +1,4 @@
+series,pairs,buffered_mean_ms,streaming_mean_ms,first_chunk_mean_ms,first_chunk_min_ms,first_chunk_max_ms,first_text_ratio,first_text_reduction_pct,total_time_change_pct,mean_first_text_gain_ms,mean_total_time_delta_ms,buffered_headers_mean_ms,streaming_headers_mean_ms,gap_count,gap_mean_ms,gap_median_ms,gap_p95_ms,gap_min_ms,gap_max_ms,gaps_above_100_ms,last_chunk_to_completed_mean_ms,completed_to_eof_mean_ms
+pilot,1,12141.305,12031.215,99.855,99.855,99.855,121.589355,99.17756,-0.906739,12041.45,-110.09,12133.27,98.725,194,61.170036,60.7765,65.15635,58.338,70.47,0,62.626,1.747
+chat,4,12036.684,12349.0325,98.02375,89.474,114.336,122.793547,99.185625,2.594971,11938.66025,312.3485,12034.1035,97.187,776,62.820124,61.503,70.02225,57.36,105.958,1,61.788,2.11675
+conversation,4,11365.18775,12225.249,102.4365,89.337,126.018,110.948615,99.098682,7.567506,11262.75125,860.06125,11355.2245,101.36375,720,66.981296,64.542,84.9516,36.486,161.246,8,64.032,2.14725

@@ -1,0 +1,2474 @@
+{
+  "schemaVersion": 1,
+  "experiment": "streaming-vs-buffered",
+  "startedAtUtc": "2027-01-01T19:07:50.3782099+00:00",
+  "finishedAtUtc": "2027-01-01T19:08:38.8382571+00:00",
+  "baseUrl": "https://localhost:5005",
+  "scenario": "chat",
+  "modelLabel": "qwen2.5:3b",
+  "contextLengthLabel": 4096,
+  "gitCommit": "42e0849",
+  "scriptSha256": "E48226F8FD970F9D87EAA8F356AF54A29A2F970BE362C9BE0A95BF64652887A4",
+  "powerShellVersion": "7.6.11",
+  "dotNetRuntime": ".NET 10.0.16",
+  "pairs": 1,
+  "warmupPolicy": "Identical endpoint, prompt and options before every measured request; warmups excluded from summary.",
+  "payload": {
+    "message": "Explain how Retrieval-Augmented Generation works in an enterprise document management system.\nCover document indexing, retrieval, generation and one limitation.\nAnswer in four concise numbered points, in English. No introduction or conclusion.",
+    "options": {
+      "temperature": 0,
+      "topP": 0.9,
+      "topK": 40,
+      "maxOutputTokens": 256,
+      "seed": 42
+    }
+  },
+  "runs": [
+    {
+      "pair": 1,
+      "phase": "warmup",
+      "mode": "buffered",
+      "endpoint": "https://localhost:5005/api/chat",
+      "startedAtUtc": "2027-01-01T19:07:50.4370945+00:00",
+      "success": true,
+      "statusCode": 200,
+      "httpVersion": "1.1",
+      "headersMs": 11955.067,
+      "firstChunkMs": null,
+      "firstTextMs": 11986.145,
+      "lastChunkMs": null,
+      "completedMs": null,
+      "totalMs": 11986.145,
+      "chunkCount": null,
+      "responseChars": 790,
+      "responseSha256": "91C7844D2F61700A278BB929991B9F968DCDEF4D88AD5584F297DA112A8A1116",
+      "response": "1. Document indexing involves the system automatically extracting metadata and keywords from documents to create an index, which allows for efficient searching and retrieval.\n2. Retrieval utilizes the indexed metadata to quickly find relevant documents based on user queries, enhancing productivity by reducing the time spent searching through documents.\n3. Generation refers to the system's ability to create new documents or summaries based on the content of existing documents, aiding in document creation and compliance with regulations.\n4. One limitation is the potential for errors in the indexing process, which can lead to documents being incorrectly categorized or not found when users search for them. This requires ongoing maintenance and updates to the index to ensure accuracy.",
+      "chunks": [],
+      "error": null
+    },
+    {
+      "pair": 1,
+      "phase": "measurement",
+      "mode": "buffered",
+      "endpoint": "https://localhost:5005/api/chat",
+      "startedAtUtc": "2027-01-01T19:08:02.4698831+00:00",
+      "success": true,
+      "statusCode": 200,
+      "httpVersion": "1.1",
+      "headersMs": 12133.27,
+      "firstChunkMs": null,
+      "firstTextMs": 12141.305,
+      "lastChunkMs": null,
+      "completedMs": null,
+      "totalMs": 12141.305,
+      "chunkCount": null,
+      "responseChars": 1087,
+      "responseSha256": "27125EA2EA027603C8F46D458DAFDEB2B64C9ED8360ADCC45E6FD102DAC31559",
+      "response": "1. Document indexing involves creating a structured database of documents, where each document is assigned metadata such as title, author, date, and keywords. This metadata is used to facilitate efficient retrieval.\n2. Retrieval is the process of finding relevant documents within the indexed database. Retrieval-Augmented Generation (RAG) enhances this process by integrating a query into the retrieval system, which then uses the query to generate a more precise set of documents to retrieve.\n3. Generation in this context refers to the creation of a summary or summary-like document that incorporates elements from the retrieved documents, tailored to the user's query or context. This can help in summarizing complex or lengthy documents, making them more accessible.\n4. One limitation of RAG in enterprise document management systems is the potential for generating documents that are not entirely accurate or relevant, especially if the initial query is ambiguous or poorly formed. This can lead to misleading or irrelevant results, necessitating careful user input and validation.",
+      "chunks": [],
+      "error": null
+    },
+    {
+      "pair": 1,
+      "phase": "warmup",
+      "mode": "streaming",
+      "endpoint": "https://localhost:5005/api/chat/stream",
+      "startedAtUtc": "2027-01-01T19:08:14.6196128+00:00",
+      "success": true,
+      "statusCode": 200,
+      "httpVersion": "1.1",
+      "headersMs": 113.472,
+      "firstChunkMs": 142.11,
+      "firstTextMs": 142.11,
+      "lastChunkMs": 12099.965,
+      "completedMs": 12161.561,
+      "totalMs": 12164.779,
+      "chunkCount": 195,
+      "responseChars": 1087,
+      "responseSha256": "27125EA2EA027603C8F46D458DAFDEB2B64C9ED8360ADCC45E6FD102DAC31559",
+      "response": "1. Document indexing involves creating a structured database of documents, where each document is assigned metadata such as title, author, date, and keywords. This metadata is used to facilitate efficient retrieval.\n2. Retrieval is the process of finding relevant documents within the indexed database. Retrieval-Augmented Generation (RAG) enhances this process by integrating a query into the retrieval system, which then uses the query to generate a more precise set of documents to retrieve.\n3. Generation in this context refers to the creation of a summary or summary-like document that incorporates elements from the retrieved documents, tailored to the user's query or context. This can help in summarizing complex or lengthy documents, making them more accessible.\n4. One limitation of RAG in enterprise document management systems is the potential for generating documents that are not entirely accurate or relevant, especially if the initial query is ambiguous or poorly formed. This can lead to misleading or irrelevant results, necessitating careful user input and validation.",
+      "chunks": [
+        {
+          "index": 1,
+          "elapsedMs": 142.11,
+          "gapMs": null,
+          "text": "1"
+        },
+        {
+          "index": 2,
+          "elapsedMs": 177.358,
+          "gapMs": 35.248,
+          "text": "."
+        },
+        {
+          "index": 3,
+          "elapsedMs": 236.437,
+          "gapMs": 59.079,
+          "text": " Document"
+        },
+        {
+          "index": 4,
+          "elapsedMs": 300.526,
+          "gapMs": 64.089,
+          "text": " indexing"
+        },
+        {
+          "index": 5,
+          "elapsedMs": 366.9,
+          "gapMs": 66.374,
+          "text": " involves"
+        },
+        {
+          "index": 6,
+          "elapsedMs": 436.073,
+          "gapMs": 69.173,
+          "text": " creating"
+        },
+        {
+          "index": 7,
+          "elapsedMs": 503.79,
+          "gapMs": 67.717,
+          "text": " a"
+        },
+        {
+          "index": 8,
+          "elapsedMs": 572.537,
+          "gapMs": 68.747,
+          "text": " structured"
+        },
+        {
+          "index": 9,
+          "elapsedMs": 637.481,
+          "gapMs": 64.944,
+          "text": " database"
+        },
+        {
+          "index": 10,
+          "elapsedMs": 704.624,
+          "gapMs": 67.143,
+          "text": " of"
+        },
+        {
+          "index": 11,
+          "elapsedMs": 769.77,
+          "gapMs": 65.146,
+          "text": " documents"
+        },
+        {
+          "index": 12,
+          "elapsedMs": 829.258,
+          "gapMs": 59.488,
+          "text": ","
+        },
+        {
+          "index": 13,
+          "elapsedMs": 891.285,
+          "gapMs": 62.027,
+          "text": " where"
+        },
+        {
+          "index": 14,
+          "elapsedMs": 953.698,
+          "gapMs": 62.413,
+          "text": " each"
+        },
+        {
+          "index": 15,
+          "elapsedMs": 1018.316,
+          "gapMs": 64.618,
+          "text": " document"
+        },
+        {
+          "index": 16,
+          "elapsedMs": 1082.81,
+          "gapMs": 64.494,
+          "text": " is"
+        },
+        {
+          "index": 17,
+          "elapsedMs": 1149.232,
+          "gapMs": 66.422,
+          "text": " assigned"
+        },
+        {
+          "index": 18,
+          "elapsedMs": 1213.056,
+          "gapMs": 63.824,
+          "text": " metadata"
+        },
+        {
+          "index": 19,
+          "elapsedMs": 1273.733,
+          "gapMs": 60.677,
+          "text": " such"
+        },
+        {
+          "index": 20,
+          "elapsedMs": 1338.345,
+          "gapMs": 64.612,
+          "text": " as"
+        },
+        {
+          "index": 21,
+          "elapsedMs": 1401.95,
+          "gapMs": 63.605,
+          "text": " title"
+        },
+        {
+          "index": 22,
+          "elapsedMs": 1465.146,
+          "gapMs": 63.196,
+          "text": ","
+        },
+        {
+          "index": 23,
+          "elapsedMs": 1528.228,
+          "gapMs": 63.082,
+          "text": " author"
+        },
+        {
+          "index": 24,
+          "elapsedMs": 1592.204,
+          "gapMs": 63.976,
+          "text": ","
+        },
+        {
+          "index": 25,
+          "elapsedMs": 1654.575,
+          "gapMs": 62.371,
+          "text": " date"
+        },
+        {
+          "index": 26,
+          "elapsedMs": 1719.551,
+          "gapMs": 64.976,
+          "text": ","
+        },
+        {
+          "index": 27,
+          "elapsedMs": 1785.15,
+          "gapMs": 65.599,
+          "text": " and"
+        },
+        {
+          "index": 28,
+          "elapsedMs": 1849.306,
+          "gapMs": 64.156,
+          "text": " keywords"
+        },
+        {
+          "index": 29,
+          "elapsedMs": 1912.55,
+          "gapMs": 63.244,
+          "text": "."
+        },
+        {
+          "index": 30,
+          "elapsedMs": 1976.43,
+          "gapMs": 63.88,
+          "text": " This"
+        },
+        {
+          "index": 31,
+          "elapsedMs": 2040.009,
+          "gapMs": 63.579,
+          "text": " metadata"
+        },
+        {
+          "index": 32,
+          "elapsedMs": 2103.381,
+          "gapMs": 63.372,
+          "text": " is"
+        },
+        {
+          "index": 33,
+          "elapsedMs": 2164.829,
+          "gapMs": 61.448,
+          "text": " used"
+        },
+        {
+          "index": 34,
+          "elapsedMs": 2226.686,
+          "gapMs": 61.857,
+          "text": " to"
+        },
+        {
+          "index": 35,
+          "elapsedMs": 2287.435,
+          "gapMs": 60.749,
+          "text": " facilitate"
+        },
+        {
+          "index": 36,
+          "elapsedMs": 2351.52,
+          "gapMs": 64.085,
+          "text": " efficient"
+        },
+        {
+          "index": 37,
+          "elapsedMs": 2415.786,
+          "gapMs": 64.266,
+          "text": " retrieval"
+        },
+        {
+          "index": 38,
+          "elapsedMs": 2478.92,
+          "gapMs": 63.134,
+          "text": ".\n"
+        },
+        {
+          "index": 39,
+          "elapsedMs": 2541.832,
+          "gapMs": 62.912,
+          "text": "2"
+        },
+        {
+          "index": 40,
+          "elapsedMs": 2602.687,
+          "gapMs": 60.855,
+          "text": "."
+        },
+        {
+          "index": 41,
+          "elapsedMs": 2666.253,
+          "gapMs": 63.566,
+          "text": " Retrie"
+        },
+        {
+          "index": 42,
+          "elapsedMs": 2725.408,
+          "gapMs": 59.155,
+          "text": "val"
+        },
+        {
+          "index": 43,
+          "elapsedMs": 2785.034,
+          "gapMs": 59.626,
+          "text": " is"
+        },
+        {
+          "index": 44,
+          "elapsedMs": 2850.37,
+          "gapMs": 65.336,
+          "text": " the"
+        },
+        {
+          "index": 45,
+          "elapsedMs": 2911.031,
+          "gapMs": 60.661,
+          "text": " process"
+        },
+        {
+          "index": 46,
+          "elapsedMs": 2974.34,
+          "gapMs": 63.309,
+          "text": " of"
+        },
+        {
+          "index": 47,
+          "elapsedMs": 3035.422,
+          "gapMs": 61.082,
+          "text": " finding"
+        },
+        {
+          "index": 48,
+          "elapsedMs": 3096.72,
+          "gapMs": 61.298,
+          "text": " relevant"
+        },
+        {
+          "index": 49,
+          "elapsedMs": 3157.288,
+          "gapMs": 60.568,
+          "text": " documents"
+        },
+        {
+          "index": 50,
+          "elapsedMs": 3222.642,
+          "gapMs": 65.354,
+          "text": " within"
+        },
+        {
+          "index": 51,
+          "elapsedMs": 3286.501,
+          "gapMs": 63.859,
+          "text": " the"
+        },
+        {
+          "index": 52,
+          "elapsedMs": 3349.57,
+          "gapMs": 63.069,
+          "text": " indexed"
+        },
+        {
+          "index": 53,
+          "elapsedMs": 3410.936,
+          "gapMs": 61.366,
+          "text": " database"
+        },
+        {
+          "index": 54,
+          "elapsedMs": 3471.291,
+          "gapMs": 60.355,
+          "text": "."
+        },
+        {
+          "index": 55,
+          "elapsedMs": 3530.787,
+          "gapMs": 59.496,
+          "text": " Retrie"
+        },
+        {
+          "index": 56,
+          "elapsedMs": 3592.184,
+          "gapMs": 61.397,
+          "text": "val"
+        },
+        {
+          "index": 57,
+          "elapsedMs": 3653.155,
+          "gapMs": 60.971,
+          "text": "-Aug"
+        },
+        {
+          "index": 58,
+          "elapsedMs": 3714.752,
+          "gapMs": 61.597,
+          "text": "mented"
+        },
+        {
+          "index": 59,
+          "elapsedMs": 3776.628,
+          "gapMs": 61.876,
+          "text": " Generation"
+        },
+        {
+          "index": 60,
+          "elapsedMs": 3837.636,
+          "gapMs": 61.008,
+          "text": " ("
+        },
+        {
+          "index": 61,
+          "elapsedMs": 3897.887,
+          "gapMs": 60.251,
+          "text": "R"
+        },
+        {
+          "index": 62,
+          "elapsedMs": 3960.259,
+          "gapMs": 62.372,
+          "text": "AG"
+        },
+        {
+          "index": 63,
+          "elapsedMs": 4023.363,
+          "gapMs": 63.104,
+          "text": ")"
+        },
+        {
+          "index": 64,
+          "elapsedMs": 4085.432,
+          "gapMs": 62.069,
+          "text": " enhances"
+        },
+        {
+          "index": 65,
+          "elapsedMs": 4147.487,
+          "gapMs": 62.055,
+          "text": " this"
+        },
+        {
+          "index": 66,
+          "elapsedMs": 4209.356,
+          "gapMs": 61.869,
+          "text": " process"
+        },
+        {
+          "index": 67,
+          "elapsedMs": 4273.376,
+          "gapMs": 64.02,
+          "text": " by"
+        },
+        {
+          "index": 68,
+          "elapsedMs": 4338.032,
+          "gapMs": 64.656,
+          "text": " integrating"
+        },
+        {
+          "index": 69,
+          "elapsedMs": 4400.974,
+          "gapMs": 62.942,
+          "text": " a"
+        },
+        {
+          "index": 70,
+          "elapsedMs": 4464.046,
+          "gapMs": 63.072,
+          "text": " query"
+        },
+        {
+          "index": 71,
+          "elapsedMs": 4525.779,
+          "gapMs": 61.733,
+          "text": " into"
+        },
+        {
+          "index": 72,
+          "elapsedMs": 4584.923,
+          "gapMs": 59.144,
+          "text": " the"
+        },
+        {
+          "index": 73,
+          "elapsedMs": 4645.942,
+          "gapMs": 61.019,
+          "text": " retrieval"
+        },
+        {
+          "index": 74,
+          "elapsedMs": 4705.299,
+          "gapMs": 59.357,
+          "text": " system"
+        },
+        {
+          "index": 75,
+          "elapsedMs": 4767.095,
+          "gapMs": 61.796,
+          "text": ","
+        },
+        {
+          "index": 76,
+          "elapsedMs": 4826.393,
+          "gapMs": 59.298,
+          "text": " which"
+        },
+        {
+          "index": 77,
+          "elapsedMs": 4887.594,
+          "gapMs": 61.201,
+          "text": " then"
+        },
+        {
+          "index": 78,
+          "elapsedMs": 4947.596,
+          "gapMs": 60.002,
+          "text": " uses"
+        },
+        {
+          "index": 79,
+          "elapsedMs": 5011.5,
+          "gapMs": 63.904,
+          "text": " the"
+        },
+        {
+          "index": 80,
+          "elapsedMs": 5070.895,
+          "gapMs": 59.395,
+          "text": " query"
+        },
+        {
+          "index": 81,
+          "elapsedMs": 5131.653,
+          "gapMs": 60.758,
+          "text": " to"
+        },
+        {
+          "index": 82,
+          "elapsedMs": 5192.593,
+          "gapMs": 60.94,
+          "text": " generate"
+        },
+        {
+          "index": 83,
+          "elapsedMs": 5252.638,
+          "gapMs": 60.045,
+          "text": " a"
+        },
+        {
+          "index": 84,
+          "elapsedMs": 5311.936,
+          "gapMs": 59.298,
+          "text": " more"
+        },
+        {
+          "index": 85,
+          "elapsedMs": 5374.235,
+          "gapMs": 62.299,
+          "text": " precise"
+        },
+        {
+          "index": 86,
+          "elapsedMs": 5434.747,
+          "gapMs": 60.512,
+          "text": " set"
+        },
+        {
+          "index": 87,
+          "elapsedMs": 5496.826,
+          "gapMs": 62.079,
+          "text": " of"
+        },
+        {
+          "index": 88,
+          "elapsedMs": 5558.047,
+          "gapMs": 61.221,
+          "text": " documents"
+        },
+        {
+          "index": 89,
+          "elapsedMs": 5621.63,
+          "gapMs": 63.583,
+          "text": " to"
+        },
+        {
+          "index": 90,
+          "elapsedMs": 5681.166,
+          "gapMs": 59.536,
+          "text": " retrieve"
+        },
+        {
+          "index": 91,
+          "elapsedMs": 5740.641,
+          "gapMs": 59.475,
+          "text": ".\n"
+        },
+        {
+          "index": 92,
+          "elapsedMs": 5800.595,
+          "gapMs": 59.954,
+          "text": "3"
+        },
+        {
+          "index": 93,
+          "elapsedMs": 5860.838,
+          "gapMs": 60.243,
+          "text": "."
+        },
+        {
+          "index": 94,
+          "elapsedMs": 5922.05,
+          "gapMs": 61.212,
+          "text": " Generation"
+        },
+        {
+          "index": 95,
+          "elapsedMs": 5984.358,
+          "gapMs": 62.308,
+          "text": " in"
+        },
+        {
+          "index": 96,
+          "elapsedMs": 6044.97,
+          "gapMs": 60.612,
+          "text": " this"
+        },
+        {
+          "index": 97,
+          "elapsedMs": 6104.88,
+          "gapMs": 59.91,
+          "text": " context"
+        },
+        {
+          "index": 98,
+          "elapsedMs": 6165.439,
+          "gapMs": 60.559,
+          "text": " refers"
+        },
+        {
+          "index": 99,
+          "elapsedMs": 6228.082,
+          "gapMs": 62.643,
+          "text": " to"
+        },
+        {
+          "index": 100,
+          "elapsedMs": 6287.627,
+          "gapMs": 59.545,
+          "text": " the"
+        },
+        {
+          "index": 101,
+          "elapsedMs": 6348.471,
+          "gapMs": 60.844,
+          "text": " creation"
+        },
+        {
+          "index": 102,
+          "elapsedMs": 6411.315,
+          "gapMs": 62.844,
+          "text": " of"
+        },
+        {
+          "index": 103,
+          "elapsedMs": 6473.56,
+          "gapMs": 62.245,
+          "text": " a"
+        },
+        {
+          "index": 104,
+          "elapsedMs": 6534.667,
+          "gapMs": 61.107,
+          "text": " summary"
+        },
+        {
+          "index": 105,
+          "elapsedMs": 6594.351,
+          "gapMs": 59.684,
+          "text": " or"
+        },
+        {
+          "index": 106,
+          "elapsedMs": 6656.1,
+          "gapMs": 61.749,
+          "text": " summary"
+        },
+        {
+          "index": 107,
+          "elapsedMs": 6716.929,
+          "gapMs": 60.829,
+          "text": "-like"
+        },
+        {
+          "index": 108,
+          "elapsedMs": 6777.546,
+          "gapMs": 60.617,
+          "text": " document"
+        },
+        {
+          "index": 109,
+          "elapsedMs": 6837.729,
+          "gapMs": 60.183,
+          "text": " that"
+        },
+        {
+          "index": 110,
+          "elapsedMs": 6897.069,
+          "gapMs": 59.34,
+          "text": " incorporates"
+        },
+        {
+          "index": 111,
+          "elapsedMs": 6957.71,
+          "gapMs": 60.641,
+          "text": " elements"
+        },
+        {
+          "index": 112,
+          "elapsedMs": 7017.688,
+          "gapMs": 59.978,
+          "text": " from"
+        },
+        {
+          "index": 113,
+          "elapsedMs": 7079.2,
+          "gapMs": 61.512,
+          "text": " the"
+        },
+        {
+          "index": 114,
+          "elapsedMs": 7138.456,
+          "gapMs": 59.256,
+          "text": " retrieved"
+        },
+        {
+          "index": 115,
+          "elapsedMs": 7197.794,
+          "gapMs": 59.338,
+          "text": " documents"
+        },
+        {
+          "index": 116,
+          "elapsedMs": 7258.637,
+          "gapMs": 60.843,
+          "text": ","
+        },
+        {
+          "index": 117,
+          "elapsedMs": 7319.026,
+          "gapMs": 60.389,
+          "text": " tailored"
+        },
+        {
+          "index": 118,
+          "elapsedMs": 7380.417,
+          "gapMs": 61.391,
+          "text": " to"
+        },
+        {
+          "index": 119,
+          "elapsedMs": 7439.865,
+          "gapMs": 59.448,
+          "text": " the"
+        },
+        {
+          "index": 120,
+          "elapsedMs": 7500.871,
+          "gapMs": 61.006,
+          "text": " user"
+        },
+        {
+          "index": 121,
+          "elapsedMs": 7562.208,
+          "gapMs": 61.337,
+          "text": "'s"
+        },
+        {
+          "index": 122,
+          "elapsedMs": 7622.737,
+          "gapMs": 60.529,
+          "text": " query"
+        },
+        {
+          "index": 123,
+          "elapsedMs": 7683.229,
+          "gapMs": 60.492,
+          "text": " or"
+        },
+        {
+          "index": 124,
+          "elapsedMs": 7742.921,
+          "gapMs": 59.692,
+          "text": " context"
+        },
+        {
+          "index": 125,
+          "elapsedMs": 7803.828,
+          "gapMs": 60.907,
+          "text": "."
+        },
+        {
+          "index": 126,
+          "elapsedMs": 7863.159,
+          "gapMs": 59.331,
+          "text": " This"
+        },
+        {
+          "index": 127,
+          "elapsedMs": 7933.7,
+          "gapMs": 70.541,
+          "text": " can"
+        },
+        {
+          "index": 128,
+          "elapsedMs": 7986.928,
+          "gapMs": 53.228,
+          "text": " help"
+        },
+        {
+          "index": 129,
+          "elapsedMs": 8047.239,
+          "gapMs": 60.311,
+          "text": " in"
+        },
+        {
+          "index": 130,
+          "elapsedMs": 8109.054,
+          "gapMs": 61.815,
+          "text": " summar"
+        },
+        {
+          "index": 131,
+          "elapsedMs": 8169.643,
+          "gapMs": 60.589,
+          "text": "izing"
+        },
+        {
+          "index": 132,
+          "elapsedMs": 8229.278,
+          "gapMs": 59.635,
+          "text": " complex"
+        },
+        {
+          "index": 133,
+          "elapsedMs": 8288.961,
+          "gapMs": 59.683,
+          "text": " or"
+        },
+        {
+          "index": 134,
+          "elapsedMs": 8352.273,
+          "gapMs": 63.312,
+          "text": " lengthy"
+        },
+        {
+          "index": 135,
+          "elapsedMs": 8411.901,
+          "gapMs": 59.628,
+          "text": " documents"
+        },
+        {
+          "index": 136,
+          "elapsedMs": 8472.601,
+          "gapMs": 60.7,
+          "text": ","
+        },
+        {
+          "index": 137,
+          "elapsedMs": 8533.149,
+          "gapMs": 60.548,
+          "text": " making"
+        },
+        {
+          "index": 138,
+          "elapsedMs": 8593.878,
+          "gapMs": 60.729,
+          "text": " them"
+        },
+        {
+          "index": 139,
+          "elapsedMs": 8654.16,
+          "gapMs": 60.282,
+          "text": " more"
+        },
+        {
+          "index": 140,
+          "elapsedMs": 8715.675,
+          "gapMs": 61.515,
+          "text": " accessible"
+        },
+        {
+          "index": 141,
+          "elapsedMs": 8775.366,
+          "gapMs": 59.691,
+          "text": ".\n"
+        },
+        {
+          "index": 142,
+          "elapsedMs": 8834.852,
+          "gapMs": 59.486,
+          "text": "4"
+        },
+        {
+          "index": 143,
+          "elapsedMs": 8896.284,
+          "gapMs": 61.432,
+          "text": "."
+        },
+        {
+          "index": 144,
+          "elapsedMs": 8957.784,
+          "gapMs": 61.5,
+          "text": " One"
+        },
+        {
+          "index": 145,
+          "elapsedMs": 9025.684,
+          "gapMs": 67.9,
+          "text": " limitation"
+        },
+        {
+          "index": 146,
+          "elapsedMs": 9087.762,
+          "gapMs": 62.078,
+          "text": " of"
+        },
+        {
+          "index": 147,
+          "elapsedMs": 9150.515,
+          "gapMs": 62.753,
+          "text": " R"
+        },
+        {
+          "index": 148,
+          "elapsedMs": 9212.866,
+          "gapMs": 62.351,
+          "text": "AG"
+        },
+        {
+          "index": 149,
+          "elapsedMs": 9273.089,
+          "gapMs": 60.223,
+          "text": " in"
+        },
+        {
+          "index": 150,
+          "elapsedMs": 9334.882,
+          "gapMs": 61.793,
+          "text": " enterprise"
+        },
+        {
+          "index": 151,
+          "elapsedMs": 9397.023,
+          "gapMs": 62.141,
+          "text": " document"
+        },
+        {
+          "index": 152,
+          "elapsedMs": 9458.226,
+          "gapMs": 61.203,
+          "text": " management"
+        },
+        {
+          "index": 153,
+          "elapsedMs": 9518.609,
+          "gapMs": 60.383,
+          "text": " systems"
+        },
+        {
+          "index": 154,
+          "elapsedMs": 9580.615,
+          "gapMs": 62.006,
+          "text": " is"
+        },
+        {
+          "index": 155,
+          "elapsedMs": 9640.234,
+          "gapMs": 59.619,
+          "text": " the"
+        },
+        {
+          "index": 156,
+          "elapsedMs": 9699.351,
+          "gapMs": 59.117,
+          "text": " potential"
+        },
+        {
+          "index": 157,
+          "elapsedMs": 9761.646,
+          "gapMs": 62.295,
+          "text": " for"
+        },
+        {
+          "index": 158,
+          "elapsedMs": 9822.724,
+          "gapMs": 61.078,
+          "text": " generating"
+        },
+        {
+          "index": 159,
+          "elapsedMs": 9883.682,
+          "gapMs": 60.958,
+          "text": " documents"
+        },
+        {
+          "index": 160,
+          "elapsedMs": 9942.943,
+          "gapMs": 59.261,
+          "text": " that"
+        },
+        {
+          "index": 161,
+          "elapsedMs": 10003.557,
+          "gapMs": 60.614,
+          "text": " are"
+        },
+        {
+          "index": 162,
+          "elapsedMs": 10068.96,
+          "gapMs": 65.403,
+          "text": " not"
+        },
+        {
+          "index": 163,
+          "elapsedMs": 10129.727,
+          "gapMs": 60.767,
+          "text": " entirely"
+        },
+        {
+          "index": 164,
+          "elapsedMs": 10190.851,
+          "gapMs": 61.124,
+          "text": " accurate"
+        },
+        {
+          "index": 165,
+          "elapsedMs": 10250.558,
+          "gapMs": 59.707,
+          "text": " or"
+        },
+        {
+          "index": 166,
+          "elapsedMs": 10312.33,
+          "gapMs": 61.772,
+          "text": " relevant"
+        },
+        {
+          "index": 167,
+          "elapsedMs": 10372.133,
+          "gapMs": 59.803,
+          "text": ","
+        },
+        {
+          "index": 168,
+          "elapsedMs": 10434.293,
+          "gapMs": 62.16,
+          "text": " especially"
+        },
+        {
+          "index": 169,
+          "elapsedMs": 10495.865,
+          "gapMs": 61.572,
+          "text": " if"
+        },
+        {
+          "index": 170,
+          "elapsedMs": 10556.31,
+          "gapMs": 60.445,
+          "text": " the"
+        },
+        {
+          "index": 171,
+          "elapsedMs": 10618.41,
+          "gapMs": 62.1,
+          "text": " initial"
+        },
+        {
+          "index": 172,
+          "elapsedMs": 10678.518,
+          "gapMs": 60.108,
+          "text": " query"
+        },
+        {
+          "index": 173,
+          "elapsedMs": 10737.641,
+          "gapMs": 59.123,
+          "text": " is"
+        },
+        {
+          "index": 174,
+          "elapsedMs": 10799.676,
+          "gapMs": 62.035,
+          "text": " ambiguous"
+        },
+        {
+          "index": 175,
+          "elapsedMs": 10859.128,
+          "gapMs": 59.452,
+          "text": " or"
+        },
+        {
+          "index": 176,
+          "elapsedMs": 10920.7,
+          "gapMs": 61.572,
+          "text": " poorly"
+        },
+        {
+          "index": 177,
+          "elapsedMs": 10980.608,
+          "gapMs": 59.908,
+          "text": " formed"
+        },
+        {
+          "index": 178,
+          "elapsedMs": 11042.228,
+          "gapMs": 61.62,
+          "text": "."
+        },
+        {
+          "index": 179,
+          "elapsedMs": 11104.117,
+          "gapMs": 61.889,
+          "text": " This"
+        },
+        {
+          "index": 180,
+          "elapsedMs": 11164.09,
+          "gapMs": 59.973,
+          "text": " can"
+        },
+        {
+          "index": 181,
+          "elapsedMs": 11226.024,
+          "gapMs": 61.934,
+          "text": " lead"
+        },
+        {
+          "index": 182,
+          "elapsedMs": 11287.035,
+          "gapMs": 61.011,
+          "text": " to"
+        },
+        {
+          "index": 183,
+          "elapsedMs": 11347.834,
+          "gapMs": 60.799,
+          "text": " misleading"
+        },
+        {
+          "index": 184,
+          "elapsedMs": 11411.411,
+          "gapMs": 63.577,
+          "text": " or"
+        },
+        {
+          "index": 185,
+          "elapsedMs": 11478.467,
+          "gapMs": 67.056,
+          "text": " irrelevant"
+        },
+        {
+          "index": 186,
+          "elapsedMs": 11541.906,
+          "gapMs": 63.439,
+          "text": " results"
+        },
+        {
+          "index": 187,
+          "elapsedMs": 11603.016,
+          "gapMs": 61.11,
+          "text": ","
+        },
+        {
+          "index": 188,
+          "elapsedMs": 11666.616,
+          "gapMs": 63.6,
+          "text": " necess"
+        },
+        {
+          "index": 189,
+          "elapsedMs": 11726.942,
+          "gapMs": 60.326,
+          "text": "itating"
+        },
+        {
+          "index": 190,
+          "elapsedMs": 11789.643,
+          "gapMs": 62.701,
+          "text": " careful"
+        },
+        {
+          "index": 191,
+          "elapsedMs": 11850.526,
+          "gapMs": 60.883,
+          "text": " user"
+        },
+        {
+          "index": 192,
+          "elapsedMs": 11913.157,
+          "gapMs": 62.631,
+          "text": " input"
+        },
+        {
+          "index": 193,
+          "elapsedMs": 11975.761,
+          "gapMs": 62.604,
+          "text": " and"
+        },
+        {
+          "index": 194,
+          "elapsedMs": 12038.366,
+          "gapMs": 62.605,
+          "text": " validation"
+        },
+        {
+          "index": 195,
+          "elapsedMs": 12099.965,
+          "gapMs": 61.599,
+          "text": "."
+        }
+      ],
+      "error": null
+    },
+    {
+      "pair": 1,
+      "phase": "measurement",
+      "mode": "streaming",
+      "endpoint": "https://localhost:5005/api/chat/stream",
+      "startedAtUtc": "2027-01-01T19:08:26.7908084+00:00",
+      "success": true,
+      "statusCode": 200,
+      "httpVersion": "1.1",
+      "headersMs": 98.725,
+      "firstChunkMs": 99.855,
+      "firstTextMs": 99.855,
+      "lastChunkMs": 11966.842,
+      "completedMs": 12029.468,
+      "totalMs": 12031.215,
+      "chunkCount": 195,
+      "responseChars": 1087,
+      "responseSha256": "27125EA2EA027603C8F46D458DAFDEB2B64C9ED8360ADCC45E6FD102DAC31559",
+      "response": "1. Document indexing involves creating a structured database of documents, where each document is assigned metadata such as title, author, date, and keywords. This metadata is used to facilitate efficient retrieval.\n2. Retrieval is the process of finding relevant documents within the indexed database. Retrieval-Augmented Generation (RAG) enhances this process by integrating a query into the retrieval system, which then uses the query to generate a more precise set of documents to retrieve.\n3. Generation in this context refers to the creation of a summary or summary-like document that incorporates elements from the retrieved documents, tailored to the user's query or context. This can help in summarizing complex or lengthy documents, making them more accessible.\n4. One limitation of RAG in enterprise document management systems is the potential for generating documents that are not entirely accurate or relevant, especially if the initial query is ambiguous or poorly formed. This can lead to misleading or irrelevant results, necessitating careful user input and validation.",
+      "chunks": [
+        {
+          "index": 1,
+          "elapsedMs": 99.855,
+          "gapMs": null,
+          "text": "1"
+        },
+        {
+          "index": 2,
+          "elapsedMs": 170.325,
+          "gapMs": 70.47,
+          "text": "."
+        },
+        {
+          "index": 3,
+          "elapsedMs": 236.827,
+          "gapMs": 66.502,
+          "text": " Document"
+        },
+        {
+          "index": 4,
+          "elapsedMs": 305.438,
+          "gapMs": 68.611,
+          "text": " indexing"
+        },
+        {
+          "index": 5,
+          "elapsedMs": 372.484,
+          "gapMs": 67.046,
+          "text": " involves"
+        },
+        {
+          "index": 6,
+          "elapsedMs": 437.493,
+          "gapMs": 65.009,
+          "text": " creating"
+        },
+        {
+          "index": 7,
+          "elapsedMs": 502.048,
+          "gapMs": 64.555,
+          "text": " a"
+        },
+        {
+          "index": 8,
+          "elapsedMs": 567.897,
+          "gapMs": 65.849,
+          "text": " structured"
+        },
+        {
+          "index": 9,
+          "elapsedMs": 633.067,
+          "gapMs": 65.17,
+          "text": " database"
+        },
+        {
+          "index": 10,
+          "elapsedMs": 695.584,
+          "gapMs": 62.517,
+          "text": " of"
+        },
+        {
+          "index": 11,
+          "elapsedMs": 756.393,
+          "gapMs": 60.809,
+          "text": " documents"
+        },
+        {
+          "index": 12,
+          "elapsedMs": 817.492,
+          "gapMs": 61.099,
+          "text": ","
+        },
+        {
+          "index": 13,
+          "elapsedMs": 881.675,
+          "gapMs": 64.183,
+          "text": " where"
+        },
+        {
+          "index": 14,
+          "elapsedMs": 945.754,
+          "gapMs": 64.079,
+          "text": " each"
+        },
+        {
+          "index": 15,
+          "elapsedMs": 1011.554,
+          "gapMs": 65.8,
+          "text": " document"
+        },
+        {
+          "index": 16,
+          "elapsedMs": 1077.292,
+          "gapMs": 65.738,
+          "text": " is"
+        },
+        {
+          "index": 17,
+          "elapsedMs": 1135.924,
+          "gapMs": 58.632,
+          "text": " assigned"
+        },
+        {
+          "index": 18,
+          "elapsedMs": 1198.249,
+          "gapMs": 62.325,
+          "text": " metadata"
+        },
+        {
+          "index": 19,
+          "elapsedMs": 1257.466,
+          "gapMs": 59.217,
+          "text": " such"
+        },
+        {
+          "index": 20,
+          "elapsedMs": 1320.583,
+          "gapMs": 63.117,
+          "text": " as"
+        },
+        {
+          "index": 21,
+          "elapsedMs": 1388.176,
+          "gapMs": 67.593,
+          "text": " title"
+        },
+        {
+          "index": 22,
+          "elapsedMs": 1450.01,
+          "gapMs": 61.834,
+          "text": ","
+        },
+        {
+          "index": 23,
+          "elapsedMs": 1511.97,
+          "gapMs": 61.96,
+          "text": " author"
+        },
+        {
+          "index": 24,
+          "elapsedMs": 1575.84,
+          "gapMs": 63.87,
+          "text": ","
+        },
+        {
+          "index": 25,
+          "elapsedMs": 1640.242,
+          "gapMs": 64.402,
+          "text": " date"
+        },
+        {
+          "index": 26,
+          "elapsedMs": 1701.01,
+          "gapMs": 60.768,
+          "text": ","
+        },
+        {
+          "index": 27,
+          "elapsedMs": 1766.502,
+          "gapMs": 65.492,
+          "text": " and"
+        },
+        {
+          "index": 28,
+          "elapsedMs": 1830.042,
+          "gapMs": 63.54,
+          "text": " keywords"
+        },
+        {
+          "index": 29,
+          "elapsedMs": 1894.531,
+          "gapMs": 64.489,
+          "text": "."
+        },
+        {
+          "index": 30,
+          "elapsedMs": 1958.202,
+          "gapMs": 63.671,
+          "text": " This"
+        },
+        {
+          "index": 31,
+          "elapsedMs": 2023.351,
+          "gapMs": 65.149,
+          "text": " metadata"
+        },
+        {
+          "index": 32,
+          "elapsedMs": 2083.164,
+          "gapMs": 59.813,
+          "text": " is"
+        },
+        {
+          "index": 33,
+          "elapsedMs": 2143.376,
+          "gapMs": 60.212,
+          "text": " used"
+        },
+        {
+          "index": 34,
+          "elapsedMs": 2204.187,
+          "gapMs": 60.811,
+          "text": " to"
+        },
+        {
+          "index": 35,
+          "elapsedMs": 2264.849,
+          "gapMs": 60.662,
+          "text": " facilitate"
+        },
+        {
+          "index": 36,
+          "elapsedMs": 2324.548,
+          "gapMs": 59.699,
+          "text": " efficient"
+        },
+        {
+          "index": 37,
+          "elapsedMs": 2383.67,
+          "gapMs": 59.122,
+          "text": " retrieval"
+        },
+        {
+          "index": 38,
+          "elapsedMs": 2445.487,
+          "gapMs": 61.817,
+          "text": ".\n"
+        },
+        {
+          "index": 39,
+          "elapsedMs": 2504.009,
+          "gapMs": 58.522,
+          "text": "2"
+        },
+        {
+          "index": 40,
+          "elapsedMs": 2564.546,
+          "gapMs": 60.537,
+          "text": "."
+        },
+        {
+          "index": 41,
+          "elapsedMs": 2624.362,
+          "gapMs": 59.816,
+          "text": " Retrie"
+        },
+        {
+          "index": 42,
+          "elapsedMs": 2683.438,
+          "gapMs": 59.076,
+          "text": "val"
+        },
+        {
+          "index": 43,
+          "elapsedMs": 2745.973,
+          "gapMs": 62.535,
+          "text": " is"
+        },
+        {
+          "index": 44,
+          "elapsedMs": 2804.655,
+          "gapMs": 58.682,
+          "text": " the"
+        },
+        {
+          "index": 45,
+          "elapsedMs": 2865.89,
+          "gapMs": 61.235,
+          "text": " process"
+        },
+        {
+          "index": 46,
+          "elapsedMs": 2925.676,
+          "gapMs": 59.786,
+          "text": " of"
+        },
+        {
+          "index": 47,
+          "elapsedMs": 2984.014,
+          "gapMs": 58.338,
+          "text": " finding"
+        },
+        {
+          "index": 48,
+          "elapsedMs": 3044.708,
+          "gapMs": 60.694,
+          "text": " relevant"
+        },
+        {
+          "index": 49,
+          "elapsedMs": 3104.044,
+          "gapMs": 59.336,
+          "text": " documents"
+        },
+        {
+          "index": 50,
+          "elapsedMs": 3165.976,
+          "gapMs": 61.932,
+          "text": " within"
+        },
+        {
+          "index": 51,
+          "elapsedMs": 3225.396,
+          "gapMs": 59.42,
+          "text": " the"
+        },
+        {
+          "index": 52,
+          "elapsedMs": 3288.467,
+          "gapMs": 63.071,
+          "text": " indexed"
+        },
+        {
+          "index": 53,
+          "elapsedMs": 3347.761,
+          "gapMs": 59.294,
+          "text": " database"
+        },
+        {
+          "index": 54,
+          "elapsedMs": 3406.977,
+          "gapMs": 59.216,
+          "text": "."
+        },
+        {
+          "index": 55,
+          "elapsedMs": 3466.541,
+          "gapMs": 59.564,
+          "text": " Retrie"
+        },
+        {
+          "index": 56,
+          "elapsedMs": 3527.388,
+          "gapMs": 60.847,
+          "text": "val"
+        },
+        {
+          "index": 57,
+          "elapsedMs": 3586.61,
+          "gapMs": 59.222,
+          "text": "-Aug"
+        },
+        {
+          "index": 58,
+          "elapsedMs": 3646.585,
+          "gapMs": 59.975,
+          "text": "mented"
+        },
+        {
+          "index": 59,
+          "elapsedMs": 3706.497,
+          "gapMs": 59.912,
+          "text": " Generation"
+        },
+        {
+          "index": 60,
+          "elapsedMs": 3765.839,
+          "gapMs": 59.342,
+          "text": " ("
+        },
+        {
+          "index": 61,
+          "elapsedMs": 3826.116,
+          "gapMs": 60.277,
+          "text": "R"
+        },
+        {
+          "index": 62,
+          "elapsedMs": 3885.577,
+          "gapMs": 59.461,
+          "text": "AG"
+        },
+        {
+          "index": 63,
+          "elapsedMs": 3947.2,
+          "gapMs": 61.623,
+          "text": ")"
+        },
+        {
+          "index": 64,
+          "elapsedMs": 4008.559,
+          "gapMs": 61.359,
+          "text": " enhances"
+        },
+        {
+          "index": 65,
+          "elapsedMs": 4068.168,
+          "gapMs": 59.609,
+          "text": " this"
+        },
+        {
+          "index": 66,
+          "elapsedMs": 4128.441,
+          "gapMs": 60.273,
+          "text": " process"
+        },
+        {
+          "index": 67,
+          "elapsedMs": 4188.505,
+          "gapMs": 60.064,
+          "text": " by"
+        },
+        {
+          "index": 68,
+          "elapsedMs": 4248.059,
+          "gapMs": 59.554,
+          "text": " integrating"
+        },
+        {
+          "index": 69,
+          "elapsedMs": 4307.501,
+          "gapMs": 59.442,
+          "text": " a"
+        },
+        {
+          "index": 70,
+          "elapsedMs": 4370.212,
+          "gapMs": 62.711,
+          "text": " query"
+        },
+        {
+          "index": 71,
+          "elapsedMs": 4429.985,
+          "gapMs": 59.773,
+          "text": " into"
+        },
+        {
+          "index": 72,
+          "elapsedMs": 4490.959,
+          "gapMs": 60.974,
+          "text": " the"
+        },
+        {
+          "index": 73,
+          "elapsedMs": 4550.818,
+          "gapMs": 59.859,
+          "text": " retrieval"
+        },
+        {
+          "index": 74,
+          "elapsedMs": 4610.29,
+          "gapMs": 59.472,
+          "text": " system"
+        },
+        {
+          "index": 75,
+          "elapsedMs": 4670.564,
+          "gapMs": 60.274,
+          "text": ","
+        },
+        {
+          "index": 76,
+          "elapsedMs": 4730.029,
+          "gapMs": 59.465,
+          "text": " which"
+        },
+        {
+          "index": 77,
+          "elapsedMs": 4791.706,
+          "gapMs": 61.677,
+          "text": " then"
+        },
+        {
+          "index": 78,
+          "elapsedMs": 4850.61,
+          "gapMs": 58.904,
+          "text": " uses"
+        },
+        {
+          "index": 79,
+          "elapsedMs": 4911.273,
+          "gapMs": 60.663,
+          "text": " the"
+        },
+        {
+          "index": 80,
+          "elapsedMs": 4970.67,
+          "gapMs": 59.397,
+          "text": " query"
+        },
+        {
+          "index": 81,
+          "elapsedMs": 5031.673,
+          "gapMs": 61.003,
+          "text": " to"
+        },
+        {
+          "index": 82,
+          "elapsedMs": 5090.918,
+          "gapMs": 59.245,
+          "text": " generate"
+        },
+        {
+          "index": 83,
+          "elapsedMs": 5150.062,
+          "gapMs": 59.144,
+          "text": " a"
+        },
+        {
+          "index": 84,
+          "elapsedMs": 5212.79,
+          "gapMs": 62.728,
+          "text": " more"
+        },
+        {
+          "index": 85,
+          "elapsedMs": 5272.231,
+          "gapMs": 59.441,
+          "text": " precise"
+        },
+        {
+          "index": 86,
+          "elapsedMs": 5333.486,
+          "gapMs": 61.255,
+          "text": " set"
+        },
+        {
+          "index": 87,
+          "elapsedMs": 5393.687,
+          "gapMs": 60.201,
+          "text": " of"
+        },
+        {
+          "index": 88,
+          "elapsedMs": 5452.863,
+          "gapMs": 59.176,
+          "text": " documents"
+        },
+        {
+          "index": 89,
+          "elapsedMs": 5513.542,
+          "gapMs": 60.679,
+          "text": " to"
+        },
+        {
+          "index": 90,
+          "elapsedMs": 5573.331,
+          "gapMs": 59.789,
+          "text": " retrieve"
+        },
+        {
+          "index": 91,
+          "elapsedMs": 5635.025,
+          "gapMs": 61.694,
+          "text": ".\n"
+        },
+        {
+          "index": 92,
+          "elapsedMs": 5693.799,
+          "gapMs": 58.774,
+          "text": "3"
+        },
+        {
+          "index": 93,
+          "elapsedMs": 5754.446,
+          "gapMs": 60.647,
+          "text": "."
+        },
+        {
+          "index": 94,
+          "elapsedMs": 5815.26,
+          "gapMs": 60.814,
+          "text": " Generation"
+        },
+        {
+          "index": 95,
+          "elapsedMs": 5875.894,
+          "gapMs": 60.634,
+          "text": " in"
+        },
+        {
+          "index": 96,
+          "elapsedMs": 5937.024,
+          "gapMs": 61.13,
+          "text": " this"
+        },
+        {
+          "index": 97,
+          "elapsedMs": 5998.301,
+          "gapMs": 61.277,
+          "text": " context"
+        },
+        {
+          "index": 98,
+          "elapsedMs": 6059.678,
+          "gapMs": 61.377,
+          "text": " refers"
+        },
+        {
+          "index": 99,
+          "elapsedMs": 6120.325,
+          "gapMs": 60.647,
+          "text": " to"
+        },
+        {
+          "index": 100,
+          "elapsedMs": 6179.429,
+          "gapMs": 59.104,
+          "text": " the"
+        },
+        {
+          "index": 101,
+          "elapsedMs": 6242.731,
+          "gapMs": 63.302,
+          "text": " creation"
+        },
+        {
+          "index": 102,
+          "elapsedMs": 6303.641,
+          "gapMs": 60.91,
+          "text": " of"
+        },
+        {
+          "index": 103,
+          "elapsedMs": 6363.442,
+          "gapMs": 59.801,
+          "text": " a"
+        },
+        {
+          "index": 104,
+          "elapsedMs": 6424.45,
+          "gapMs": 61.008,
+          "text": " summary"
+        },
+        {
+          "index": 105,
+          "elapsedMs": 6484.52,
+          "gapMs": 60.07,
+          "text": " or"
+        },
+        {
+          "index": 106,
+          "elapsedMs": 6545.154,
+          "gapMs": 60.634,
+          "text": " summary"
+        },
+        {
+          "index": 107,
+          "elapsedMs": 6604.098,
+          "gapMs": 58.944,
+          "text": "-like"
+        },
+        {
+          "index": 108,
+          "elapsedMs": 6666.149,
+          "gapMs": 62.051,
+          "text": " document"
+        },
+        {
+          "index": 109,
+          "elapsedMs": 6725.586,
+          "gapMs": 59.437,
+          "text": " that"
+        },
+        {
+          "index": 110,
+          "elapsedMs": 6785.526,
+          "gapMs": 59.94,
+          "text": " incorporates"
+        },
+        {
+          "index": 111,
+          "elapsedMs": 6846.819,
+          "gapMs": 61.293,
+          "text": " elements"
+        },
+        {
+          "index": 112,
+          "elapsedMs": 6907.262,
+          "gapMs": 60.443,
+          "text": " from"
+        },
+        {
+          "index": 113,
+          "elapsedMs": 6968.754,
+          "gapMs": 61.492,
+          "text": " the"
+        },
+        {
+          "index": 114,
+          "elapsedMs": 7027.33,
+          "gapMs": 58.576,
+          "text": " retrieved"
+        },
+        {
+          "index": 115,
+          "elapsedMs": 7088.365,
+          "gapMs": 61.035,
+          "text": " documents"
+        },
+        {
+          "index": 116,
+          "elapsedMs": 7149.563,
+          "gapMs": 61.198,
+          "text": ","
+        },
+        {
+          "index": 117,
+          "elapsedMs": 7210.906,
+          "gapMs": 61.343,
+          "text": " tailored"
+        },
+        {
+          "index": 118,
+          "elapsedMs": 7270.351,
+          "gapMs": 59.445,
+          "text": " to"
+        },
+        {
+          "index": 119,
+          "elapsedMs": 7330.869,
+          "gapMs": 60.518,
+          "text": " the"
+        },
+        {
+          "index": 120,
+          "elapsedMs": 7391.958,
+          "gapMs": 61.089,
+          "text": " user"
+        },
+        {
+          "index": 121,
+          "elapsedMs": 7451.486,
+          "gapMs": 59.528,
+          "text": "'s"
+        },
+        {
+          "index": 122,
+          "elapsedMs": 7513.191,
+          "gapMs": 61.705,
+          "text": " query"
+        },
+        {
+          "index": 123,
+          "elapsedMs": 7572.667,
+          "gapMs": 59.476,
+          "text": " or"
+        },
+        {
+          "index": 124,
+          "elapsedMs": 7631.838,
+          "gapMs": 59.171,
+          "text": " context"
+        },
+        {
+          "index": 125,
+          "elapsedMs": 7692.46,
+          "gapMs": 60.622,
+          "text": "."
+        },
+        {
+          "index": 126,
+          "elapsedMs": 7753.084,
+          "gapMs": 60.624,
+          "text": " This"
+        },
+        {
+          "index": 127,
+          "elapsedMs": 7813.662,
+          "gapMs": 60.578,
+          "text": " can"
+        },
+        {
+          "index": 128,
+          "elapsedMs": 7873.62,
+          "gapMs": 59.958,
+          "text": " help"
+        },
+        {
+          "index": 129,
+          "elapsedMs": 7935.569,
+          "gapMs": 61.949,
+          "text": " in"
+        },
+        {
+          "index": 130,
+          "elapsedMs": 7998.267,
+          "gapMs": 62.698,
+          "text": " summar"
+        },
+        {
+          "index": 131,
+          "elapsedMs": 8057.982,
+          "gapMs": 59.715,
+          "text": "izing"
+        },
+        {
+          "index": 132,
+          "elapsedMs": 8117.208,
+          "gapMs": 59.226,
+          "text": " complex"
+        },
+        {
+          "index": 133,
+          "elapsedMs": 8180.386,
+          "gapMs": 63.178,
+          "text": " or"
+        },
+        {
+          "index": 134,
+          "elapsedMs": 8240.758,
+          "gapMs": 60.372,
+          "text": " lengthy"
+        },
+        {
+          "index": 135,
+          "elapsedMs": 8301.585,
+          "gapMs": 60.827,
+          "text": " documents"
+        },
+        {
+          "index": 136,
+          "elapsedMs": 8365.206,
+          "gapMs": 63.621,
+          "text": ","
+        },
+        {
+          "index": 137,
+          "elapsedMs": 8427.78,
+          "gapMs": 62.574,
+          "text": " making"
+        },
+        {
+          "index": 138,
+          "elapsedMs": 8487.222,
+          "gapMs": 59.442,
+          "text": " them"
+        },
+        {
+          "index": 139,
+          "elapsedMs": 8546.586,
+          "gapMs": 59.364,
+          "text": " more"
+        },
+        {
+          "index": 140,
+          "elapsedMs": 8606.706,
+          "gapMs": 60.12,
+          "text": " accessible"
+        },
+        {
+          "index": 141,
+          "elapsedMs": 8667.66,
+          "gapMs": 60.954,
+          "text": ".\n"
+        },
+        {
+          "index": 142,
+          "elapsedMs": 8727.034,
+          "gapMs": 59.374,
+          "text": "4"
+        },
+        {
+          "index": 143,
+          "elapsedMs": 8789.274,
+          "gapMs": 62.24,
+          "text": "."
+        },
+        {
+          "index": 144,
+          "elapsedMs": 8850.562,
+          "gapMs": 61.288,
+          "text": " One"
+        },
+        {
+          "index": 145,
+          "elapsedMs": 8912.954,
+          "gapMs": 62.392,
+          "text": " limitation"
+        },
+        {
+          "index": 146,
+          "elapsedMs": 8973.151,
+          "gapMs": 60.197,
+          "text": " of"
+        },
+        {
+          "index": 147,
+          "elapsedMs": 9034.32,
+          "gapMs": 61.169,
+          "text": " R"
+        },
+        {
+          "index": 148,
+          "elapsedMs": 9094.33,
+          "gapMs": 60.01,
+          "text": "AG"
+        },
+        {
+          "index": 149,
+          "elapsedMs": 9155.065,
+          "gapMs": 60.735,
+          "text": " in"
+        },
+        {
+          "index": 150,
+          "elapsedMs": 9216.442,
+          "gapMs": 61.377,
+          "text": " enterprise"
+        },
+        {
+          "index": 151,
+          "elapsedMs": 9279.463,
+          "gapMs": 63.021,
+          "text": " document"
+        },
+        {
+          "index": 152,
+          "elapsedMs": 9339.332,
+          "gapMs": 59.869,
+          "text": " management"
+        },
+        {
+          "index": 153,
+          "elapsedMs": 9400.787,
+          "gapMs": 61.455,
+          "text": " systems"
+        },
+        {
+          "index": 154,
+          "elapsedMs": 9463.062,
+          "gapMs": 62.275,
+          "text": " is"
+        },
+        {
+          "index": 155,
+          "elapsedMs": 9524.148,
+          "gapMs": 61.086,
+          "text": " the"
+        },
+        {
+          "index": 156,
+          "elapsedMs": 9583.923,
+          "gapMs": 59.775,
+          "text": " potential"
+        },
+        {
+          "index": 157,
+          "elapsedMs": 9644.714,
+          "gapMs": 60.791,
+          "text": " for"
+        },
+        {
+          "index": 158,
+          "elapsedMs": 9705.619,
+          "gapMs": 60.905,
+          "text": " generating"
+        },
+        {
+          "index": 159,
+          "elapsedMs": 9765.74,
+          "gapMs": 60.121,
+          "text": " documents"
+        },
+        {
+          "index": 160,
+          "elapsedMs": 9827.965,
+          "gapMs": 62.225,
+          "text": " that"
+        },
+        {
+          "index": 161,
+          "elapsedMs": 9888.507,
+          "gapMs": 60.542,
+          "text": " are"
+        },
+        {
+          "index": 162,
+          "elapsedMs": 9947.558,
+          "gapMs": 59.051,
+          "text": " not"
+        },
+        {
+          "index": 163,
+          "elapsedMs": 10008.521,
+          "gapMs": 60.963,
+          "text": " entirely"
+        },
+        {
+          "index": 164,
+          "elapsedMs": 10069.09,
+          "gapMs": 60.569,
+          "text": " accurate"
+        },
+        {
+          "index": 165,
+          "elapsedMs": 10130.505,
+          "gapMs": 61.415,
+          "text": " or"
+        },
+        {
+          "index": 166,
+          "elapsedMs": 10190.325,
+          "gapMs": 59.82,
+          "text": " relevant"
+        },
+        {
+          "index": 167,
+          "elapsedMs": 10253.398,
+          "gapMs": 63.073,
+          "text": ","
+        },
+        {
+          "index": 168,
+          "elapsedMs": 10314.505,
+          "gapMs": 61.107,
+          "text": " especially"
+        },
+        {
+          "index": 169,
+          "elapsedMs": 10376.106,
+          "gapMs": 61.601,
+          "text": " if"
+        },
+        {
+          "index": 170,
+          "elapsedMs": 10435.821,
+          "gapMs": 59.715,
+          "text": " the"
+        },
+        {
+          "index": 171,
+          "elapsedMs": 10496.378,
+          "gapMs": 60.557,
+          "text": " initial"
+        },
+        {
+          "index": 172,
+          "elapsedMs": 10557.984,
+          "gapMs": 61.606,
+          "text": " query"
+        },
+        {
+          "index": 173,
+          "elapsedMs": 10617.779,
+          "gapMs": 59.795,
+          "text": " is"
+        },
+        {
+          "index": 174,
+          "elapsedMs": 10679.99,
+          "gapMs": 62.211,
+          "text": " ambiguous"
+        },
+        {
+          "index": 175,
+          "elapsedMs": 10739.495,
+          "gapMs": 59.505,
+          "text": " or"
+        },
+        {
+          "index": 176,
+          "elapsedMs": 10799.622,
+          "gapMs": 60.127,
+          "text": " poorly"
+        },
+        {
+          "index": 177,
+          "elapsedMs": 10861.347,
+          "gapMs": 61.725,
+          "text": " formed"
+        },
+        {
+          "index": 178,
+          "elapsedMs": 10923.311,
+          "gapMs": 61.964,
+          "text": "."
+        },
+        {
+          "index": 179,
+          "elapsedMs": 10985.155,
+          "gapMs": 61.844,
+          "text": " This"
+        },
+        {
+          "index": 180,
+          "elapsedMs": 11044.484,
+          "gapMs": 59.329,
+          "text": " can"
+        },
+        {
+          "index": 181,
+          "elapsedMs": 11108.065,
+          "gapMs": 63.581,
+          "text": " lead"
+        },
+        {
+          "index": 182,
+          "elapsedMs": 11167.582,
+          "gapMs": 59.517,
+          "text": " to"
+        },
+        {
+          "index": 183,
+          "elapsedMs": 11229.693,
+          "gapMs": 62.111,
+          "text": " misleading"
+        },
+        {
+          "index": 184,
+          "elapsedMs": 11290.02,
+          "gapMs": 60.327,
+          "text": " or"
+        },
+        {
+          "index": 185,
+          "elapsedMs": 11350.168,
+          "gapMs": 60.148,
+          "text": " irrelevant"
+        },
+        {
+          "index": 186,
+          "elapsedMs": 11411.313,
+          "gapMs": 61.145,
+          "text": " results"
+        },
+        {
+          "index": 187,
+          "elapsedMs": 11472.734,
+          "gapMs": 61.421,
+          "text": ","
+        },
+        {
+          "index": 188,
+          "elapsedMs": 11536.051,
+          "gapMs": 63.317,
+          "text": " necess"
+        },
+        {
+          "index": 189,
+          "elapsedMs": 11596.524,
+          "gapMs": 60.473,
+          "text": "itating"
+        },
+        {
+          "index": 190,
+          "elapsedMs": 11657.299,
+          "gapMs": 60.775,
+          "text": " careful"
+        },
+        {
+          "index": 191,
+          "elapsedMs": 11720.107,
+          "gapMs": 62.808,
+          "text": " user"
+        },
+        {
+          "index": 192,
+          "elapsedMs": 11782.077,
+          "gapMs": 61.97,
+          "text": " input"
+        },
+        {
+          "index": 193,
+          "elapsedMs": 11843.288,
+          "gapMs": 61.211,
+          "text": " and"
+        },
+        {
+          "index": 194,
+          "elapsedMs": 11904.066,
+          "gapMs": 60.778,
+          "text": " validation"
+        },
+        {
+          "index": 195,
+          "elapsedMs": 11966.842,
+          "gapMs": 62.776,
+          "text": "."
+        }
+      ],
+      "error": null
+    }
+  ],
+  "comparisons": [
+    {
+      "pair": 1,
+      "order": "buffered, streaming",
+      "bufferedTotalMs": 12141.305,
+      "streamingFirstChunkMs": 99.855,
+      "streamingTotalMs": 12031.215,
+      "firstTextGainMs": 12041.45,
+      "streamingMinusBufferedMs": -110.09,
+      "bufferedChars": 1087,
+      "streamingChars": 1087,
+      "streamingChunks": 195,
+      "sameText": true
+    }
+  ],
+  "error": null
+}

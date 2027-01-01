@@ -19,4 +19,14 @@ public interface IChatService
         IReadOnlyList<ConversationMessage> messages,
         GenerationOptions? options,
         CancellationToken cancellationToken = default);
+
+    IAsyncEnumerable<string> GetStreamingResponseAsync(
+        string message,
+        GenerationOptions? options = null,
+        CancellationToken cancellationToken = default);
+
+    IAsyncEnumerable<string> GetConversationStreamingResponseAsync(
+        IReadOnlyList<ConversationMessage> messages,
+        GenerationOptions? options = null,
+        CancellationToken cancellationToken = default);
 }

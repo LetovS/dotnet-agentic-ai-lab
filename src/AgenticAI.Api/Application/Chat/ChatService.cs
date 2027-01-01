@@ -1,3 +1,5 @@
+using System.Runtime.CompilerServices;
+
 using Microsoft.Extensions.AI;
 
 namespace AgenticAI.Api.Application.Chat;
@@ -66,6 +68,58 @@ public sealed class ChatService : IChatService
             cancellationToken);
 
         return response.Text;
+    }
+
+    public IAsyncEnumerable<string> GetStreamingResponseAsync(
+        string message,
+        GenerationOptions? options = null,
+        CancellationToken cancellationToken = default)
+    {
+        var messages = new[]
+        {
+        new ConversationMessage(
+            ConversationRole.User,
+            message)
+    };
+
+        return GetConversationStreamingResponseAsync(
+            messages,
+            options,
+            cancellationToken);
+    }
+
+    public async IAsyncEnumerable<string> GetConversationStreamingResponseAsync(
+        IReadOnlyList<ConversationMessage> messages,
+        GenerationOptions? options = null,
+        [EnumeratorCancellation] CancellationToken cancellationToken = default)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+
+        var chatMessages = messages
+            .Select(MapMessage)
+            .ToArray();
+
+        var chatOptions = MapOptions(options);
+
+        var updates = _chatClient.GetStreamingResponseAsync(
+            chatMessages,
+            chatOptions,
+            cancellationToken);
+
+        await foreach (var update in updates
+            .WithCancellation(cancellationToken))
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+
+            var text = update.Text;
+
+            if (!string.IsNullOrEmpty(text))
+            {
+                yield return text;
+            }
+        }
+
+        cancellationToken.ThrowIfCancellationRequested();
     }
 
     private static ChatMessage MapMessage(
