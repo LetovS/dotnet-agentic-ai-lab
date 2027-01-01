@@ -33,11 +33,14 @@ public sealed class ChatServiceTests : IDisposable
         var chatService = new ChatService(fakeChatClient);
 
         // Act
-        var result = await chatService.GetResponseAsync(TEST_MESSAGE, expectedToken);
+        var result = await chatService.GetResponseAsync(
+            TEST_MESSAGE,
+            expectedToken);
 
         // Assert
         Assert.Equal(TEST_RESPONSE, result);
         Assert.Equal(1, fakeChatClient.GetResponseCallCount);
+        Assert.Null(fakeChatClient.ReceivedOptions);
     }
 
     [Fact]
@@ -93,6 +96,8 @@ public sealed class ChatServiceTests : IDisposable
 
         // Assert
         Assert.Equal(expectedResponse, response);
+        Assert.Equal(1, fakeChatClient.GetResponseCallCount);
+        Assert.Null(fakeChatClient.ReceivedOptions);
     }
 
     [Fact]
@@ -193,6 +198,230 @@ public sealed class ChatServiceTests : IDisposable
 
         // Assert
         Assert.Equal(0, fakeChatClient.GetResponseCallCount);
+    }
+
+    [Fact]
+    public async Task GetResponseAsync_WhenOptionsProvided_ForwardsAllOptions()
+    {
+        // Arrange
+        var fakeChatClient = new FakeChatClient(TEST_RESPONSE);
+        var service = new ChatService(fakeChatClient);
+
+        var options = new GenerationOptions
+        {
+            Temperature = 0.3,
+            TopP = 0.9,
+            TopK = 40,
+            MaxOutputTokens = 256,
+            Seed = 42
+        };
+
+        // Act
+        var response = await service.GetResponseAsync(
+            TEST_MESSAGE,
+            options,
+            TestContext.Current.CancellationToken);
+
+        // Assert
+        var received = Assert.IsType<ChatOptions>(
+            fakeChatClient.ReceivedOptions);
+
+        Assert.Equal(0.3f, received.Temperature);
+        Assert.Equal(0.9f, received.TopP);
+        Assert.Equal(40, received.TopK);
+        Assert.Equal(256, received.MaxOutputTokens);
+        Assert.Equal(42L, received.Seed);
+
+        Assert.Equal(TEST_RESPONSE, response);
+        Assert.Equal(1, fakeChatClient.GetResponseCallCount);
+    }
+
+    [Fact]
+    public async Task GetConversationResponseAsync_WhenOptionsProvided_ForwardsAllOptions()
+    {
+        // Arrange
+        var fakeChatClient = new FakeChatClient(TEST_RESPONSE);
+        var service = new ChatService(fakeChatClient);
+
+        var messages = CreateConversation();
+
+        var options = new GenerationOptions
+        {
+            Temperature = 0.7,
+            TopP = 0.8,
+            TopK = 20,
+            MaxOutputTokens = 512,
+            Seed = 123
+        };
+
+        // Act
+        var response = await service.GetConversationResponseAsync(
+            messages,
+            options,
+            TestContext.Current.CancellationToken);
+
+        // Assert
+        var received = Assert.IsType<ChatOptions>(
+            fakeChatClient.ReceivedOptions);
+
+        Assert.Equal(0.7f, received.Temperature);
+        Assert.Equal(0.8f, received.TopP);
+        Assert.Equal(20, received.TopK);
+        Assert.Equal(512, received.MaxOutputTokens);
+        Assert.Equal(123L, received.Seed);
+
+        Assert.Equal(messages.Count, fakeChatClient.ReceivedMessages.Count);
+        Assert.Equal(TEST_RESPONSE, response);
+        Assert.Equal(1, fakeChatClient.GetResponseCallCount);
+    }
+
+    [Fact]
+    public async Task GetResponseAsync_WhenOptionsPartiallyProvided_PreservesZeroAndNullValues()
+    {
+        // Arrange
+        var fakeChatClient = new FakeChatClient(TEST_RESPONSE);
+        var service = new ChatService(fakeChatClient);
+
+        var options = new GenerationOptions
+        {
+            Temperature = 0,
+            Seed = 0
+        };
+
+        // Act
+        await service.GetResponseAsync(
+            TEST_MESSAGE,
+            options,
+            TestContext.Current.CancellationToken);
+
+        // Assert
+        var received = Assert.IsType<ChatOptions>(
+            fakeChatClient.ReceivedOptions);
+
+        Assert.Equal(0.0f, received.Temperature);
+        Assert.Equal(0L, received.Seed);
+
+        Assert.Null(received.TopP);
+        Assert.Null(received.TopK);
+        Assert.Null(received.MaxOutputTokens);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task GetResponseAsync_WhenOptionsAreUnset_ForwardsNullOptions(
+    bool useEmptyOptions)
+    {
+        // Arrange
+        var fakeChatClient = new FakeChatClient(TEST_RESPONSE);
+        var service = new ChatService(fakeChatClient);
+
+        GenerationOptions? options = useEmptyOptions
+            ? new GenerationOptions()
+            : null;
+
+        // Act
+        await service.GetResponseAsync(
+            TEST_MESSAGE,
+            options,
+            TestContext.Current.CancellationToken);
+
+        // Assert
+        Assert.Null(fakeChatClient.ReceivedOptions);
+        Assert.Equal(1, fakeChatClient.GetResponseCallCount);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task GetConversationResponseAsync_WhenOptionsAreUnset_ForwardsNullOptions(
+        bool useEmptyOptions)
+    {
+        // Arrange
+        var fakeChatClient = new FakeChatClient(TEST_RESPONSE);
+        var service = new ChatService(fakeChatClient);
+
+        var messages = CreateConversation();
+
+        GenerationOptions? options = useEmptyOptions
+            ? new GenerationOptions()
+            : null;
+
+        // Act
+        await service.GetConversationResponseAsync(
+            messages,
+            options,
+            TestContext.Current.CancellationToken);
+
+        // Assert
+        Assert.Null(fakeChatClient.ReceivedOptions);
+        Assert.Equal(1, fakeChatClient.GetResponseCallCount);
+    }
+
+    [Fact]
+    public async Task GetResponseAsync_WhenCalledMultipleTimes_IsolatesOptionsBetweenRequests()
+    {
+        // Arrange
+        var fakeChatClient = new FakeChatClient(TEST_RESPONSE);
+        var service = new ChatService(fakeChatClient);
+
+        var firstOptions = new GenerationOptions
+        {
+            Temperature = 0,
+            TopK = 40,
+            MaxOutputTokens = 64,
+            Seed = 42
+        };
+
+        var secondOptions = new GenerationOptions
+        {
+            Temperature = 1.2,
+            MaxOutputTokens = 1024
+        };
+
+        var cancellationToken =
+            TestContext.Current.CancellationToken;
+
+        // Act
+        await service.GetResponseAsync(
+            TEST_MESSAGE,
+            firstOptions,
+            cancellationToken);
+
+        var firstReceived = fakeChatClient.ReceivedOptions;
+
+        await service.GetResponseAsync(
+            TEST_MESSAGE,
+            secondOptions,
+            cancellationToken);
+
+        var secondReceived = fakeChatClient.ReceivedOptions;
+
+        await service.GetResponseAsync(
+            TEST_MESSAGE,
+            cancellationToken);
+
+        var thirdReceived = fakeChatClient.ReceivedOptions;
+
+        // Assert
+        Assert.NotNull(firstReceived);
+        Assert.NotNull(secondReceived);
+
+        Assert.NotSame(firstReceived, secondReceived);
+
+        Assert.Equal(0.0f, firstReceived.Temperature);
+        Assert.Equal(40, firstReceived.TopK);
+        Assert.Equal(64, firstReceived.MaxOutputTokens);
+        Assert.Equal(42L, firstReceived.Seed);
+
+        Assert.Equal(1.2f, secondReceived.Temperature);
+        Assert.Equal(1024, secondReceived.MaxOutputTokens);
+        Assert.Null(secondReceived.TopK);
+        Assert.Null(secondReceived.Seed);
+
+        Assert.Null(thirdReceived);
+
+        Assert.Equal(3, fakeChatClient.GetResponseCallCount);
     }
 
     private static IReadOnlyList<ConversationMessage> CreateConversation()
