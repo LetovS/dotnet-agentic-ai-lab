@@ -18,8 +18,8 @@ The project is educational and portfolio-oriented. It is API-first, uses local O
 2. Create a GitHub Issue when a task is ready to be implemented or researched. Do not create Issues for every distant roadmap item in advance; this keeps the tracker actionable.
 3. One Issue should describe one independently verifiable outcome. Split a substage further only when it has separate acceptance criteria or can be delivered independently.
 4. Assign each Issue a Roadmap ID, a type label, an area label, a priority, and a milestone.
-5. Implement work on a short-lived branch from `develop`; merge feature PRs into `develop`. Merge `develop` into `main` through a release PR.
-6. Every PR must pass CI. Tests follow Arrange–Act–Assert (AAA).
+5. Implement work on a short-lived branch from `develop`, preferably linked to its Issue via `gh issue develop`; merge feature PRs into `develop`. Close Issues manually after merge when `develop` is not the default branch. Merge `develop` into `main` through a release PR.
+6. Every PR must pass CI. Tests follow Arrange–Act–Assert (AAA). Keep up to five simple theory cases inline; move bulky or complex data to feature-specific typed `TheoryData`/`ClassData` in `TestData`, or use `MemberData` when appropriate.
 7. Keep this file as the high-level source of truth. Update checkboxes when a milestone or substage is completed; link the corresponding Issue in the task text when it exists.
 
 ## Status legend
@@ -34,10 +34,10 @@ The project is educational and portfolio-oriented. It is API-first, uses local O
 
 | Area | Current state |
 |---|---|
-| API | ASP.NET Core Web API on `net9.0`; synchronous `POST /api/chat` is implemented |
+| API | ASP.NET Core Web API on `net9.0`; non-streaming `POST /api/chat` and stateless `POST /api/chat/conversation` are implemented |
 | API documentation | Classic Swagger UI via Swashbuckle; Chat API request/response schemas are exposed |
 | Tests | xUnit v3; AAA; unit and `WebApplicationFactory` integration tests; provider isolated with `FakeChatClient` |
-| Local inference | Ollama on a separate PC; `qwen2.5:3b` verified in CPU-only mode; live Chat API smoke test is pending |
+| Local inference | Ollama on a separate PC; `qwen2.5:3b` verified in CPU-only mode; live single-message and multi-turn responses observed; runtime context 4,096 tokens in the tested setup |
 | AI abstraction | `IChatClient` is registered through `OllamaSharp`; endpoint and model are loaded from validated `AI:Ollama` configuration |
 | Coding style | `.editorconfig`: no primary constructors, private `_camelCase` fields, uppercase constants |
 | Secrets | Local credentials belong in ASP.NET Core User Secrets; never commit secrets |
@@ -65,14 +65,21 @@ The project is educational and portfolio-oriented. It is API-first, uses local O
 **Goal:** understand and implement the application-to-model boundary before introducing agent orchestration.
 
 - [x] **01.1 — Ollama provider integration**: register `IChatClient` using `OllamaSharp`; load endpoint and model from validated `AI:Ollama` configuration; cover provider registration, endpoint/model mapping, lifetime, and invalid configuration with automated tests.
-- [x] **01.2 — Chat API contract** (Issue #3): define request/response DTOs and implement the first synchronous chat endpoint.
+- [x] **01.2 — Chat API contract** (Issue #3): define request/response DTOs and implement the first non-streaming chat endpoint.
   - [x] **01.2.1 — Chat contracts**: add request/response DTOs and request validation.
   - [x] **01.2.2 — Chat application service**: implement `IChatService`/`ChatService` using `IChatClient`; keep provider details outside the application contract.
   - [x] **01.2.3 — Chat controller**: expose `POST /api/chat`, return the response DTO, and propagate request cancellation.
   - [x] **01.2.4 — Chat service unit tests**: verify response mapping, user-message forwarding, and cancellation-token forwarding with `FakeChatClient`.
   - [x] **01.2.5 — API integration tests**: verify valid/invalid HTTP requests and Swagger using `WebApplicationFactory` with a fake `IChatClient`.
-  - [x] **01.2.6 — Documentation and acceptance**: bilingual README and roadmap updates are prepared; complete final Release verification, a successful live `POST /api/chat` smoke test against Ollama, and PR merge into `develop` (then close Issue #3).
-- [ ] **01.3 — Conversation messages**: support system, user, and assistant roles; define how conversation history is passed and bounded.
+  - [x] **01.2.6 — Documentation and acceptance**: documentation, live Ollama smoke test, PR merge into `develop`, and Issue #3 closure confirmed.
+- [ ] **01.3 — Conversation messages** (Issue #5): support system, user, and assistant roles; define how conversation history is passed and bounded.
+  - [x] **01.3.1 — Conversation contracts**: add ordered message DTOs, role values, and the request contract; reuse the chat response.
+  - [x] **01.3.2 — Conversation validation**: validate roles, content, system-message placement, final user role, null entries, and history limits (20 messages, 4,000 UTF-16 code units per message, 8,000 total); 34 new validation test cases passed.
+  - [x] **01.3.3 — Application service and message mapping**: map application messages to `ChatMessage`; share the provider call with the single-message endpoint.
+  - [x] **01.3.4 — Conversation endpoint**: expose `POST /api/chat/conversation`; live history and system-language instruction verified. Preserve the existing endpoint and semantic message order.
+  - [x] **01.3.5 — Service unit tests**: verify response, message role/content/order, a single provider call, cancellation-token forwarding, and rejection of unsupported internal roles.
+  - [ ] **01.3.6 — API integration tests**: prepared 21 cases for Swagger, valid histories, invalid HTTP requests, and limits; extract bulky invalid JSON cases to typed `ClassData`. Confirm all integration cases and existing tests pass locally and commit the tests.
+  - [ ] **01.3.7 — Documentation and acceptance**: bilingual documentation prepared; positive live multi-turn and system-prompt checks completed. Confirm negative cases and single-message regression, final Release restore/build/test and CI, merge PR into `develop`, then close Issue #5. Persistent memory, token-based history management and tool calling remain out of scope.
 - [ ] **01.4 — Generation options**: configure temperature, context length, output token limit, and other supported parameters without leaking provider details into controllers.
 - [ ] **01.5 — Streaming**: expose streamed model output and handle client disconnects/cancellation.
 - [ ] **01.6 — Reliability**: handle unavailable model/server, timeouts, cancellation, invalid responses, and bounded retries where appropriate.

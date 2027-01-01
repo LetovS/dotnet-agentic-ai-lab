@@ -74,4 +74,146 @@ public sealed class ChatServiceTests : IDisposable
             expectedToken,
             fakeChatClient.ReceivedCancellationToken);
     }
+
+    [Fact]
+    public async Task GetConversationResponseAsync_WhenCalled_ReturnsResponse()
+    {
+        // Arrange
+        const string expectedResponse = "Your favorite language is C#.";
+
+        var fakeChatClient = new FakeChatClient(expectedResponse);
+        var service = new ChatService(fakeChatClient);
+
+        var messages = CreateConversation();
+
+        // Act
+        var response = await service.GetConversationResponseAsync(
+            messages,
+            TestContext.Current.CancellationToken);
+
+        // Assert
+        Assert.Equal(expectedResponse, response);
+    }
+
+    [Fact]
+    public async Task GetConversationResponseAsync_WhenCalled_ForwardsAllMessagesInOrder()
+    {
+        // Arrange
+        var fakeChatClient = new FakeChatClient("Test response");
+        var service = new ChatService(fakeChatClient);
+
+        var messages = CreateConversation();
+
+        // Act
+        await service.GetConversationResponseAsync(
+            messages,
+            TestContext.Current.CancellationToken);
+
+        // Assert
+        Assert.NotNull(fakeChatClient.ReceivedMessages);
+
+        Assert.Collection(
+            fakeChatClient.ReceivedMessages,
+            message =>
+            {
+                Assert.Equal(ChatRole.System, message.Role);
+                Assert.Equal(messages[0].Content, message.Text);
+            },
+            message =>
+            {
+                Assert.Equal(ChatRole.User, message.Role);
+                Assert.Equal(messages[1].Content, message.Text);
+            },
+            message =>
+            {
+                Assert.Equal(ChatRole.Assistant, message.Role);
+                Assert.Equal(messages[2].Content, message.Text);
+            },
+            message =>
+            {
+                Assert.Equal(ChatRole.User, message.Role);
+                Assert.Equal(messages[3].Content, message.Text);
+            });
+
+        Assert.Equal(1, fakeChatClient.GetResponseCallCount);
+    }
+
+    [Fact]
+    public async Task GetConversationResponseAsync_WhenCalled_ForwardsCancellationToken()
+    {
+        // Arrange
+        using var cancellationTokenSource =
+            CancellationTokenSource.CreateLinkedTokenSource(
+                TestContext.Current.CancellationToken);
+
+        var fakeChatClient = new FakeChatClient("Test response");
+        var service = new ChatService(fakeChatClient);
+
+        var messages = CreateConversation();
+        var cancellationToken = cancellationTokenSource.Token;
+
+        // Act
+        await service.GetConversationResponseAsync(
+            messages,
+            cancellationToken);
+
+        // Assert
+        Assert.Equal(
+            cancellationToken,
+            fakeChatClient.ReceivedCancellationToken);
+    }
+
+    [Fact]
+    public async Task GetConversationResponseAsync_WhenRoleIsUnsupported_ThrowsException()
+    {
+        // Arrange
+        var fakeChatClient = new FakeChatClient("Test response");
+        var service = new ChatService(fakeChatClient);
+
+        var messages = new[]
+        {
+        new ConversationMessage(
+            ConversationRole.System,
+            "You are a helpful assistant."),
+
+        new ConversationMessage(
+            (ConversationRole)999,
+            "Unsupported message"),
+
+        new ConversationMessage(
+            ConversationRole.User,
+            "Hello")
+    };
+
+        // Act
+        await Assert.ThrowsAsync<ArgumentOutOfRangeException>(
+            () => service.GetConversationResponseAsync(
+                messages,
+                TestContext.Current.CancellationToken));
+
+        // Assert
+        Assert.Equal(0, fakeChatClient.GetResponseCallCount);
+    }
+
+    private static IReadOnlyList<ConversationMessage> CreateConversation()
+    {
+        return
+        [
+            new ConversationMessage(
+                ConversationRole.System,
+                "You are a helpful assistant."),
+
+            new ConversationMessage(
+                ConversationRole.User,
+                "My favorite language is C#."),
+
+            new ConversationMessage(
+                ConversationRole.Assistant,
+                "C# is a great language."),
+
+            new ConversationMessage(
+                ConversationRole.User,
+                "What is my favorite language?")
+        ];
+    }
 }

@@ -36,4 +36,47 @@ public sealed class ChatController : ControllerBase
             Response = response
         });
     }
+
+    [HttpPost("conversation")]
+    [ProducesResponseType(
+        typeof(ChatResponseDto),
+        StatusCodes.Status200OK)]
+    [ProducesResponseType(
+        typeof(ValidationProblemDetails),
+        StatusCodes.Status400BadRequest)]
+    public async Task<ActionResult<ChatResponseDto>> PostConversation(
+        [FromBody] ConversationRequestDto request,
+        CancellationToken cancellationToken)
+    {
+        var messages = request.Messages
+            .Select(MapMessage)
+            .ToArray();
+
+        var response = await _chatService.GetConversationResponseAsync(
+            messages,
+            cancellationToken);
+
+        return Ok(new ChatResponseDto
+        {
+            Response = response
+        });
+    }
+
+    private static ConversationMessage MapMessage(
+        ConversationMessageDto message)
+    {
+        var role = message.Role switch
+        {
+            ConversationMessageRoles.SYSTEM => ConversationRole.System,
+            ConversationMessageRoles.USER => ConversationRole.User,
+            ConversationMessageRoles.ASSISTANT => ConversationRole.Assistant,
+
+            _ => throw new ArgumentOutOfRangeException(
+                nameof(message),
+                message.Role,
+                "Unsupported conversation role.")
+        };
+
+        return new ConversationMessage(role, message.Content);
+    }
 }
