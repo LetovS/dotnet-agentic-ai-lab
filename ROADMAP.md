@@ -80,10 +80,20 @@ The project is educational and portfolio-oriented. It is API-first, uses local O
   - [x] **01.3.5 — Service unit tests**: verify response, message role/content/order, a single provider call, cancellation-token forwarding, and rejection of unsupported internal roles.
   - [ ] **01.3.6 — API integration tests**: prepared 21 cases for Swagger, valid histories, invalid HTTP requests, and limits; extract bulky invalid JSON cases to typed `ClassData`. Confirm all integration cases and existing tests pass locally and commit the tests.
   - [ ] **01.3.7 — Documentation and acceptance**: bilingual documentation prepared; positive live multi-turn and system-prompt checks completed. Confirm negative cases and single-message regression, final Release restore/build/test and CI, merge PR into `develop`, then close Issue #5. Persistent memory, token-based history management and tool calling remain out of scope.
-- [ ] **01.4 — Generation options**: configure temperature, context length, output token limit, and other supported parameters without leaking provider details into controllers.
+- [ ] **01.4 — Generation options** (Issue #7): provider-independent generation controls and validated provider context configuration.
+  - [x] **01.4.1 — Contracts**: optional generation options and inclusive limits for both chat endpoints.
+  - [x] **01.4.2 — DTO validation**: 27 boundary/null/invalid cases.
+  - [x] **01.4.3 — Application mapping**: provider-independent options, mapping to `ChatOptions`, existing overloads preserved.
+  - [x] **01.4.4 — Context configuration**: validated `ContextLength`, Ollama adapter, registration and wire-contract tests; 4096/8192 verified against the model.
+  - [x] **01.4.5 — Service tests**: mapping, null/zero handling, per-call isolation.
+  - [x] **01.4.6 — API integration tests**: 30 HTTP/Swagger scenarios.
+  - [x] **01.4.7 — Generation experiments**: [Qwen2.5:3b report](docs/research/01-generation-options/README.md) covers Temperature, TopK, TopP, Seed, MaxOutputTokens, repeatability, cache diagnostics, prompt optimization and formal evaluation.
+  - [ ] **01.4.8 — Documentation and acceptance**: bilingual documentation prepared; verify applied files and experiment script/evidence, final Release restore/build/test, CI, merge PR into `develop`, then close Issue #7.
 - [ ] **01.5 — Streaming**: expose streamed model output and handle client disconnects/cancellation.
 - [ ] **01.6 — Reliability**: handle unavailable model/server, timeouts, cancellation, invalid responses, and bounded retries where appropriate.
-- [ ] **01.7 — Baseline benchmark**: record model, quantization, context, prompt/output token counts, load time, generation time, and tokens/sec.
+- [ ] **01.7 — Baseline benchmark**: record actual model identity, quantization, context, prompt/output token counts, finish reason, load/prefill/decode time, streaming TTFT and tokens/sec. Distinguish cold model, warm model and repeated prompt; compare Qwen2.5:3b and Qwen3.5:9b with explicit thinking settings where supported. See [research methodology](docs/research/01-generation-options/methodology.md).
+
+Optional learning: [LLM internals and mental models](docs/research/01-generation-options/mental-models.md). Next implementation step after 01.4 acceptance is 01.5. The 01.3 acceptance checklist is retained from the previous snapshot; reconcile Issue #5 with GitHub.
 
 **Exit criteria:** Chat API works through `IChatClient`; provider configuration is externalized; request validation, service behavior, HTTP contract, Swagger, and cancellation propagation have deterministic automated coverage; a live Ollama request is verified; provider-failure handling and a repeatable local benchmark are completed in 01.6 and 01.7 respectively.
 

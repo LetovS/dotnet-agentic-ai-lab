@@ -6,4 +6,6 @@ public sealed class ChatRequestDto
 {
     [Required]
     public string Message { get; init; } = string.Empty;
+
+    public GenerationOptionsDto? Options { get; init; }
 }

@@ -15,6 +15,17 @@ public sealed class ChatService : IChatService
         string message,
         CancellationToken cancellationToken = default)
     {
+        return GetResponseAsync(
+            message,
+            options: null,
+            cancellationToken: cancellationToken);
+    }
+
+    public Task<string> GetResponseAsync(
+        string message,
+        GenerationOptions? options,
+        CancellationToken cancellationToken = default)
+    {
         var messages = new[]
         {
             new ConversationMessage(
@@ -24,20 +35,35 @@ public sealed class ChatService : IChatService
 
         return GetConversationResponseAsync(
             messages,
+            options,
             cancellationToken);
+    }
+
+    public Task<string> GetConversationResponseAsync(
+        IReadOnlyList<ConversationMessage> messages,
+        CancellationToken cancellationToken = default)
+    {
+        return GetConversationResponseAsync(
+            messages,
+            options: null,
+            cancellationToken: cancellationToken);
     }
 
     public async Task<string> GetConversationResponseAsync(
         IReadOnlyList<ConversationMessage> messages,
+        GenerationOptions? options,
         CancellationToken cancellationToken = default)
     {
         var chatMessages = messages
             .Select(MapMessage)
             .ToArray();
 
+        var chatOptions = MapOptions(options);
+
         var response = await _chatClient.GetResponseAsync(
             chatMessages,
-            cancellationToken: cancellationToken);
+            chatOptions,
+            cancellationToken);
 
         return response.Text;
     }
@@ -58,5 +84,30 @@ public sealed class ChatService : IChatService
         };
 
         return new ChatMessage(role, message.Content);
+    }
+
+    private static ChatOptions? MapOptions(
+        GenerationOptions? options)
+    {
+        if (options is null or
+            {
+                Temperature: null,
+                TopP: null,
+                TopK: null,
+                MaxOutputTokens: null,
+                Seed: null
+            })
+        {
+            return null;
+        }
+
+        return new ChatOptions
+        {
+            Temperature = (float?)options.Temperature,
+            TopP = (float?)options.TopP,
+            TopK = options.TopK,
+            MaxOutputTokens = options.MaxOutputTokens,
+            Seed = options.Seed
+        };
     }
 }

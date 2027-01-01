@@ -10,6 +10,7 @@ A .NET laboratory for building local LLM applications, AI agents, intelligent wo
 - `POST /api/chat/conversation` accepts an ordered message history with `system`, `user`, and `assistant` roles; the API is stateless and preserves the supplied order.
 - ASP.NET Core `[ApiController]` validation rejects invalid messages and conversation histories with HTTP 400.
 - Live single-message and multi-turn requests have been verified with `qwen2.5:3b`; the observed output quality varies.
+- Both chat endpoints support optional generation controls; provider context length is configured separately.
 - Unit and API integration tests cover DTO validation, `ChatService`, the HTTP contract, and Swagger. Tests use `FakeChatClient` and do not require a running Ollama instance.
 - Ollama inference is hosted on a separate PC; `qwen2.5:3b` has been verified in CPU-only mode.
 - `IChatClient` is registered through `OllamaSharp` (`OllamaApiClient`); the Ollama endpoint and model are loaded from `AI:Ollama` configuration and validated at startup.
@@ -19,6 +20,7 @@ A .NET laboratory for building local LLM applications, AI agents, intelligent wo
 ## Documentation
 
 - [Roadmap](ROADMAP.md) | [Russian roadmap](ROADMAP.ru.md)
+- [Generation options research](docs/research/01-generation-options/README.md) | [Russian report](docs/research/01-generation-options/README.ru.md)
 - [Contributing and development workflow](CONTRIBUTING.md)
 - [Russian README](README.ru.md)
 
@@ -33,12 +35,12 @@ A .NET laboratory for building local LLM applications, AI agents, intelligent wo
 
 ## Getting started
 
-Requirements: .NET 9 SDK for the current temporary target. See Roadmap `00.5` for the .NET 10 LTS migration.
+Requirements: projects temporarily target `net9.0`; use the .NET 10 SDK with Microsoft Testing Platform (`global.json`) and a compatible .NET 9 runtime for execution. See Roadmap `00.5` for the .NET 10 LTS migration.
 
 ```powershell
 dotnet restore AgenticAI.sln
 dotnet build AgenticAI.sln --configuration Release
-dotnet test AgenticAI.sln --configuration Release
+dotnet test --solution AgenticAI.sln --configuration Release
 dotnet run --project src/AgenticAI.Api
 ```
 
@@ -125,6 +127,37 @@ Invalid requests return `400 Bad Request` with `ValidationProblemDetails` before
 - The entire history is forwarded in one `IChatClient.GetResponseAsync` call, with cancellation propagated. Tool calling is deferred to Stage 03.
 - Client-provided system instructions and synthetic assistant messages are supported for laboratory experiments, not trusted as server authorization or evidence of earlier model output. In a production agent, the server should control privileged instructions, trusted context, and tool permissions.
 - Context augmentation can improve answers without retraining the model; it does not guarantee factual accuracy or persist knowledge between requests. The live RAG explanation experiment is a qualitative observation, not an automated evaluation or a RAG implementation.
+
+### Generation options (01.4)
+
+Both endpoints (`POST /api/chat` and `POST /api/chat/conversation`) accept an optional `options` object. Single-message example:
+
+```json
+{
+  "message": "Suggest five names for a document assistant.",
+  "options": {
+    "temperature": 0.8,
+    "topP": 0.9,
+    "topK": 40,
+    "maxOutputTokens": 128,
+    "seed": 42
+  }
+}
+```
+
+| Field | Inclusive range |
+|---|---|
+| `temperature` | 0–2 |
+| `topP` | 0.01–1 |
+| `topK` | 1–100 |
+| `maxOutputTokens` | 1–1024 |
+| `seed` | 0–2147483647 |
+
+All fields are optional. Missing `options`, `null` or `{}` apply no caller overrides; explicit zero for `temperature` and `seed` is preserved. Invalid parameters return HTTP 400. These are educational API limits, not the complete set of Ollama capabilities.
+
+`GenerationOptionsDto` maps to the provider-independent application `GenerationOptions`, then to Microsoft.Extensions.AI `ChatOptions`. Calls have independent options. Context length is configured with `AI:Ollama:ContextLength` (default 4096, allowed 1024–32768), validated at startup and mapped by the provider adapter to `num_ctx`. It is not a request option; the configuration range does not imply every model supports every value.
+
+**Research:** [Generation Options — EN](docs/research/01-generation-options/README.md) | [RU](docs/research/01-generation-options/README.ru.md). Includes reproducibility, cache diagnostics, prompt optimization, k6 evidence, formal evaluation and mental models. Qwen2.5:3b experiments are documented; comparison with Qwen3.5:9b moves to 01.7.
 
 ### Testing conventions
 
@@ -231,7 +264,8 @@ The inference host may be a separate machine running Ollama. Provider settings l
   "AI": {
     "Ollama": {
       "Endpoint": "http://127.0.0.1:11434",
-      "Model": "qwen2.5:3b"
+      "Model": "qwen2.5:3b",
+      "ContextLength": 4096
     }
   }
 }
@@ -242,6 +276,7 @@ Override machine-specific values with environment variables when the API and Oll
 ```powershell
 $env:AI__Ollama__Endpoint = "http://<inference-host>:11434"
 $env:AI__Ollama__Model = "qwen2.5:3b"
+$env:AI__Ollama__ContextLength = "4096"
 ```
 
 The endpoint must be an absolute HTTP or HTTPS URL; configuration is validated at application startup. Do not hard-code machine-specific addresses in application logic. Keep credentials in ASP.NET Core User Secrets and never commit credentials, private datasets, or model binaries.

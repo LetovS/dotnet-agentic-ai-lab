@@ -8,6 +8,8 @@ public sealed class ConversationRequestDto : IValidatableObject
     public IReadOnlyList<ConversationMessageDto> Messages { get; init; }
         = Array.Empty<ConversationMessageDto>();
 
+    public GenerationOptionsDto? Options { get; init; }
+
     public IEnumerable<ValidationResult> Validate(
         ValidationContext validationContext)
     {

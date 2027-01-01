@@ -6,8 +6,9 @@ public sealed class FakeChatClient : IChatClient
 {
     private readonly ChatResponse _response;
 
-    public IReadOnlyList<ChatMessage> ReceivedMessages { get; private set; }
-        = Array.Empty<ChatMessage>();
+    public IReadOnlyList<ChatMessage> ReceivedMessages { get; private set; } = [];
+
+    public ChatOptions? ReceivedOptions { get; private set; }
 
     public CancellationToken ReceivedCancellationToken { get; private set; }
 
@@ -25,6 +26,7 @@ public sealed class FakeChatClient : IChatClient
         CancellationToken cancellationToken = default)
     {
         ReceivedMessages = chatMessages.ToArray();
+        ReceivedOptions = options;
         ReceivedCancellationToken = cancellationToken;
         GetResponseCallCount++;
 

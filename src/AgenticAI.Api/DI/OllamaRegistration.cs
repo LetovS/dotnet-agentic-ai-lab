@@ -1,5 +1,8 @@
+using AgenticAI.Api.Infrastructure.Ollama;
 using AgenticAI.Api.Options;
+
 using Microsoft.Extensions.Options;
+
 using OllamaSharp;
 
 namespace AgenticAI.Api.DI;
@@ -16,9 +19,13 @@ public static class OllamaRegistration
                     .GetRequiredService<IOptions<OllamaOptions>>()
                     .Value;
 
-                return new OllamaApiClient(
+                var ollamaClient = new OllamaApiClient(
                     new Uri(options.Endpoint),
                     options.Model);
+
+                return OllamaChatClientPipeline.Create(
+                    ollamaClient,
+                    options.ContextLength);
             },
             ServiceLifetime.Singleton);
 

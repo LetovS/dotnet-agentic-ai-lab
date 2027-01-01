@@ -47,9 +47,22 @@
   - [ ] `01.3.6` — подготовлены 21 интеграционный сценарий; объёмные JSON-сценарии выносятся в `ClassData`. Подтвердить локальный прогон и коммит.
   - [ ] `01.3.7` — документация подготовлена; позитивный smoke test выполнен. Подтвердить негативные сценарии, регрессию одиночного запроса, итоговую Release-проверку и CI; влить PR и закрыть Issue #5.
 
+- [ ] `01.4` — Generation Options (GitHub Issue #7):
+  - [x] `01.4.1` — необязательный DTO параметров, диапазоны, оба endpoint.
+  - [x] `01.4.2` — 27 сценариев валидации DTO.
+  - [x] `01.4.3` — Application Model, маппинг в `ChatOptions`, сохранение старых вызовов.
+  - [x] `01.4.4` — серверный `ContextLength`, адаптер Ollama, тесты wire contract и конфигурации; 4096/8192 проверены на модели.
+  - [x] `01.4.5` — unit-тесты маппинга, null/zero и изоляции вызовов.
+  - [x] `01.4.6` — 30 HTTP/Swagger integration сценариев.
+  - [x] `01.4.7` — [исследование Qwen2.5:3b](docs/research/01-generation-options/README.ru.md): Temperature, TopK, TopP, Seed, MaxOutputTokens, воспроизводимость, KV Cache, prompt optimization и формальная оценка.
+  - [ ] `01.4.8` — двуязычная документация подготовлена; проверить применение, сохранение экспериментального сценария и evidence, финальный Release restore/build/test, CI, merge PR в `develop` и закрытие Issue #7.
+- [ ] `01.5` — Streaming: потоковый ответ и отмена/отключение клиента.
+- [ ] `01.6` — Reliability: ошибки провайдера, timeout, cancellation, ограниченные retries.
+- [ ] `01.7` — Baseline Benchmark: cold model / warm model / repeated prompt, токены, finish reason, load/prefill/decode, TTFT и throughput; сравнение Qwen2.5:3b и Qwen3.5:9b с явным thinking mode, если поддерживается.
+
 Соглашение по тестовым данным: до пяти простых коротких сценариев оставляем в `InlineData`; объёмные и сложные сценарии выносим в типизированные `TheoryData`/`ClassData` в `TestData` соответствующей функциональности. При необходимости используем `MemberData`.
 
-Следующий этап после приёмки `01.3` — `01.4 Generation Options`.
+Следующий этап после приёмки `01.4` — `01.5 Streaming`. Статус приёмки `01.3` сохранён из предыдущего снимка; проверить Issue #5 по GitHub. Факультатив: [LLM Internals / Mental Models](docs/research/01-generation-options/mental-models.ru.md).
 
 Подробные критерии и дальнейшие этапы находятся в [ROADMAP.md](ROADMAP.md).
 
