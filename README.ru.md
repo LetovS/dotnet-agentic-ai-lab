@@ -6,14 +6,18 @@
 
 - ASP.NET Core Web API на .NET 9 (временно).
 - Классический Swagger UI на Swashbuckle.AspNetCore.
-- Health endpoint для smoke-тестов.
-- Интеграционные тесты API и Swagger-документа.
+- Реализован `POST /api/chat`: принимает одно пользовательское сообщение и возвращает текст ответа через `IChatService` и независимую от провайдера абстракцию `IChatClient`.
+- `[ApiController]` автоматически отклоняет пустые и состоящие из пробелов сообщения с HTTP 400.
+- Unit- и интеграционные тесты проверяют DTO, `ChatService`, HTTP-контракт и Swagger. Для изоляции от инфраструктуры используется `FakeChatClient`; запуск Ollama для автоматических тестов не требуется.
+- Ollama работает на отдельном компьютере; модель `qwen2.5:3b` проверялась в CPU-only режиме.
 - GitHub Actions CI: restore, build, test.
 
 ## Технологический стек
 
 - .NET 9 (temporary; migration to .NET 10 LTS is tracked in ROADMAP.md)
 - ASP.NET Core Web API
+- Microsoft.Extensions.AI / `IChatClient`
+- Ollama / OllamaSharp
 - Swashbuckle.AspNetCore
 - xUnit v3
 - GitHub Actions
@@ -33,6 +37,42 @@ dotnet run --project src/AgenticAI.Api
 Swagger UI: `https://localhost:5005/swagger`.
 
 Проверка API: `GET /api/health`.
+
+## Chat API
+
+Первый синхронный endpoint для общения с LLM: `POST /api/chat`.
+
+### Запрос
+
+```json
+{
+  "message": "What is an AI agent?"
+}
+```
+
+### Успешный ответ (`200 OK`)
+
+```json
+{
+  "response": "An AI agent is..."
+}
+```
+
+Если `message` отсутствует, равен `null`, пустой строке или содержит только пробелы, API возвращает `400 Bad Request` с объектом `ValidationProblemDetails`.
+
+Пример вызова из PowerShell. Перед запросом запусти API и убедись, что настроенные Ollama endpoint и модель доступны:
+
+```powershell
+$payload = @{ message = "What is an AI agent?" } | ConvertTo-Json
+
+Invoke-RestMethod `
+    -Uri "https://localhost:5005/api/chat" `
+    -Method Post `
+    -ContentType "application/json" `
+    -Body $payload
+```
+
+Автоматические unit- и интеграционные тесты подменяют `IChatClient` на `FakeChatClient`: они проверяют поведение приложения и HTTP-контракт без запуска Ollama. Для ручной проверки реального ответа необходим доступный настроенный Ollama endpoint и загруженная модель. Единая обработка ошибок провайдера запланирована в Roadmap `01.6`.
 
 
 ## Настройка рабочей станции
@@ -163,7 +203,7 @@ GitHub Actions выполняет restore, build и test при push и Pull Req
 
 ## Ближайшие этапы
 
-1. Перенос Chat API из PoC: DTO и первый endpoint (`01.2`).
+1. Завершить приёмку Chat API: выполнить успешный ручной запрос к доступной Ollama и интегрировать PR (`01.2`, Issue #3).
 2. Поддержка system/user/assistant и передача истории диалога (`01.3`).
 3. Настройка параметров генерации без привязки контроллеров к Ollama (`01.4`).
 4. Потоковая выдача ответа и корректная отмена запроса (`01.5`).
