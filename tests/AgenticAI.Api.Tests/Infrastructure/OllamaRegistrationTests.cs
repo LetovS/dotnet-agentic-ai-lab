@@ -32,6 +32,7 @@ public sealed class OllamaRegistrationTests
         // Assert
         Assert.Equal(TEST_ENDPOINT, options.Endpoint);
         Assert.Equal(TEST_MODEL, options.Model);
+        Assert.Equal(4096, options.ContextLength);
     }
 
     [Fact]
@@ -45,7 +46,15 @@ public sealed class OllamaRegistrationTests
             .GetRequiredService<IChatClient>();
 
         // Assert
-        var ollamaClient = Assert.IsType<OllamaApiClient>(chatClient);
+        var configurationClient =
+            chatClient.GetService<ConfigureOptionsChatClient>();
+
+        Assert.NotNull(configurationClient);
+
+        var ollamaClient =
+            chatClient.GetService<OllamaApiClient>();
+
+        Assert.NotNull(ollamaClient);
 
         Assert.Equal(new Uri(TEST_ENDPOINT), ollamaClient.Uri);
         Assert.Equal(TEST_MODEL, ollamaClient.SelectedModel);
@@ -131,15 +140,40 @@ public sealed class OllamaRegistrationTests
         Assert.Contains("absolute HTTP or HTTPS URL", exception.Message);
     }
 
+    [Theory]
+    [InlineData(0)]
+    [InlineData(1023)]
+    [InlineData(32769)]
+    public void AddAiOptions_InvalidContextLength_ThrowsOptionsValidationException(
+        int contextLength)
+    {
+        // Arrange
+        using var serviceProvider = CreateServiceProvider(
+            contextLength: contextLength);
+
+        // Act
+        var exception = Assert.Throws<OptionsValidationException>(
+            () => serviceProvider
+                .GetRequiredService<IOptions<OllamaOptions>>()
+                .Value);
+
+        // Assert
+        Assert.Contains(
+            nameof(OllamaOptions.ContextLength),
+            exception.Message);
+    }
+
     private static ServiceProvider CreateServiceProvider(
         string endpoint = TEST_ENDPOINT,
-        string model = TEST_MODEL)
+        string model = TEST_MODEL,
+        int contextLength = 4096)
     {
         var configuration = new ConfigurationBuilder()
             .AddInMemoryCollection(new Dictionary<string, string?>
             {
                 [$"{OllamaOptions.SECTION_NAME}:Endpoint"] = endpoint,
-                [$"{OllamaOptions.SECTION_NAME}:Model"] = model
+                [$"{OllamaOptions.SECTION_NAME}:Model"] = model,
+                [$"{OllamaOptions.SECTION_NAME}:ContextLength"] = contextLength.ToString()
             })
             .Build();
 
