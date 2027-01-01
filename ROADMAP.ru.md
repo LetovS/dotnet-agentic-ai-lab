@@ -28,6 +28,19 @@
 | 10 | Portfolio Release | Сквозной Service Desk demo, документация и v1.0.0 |
 | ML | Optional ML Track | Отдельные эксперименты с датасетами и адаптацией моделей |
 
+## Текущий прогресс — Stage 01
+
+- [x] `01.1` — интеграция Ollama: `IChatClient`, конфигурация `AI:Ollama` и автоматические тесты.
+- [x] `01.2` — Chat API Contract (GitHub Issue #3):
+  - [x] `01.2.1` — request/response DTO и валидация.
+  - [x] `01.2.2` — `IChatService` и `ChatService` на базе `IChatClient`.
+  - [x] `01.2.3` — `POST /api/chat` и передача отмены запроса.
+  - [x] `01.2.4` — unit-тесты сервиса с `FakeChatClient`.
+  - [x] `01.2.5` — HTTP integration tests и проверка Swagger через `WebApplicationFactory`.
+  - [x] `01.2.6` — документация обновлена; остаются успешный ручной smoke test с работающей Ollama, финальная приёмка и merge PR в `develop`.
+
+Подробные критерии и дальнейшие этапы находятся в [ROADMAP.md](ROADMAP.md).
+
 ## GitHub workflow
 
 1. `ROADMAP.md` определяет, что предстоит сделать.

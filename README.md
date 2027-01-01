@@ -6,8 +6,10 @@ A .NET laboratory for building local LLM applications, AI agents, intelligent wo
 
 - ASP.NET Core Web API, currently targeting `net9.0` as a temporary compatibility baseline for the current IDE/tooling baseline.
 - Classic Swagger UI powered by Swashbuckle.AspNetCore.
-- Health endpoint and initial API integration tests.
-- Ollama inference on a separate PC; `qwen2.5:3b` has been verified in CPU-only mode.
+- `POST /api/chat` accepts one user message and returns the generated text through `IChatService` and the provider-independent `IChatClient` abstraction.
+- ASP.NET Core `[ApiController]` validation rejects empty or whitespace-only messages with HTTP 400.
+- Unit and API integration tests cover DTO validation, `ChatService`, the HTTP contract, and Swagger. Tests use `FakeChatClient` and do not require a running Ollama instance.
+- Ollama inference is hosted on a separate PC; `qwen2.5:3b` has been verified in CPU-only mode.
 - `IChatClient` is registered through `OllamaSharp` (`OllamaApiClient`); the Ollama endpoint and model are loaded from `AI:Ollama` configuration and validated at startup.
 
 > **Framework support:** .NET 9 reached end of support on November 10, 2026. The project must move to .NET 10 LTS before it becomes a long-lived or public portfolio artifact. The migration is tracked as Roadmap `00.5`.
@@ -41,6 +43,42 @@ dotnet run --project src/AgenticAI.Api
 Open Swagger UI at `https://localhost:5005/swagger`.
 
 Health check: `GET /api/health`.
+
+## Chat API
+
+The first synchronous chat endpoint is available at `POST /api/chat`.
+
+### Request
+
+```json
+{
+  "message": "What is an AI agent?"
+}
+```
+
+### Successful response (`200 OK`)
+
+```json
+{
+  "response": "An AI agent is..."
+}
+```
+
+An empty, null, or whitespace-only `message` is rejected with `400 Bad Request` and an ASP.NET Core `ValidationProblemDetails` response.
+
+Try the endpoint from PowerShell after starting the API and making sure the configured Ollama host and model are available:
+
+```powershell
+$payload = @{ message = "What is an AI agent?" } | ConvertTo-Json
+
+Invoke-RestMethod `
+    -Uri "https://localhost:5005/api/chat" `
+    -Method Post `
+    -ContentType "application/json" `
+    -Body $payload
+```
+
+Automated unit and integration tests replace `IChatClient` with `FakeChatClient`; they validate application and HTTP behavior without starting Ollama. A live provider smoke test requires the configured Ollama endpoint and model to be reachable. Standardized provider-failure handling is tracked separately in Roadmap `01.6`.
 
 
 ## Developer workstation setup

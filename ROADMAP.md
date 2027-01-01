@@ -34,10 +34,10 @@ The project is educational and portfolio-oriented. It is API-first, uses local O
 
 | Area | Current state |
 |---|---|
-| API | ASP.NET Core Web API, currently targeting `net9.0` |
-| API documentation | Classic Swagger UI via Swashbuckle |
-| Tests | xUnit v3; AAA is the required test structure |
-| Local inference | Ollama on a separate PC; `qwen2.5:3b` verified in CPU-only mode |
+| API | ASP.NET Core Web API on `net9.0`; synchronous `POST /api/chat` is implemented |
+| API documentation | Classic Swagger UI via Swashbuckle; Chat API request/response schemas are exposed |
+| Tests | xUnit v3; AAA; unit and `WebApplicationFactory` integration tests; provider isolated with `FakeChatClient` |
+| Local inference | Ollama on a separate PC; `qwen2.5:3b` verified in CPU-only mode; live Chat API smoke test is pending |
 | AI abstraction | `IChatClient` is registered through `OllamaSharp`; endpoint and model are loaded from validated `AI:Ollama` configuration |
 | Coding style | `.editorconfig`: no primary constructors, private `_camelCase` fields, uppercase constants |
 | Secrets | Local credentials belong in ASP.NET Core User Secrets; never commit secrets |
@@ -64,15 +64,21 @@ The project is educational and portfolio-oriented. It is API-first, uses local O
 
 **Goal:** understand and implement the application-to-model boundary before introducing agent orchestration.
 
-- [ ] **01.1 — Ollama provider integration**: register `IChatClient` using `OllamaSharp`; load endpoint and model from validated `AI:Ollama` configuration; automated registration and validation tests are implemented, pending local build/test verification.
-- [ ] **01.2 — Chat API contract**: define request/response DTOs and implement the first chat endpoint.
+- [x] **01.1 — Ollama provider integration**: register `IChatClient` using `OllamaSharp`; load endpoint and model from validated `AI:Ollama` configuration; cover provider registration, endpoint/model mapping, lifetime, and invalid configuration with automated tests.
+- [x] **01.2 — Chat API contract** (Issue #3): define request/response DTOs and implement the first synchronous chat endpoint.
+  - [x] **01.2.1 — Chat contracts**: add request/response DTOs and request validation.
+  - [x] **01.2.2 — Chat application service**: implement `IChatService`/`ChatService` using `IChatClient`; keep provider details outside the application contract.
+  - [x] **01.2.3 — Chat controller**: expose `POST /api/chat`, return the response DTO, and propagate request cancellation.
+  - [x] **01.2.4 — Chat service unit tests**: verify response mapping, user-message forwarding, and cancellation-token forwarding with `FakeChatClient`.
+  - [x] **01.2.5 — API integration tests**: verify valid/invalid HTTP requests and Swagger using `WebApplicationFactory` with a fake `IChatClient`.
+  - [x] **01.2.6 — Documentation and acceptance**: bilingual README and roadmap updates are prepared; complete final Release verification, a successful live `POST /api/chat` smoke test against Ollama, and PR merge into `develop` (then close Issue #3).
 - [ ] **01.3 — Conversation messages**: support system, user, and assistant roles; define how conversation history is passed and bounded.
 - [ ] **01.4 — Generation options**: configure temperature, context length, output token limit, and other supported parameters without leaking provider details into controllers.
 - [ ] **01.5 — Streaming**: expose streamed model output and handle client disconnects/cancellation.
 - [ ] **01.6 — Reliability**: handle unavailable model/server, timeouts, cancellation, invalid responses, and bounded retries where appropriate.
 - [ ] **01.7 — Baseline benchmark**: record model, quantization, context, prompt/output token counts, load time, generation time, and tokens/sec.
 
-**Exit criteria:** Chat API works through `IChatClient`; provider configuration is externalized; failures and cancellation are covered by tests; a repeatable local benchmark is documented.
+**Exit criteria:** Chat API works through `IChatClient`; provider configuration is externalized; request validation, service behavior, HTTP contract, Swagger, and cancellation propagation have deterministic automated coverage; a live Ollama request is verified; provider-failure handling and a repeatable local benchmark are completed in 01.6 and 01.7 respectively.
 
 ## Stage 02 — Structured Output and Classification
 
