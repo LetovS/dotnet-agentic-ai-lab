@@ -1,3 +1,5 @@
+using System.Runtime.CompilerServices;
+
 using Microsoft.Extensions.AI;
 
 namespace AgenticAI.Api.Tests.Fakes;
@@ -13,6 +15,12 @@ public sealed class FakeChatClient : IChatClient
     public CancellationToken ReceivedCancellationToken { get; private set; }
 
     public int GetResponseCallCount { get; private set; }
+
+    public int GetStreamingResponseCallCount { get; private set; }
+
+    public int StreamingDisposeCount { get; private set; }
+
+    public Func<CancellationToken, IAsyncEnumerable<ChatResponseUpdate>>? StreamingResponseFactory { get; set; }
 
     public FakeChatClient(string responseText)
     {
@@ -38,8 +46,44 @@ public sealed class FakeChatClient : IChatClient
         ChatOptions? options = null,
         CancellationToken cancellationToken = default)
     {
-        throw new NotSupportedException(
-            "Streaming is not supported by this fake.");
+        ReceivedMessages = chatMessages.ToArray();
+        ReceivedOptions = options;
+        ReceivedCancellationToken = cancellationToken;
+
+        GetStreamingResponseCallCount++;
+
+        return EnumerateStreamingResponseAsync(cancellationToken);
+    }
+
+    private async IAsyncEnumerable<ChatResponseUpdate> EnumerateStreamingResponseAsync(
+        [EnumeratorCancellation] CancellationToken cancellationToken)
+    {
+        try
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+
+            if (StreamingResponseFactory is null)
+            {
+                yield return new ChatResponseUpdate(
+                    ChatRole.Assistant,
+                    _response.Text);
+
+                yield break;
+            }
+
+            await foreach (var update in
+                StreamingResponseFactory(cancellationToken)
+                    .WithCancellation(cancellationToken))
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+
+                yield return update;
+            }
+        }
+        finally
+        {
+            StreamingDisposeCount++;
+        }
     }
 
     public object? GetService(Type serviceType, object? serviceKey = null)
