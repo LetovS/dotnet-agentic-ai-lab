@@ -1,0 +1,88 @@
+{
+  "provenance": "Summary reconstructed from conversation; not the original k6 file.",
+  "gitCommit": "a36f78d",
+  "prompt": "Suggest five original names for a .NET AI assistant\nfor an enterprise document management system.\n\nProvide a short explanation for each name.\nAnswer in English.",
+  "baseline": {
+    "temperature": 0.8,
+    "topP": 0.9,
+    "topK": 40,
+    "maxOutputTokens": 128,
+    "seed": 42
+  },
+  "runs": [
+    {
+      "run": 1,
+      "seed": 42,
+      "temperature": 0,
+      "durationMs": 8726.6766,
+      "responseChars": 628,
+      "complete": false
+    },
+    {
+      "run": 2,
+      "seed": 42,
+      "temperature": 0.3,
+      "durationMs": 8048.6123,
+      "responseChars": 649,
+      "complete": false
+    },
+    {
+      "run": 3,
+      "seed": 42,
+      "temperature": 0.8,
+      "durationMs": 8176.2458,
+      "responseChars": 643,
+      "complete": false
+    },
+    {
+      "run": 4,
+      "seed": 42,
+      "temperature": 1.5,
+      "durationMs": 8545.7815,
+      "responseChars": 610,
+      "complete": false
+    },
+    {
+      "run": 5,
+      "seed": 123,
+      "temperature": 0,
+      "durationMs": 8140.7024,
+      "responseChars": 625,
+      "complete": false
+    },
+    {
+      "run": 6,
+      "seed": 123,
+      "temperature": 0.3,
+      "durationMs": 7987.7228,
+      "responseChars": 626,
+      "complete": false
+    },
+    {
+      "run": 7,
+      "seed": 123,
+      "temperature": 0.8,
+      "durationMs": 8086.1326,
+      "responseChars": 567,
+      "complete": false
+    },
+    {
+      "run": 8,
+      "seed": 123,
+      "temperature": 1.5,
+      "durationMs": 8192.9118,
+      "responseChars": 570,
+      "complete": false
+    }
+  ],
+  "repeat": {
+    "iterations": 8,
+    "checksPassed": 16,
+    "wallSeconds": 66.9,
+    "iterationMeanSeconds": 8.3,
+    "greedyMatchesNative": [
+      false,
+      true
+    ]
+  }
+}
