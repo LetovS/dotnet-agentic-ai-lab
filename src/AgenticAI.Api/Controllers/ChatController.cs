@@ -15,10 +15,12 @@ public sealed class ChatController : ControllerBase
 {
     private readonly IChatService _chatService;
     private const string SSE_CONTENT_TYPE = "text/event-stream";
+    private readonly ILogger<ChatController> _logger;
 
-    public ChatController(IChatService chatService)
+    public ChatController(IChatService chatService, ILogger<ChatController> logger)
     {
         _chatService = chatService;
+        _logger = logger;
     }
 
     [HttpPost]
@@ -112,21 +114,96 @@ public sealed class ChatController : ControllerBase
         IAsyncEnumerable<string> stream,
         CancellationToken cancellationToken)
     {
-        await foreach (var text in stream
-            .WithCancellation(cancellationToken))
+        try
         {
-            await WriteSseEventAsync(
-                "delta",
-                new { text },
+            await foreach (var text in stream
+                .WithCancellation(cancellationToken))
+            {
+                var written = await TryWriteSseEventAsync(
+                    "delta",
+                    new { text },
+                    cancellationToken);
+
+                if (!written)
+                {
+                    return;
+                }
+            }
+
+            cancellationToken.ThrowIfCancellationRequested();
+        }
+        catch (Exception exception)
+        {
+            if (cancellationToken.IsCancellationRequested)
+            {
+                _logger.LogDebug(
+                    exception,
+                    "Chat stream was cancelled.");
+
+                return;
+            }
+
+            if (!Response.HasStarted)
+            {
+                throw;
+            }
+
+            _logger.LogError(
+                exception,
+                "Chat stream failed after the response started.");
+
+            await TryWriteSseEventAsync(
+                "error",
+                new
+                {
+                    code = "stream_failed",
+                    message = "Chat generation failed."
+                },
                 cancellationToken);
+
+            return;
         }
 
-        cancellationToken.ThrowIfCancellationRequested();
-
-        await WriteSseEventAsync(
+        await TryWriteSseEventAsync(
             "completed",
             new { },
             cancellationToken);
+    }
+
+    private async Task<bool> TryWriteSseEventAsync<T>(
+        string eventName,
+        T payload,
+        CancellationToken cancellationToken)
+    {
+        try
+        {
+            await WriteSseEventAsync(
+                eventName,
+                payload,
+                cancellationToken);
+
+            return true;
+        }
+        catch (Exception exception)
+        {
+            if (cancellationToken.IsCancellationRequested)
+            {
+                _logger.LogDebug(
+                    exception,
+                    "SSE transmission was cancelled.");
+
+                return false;
+            }
+
+            _logger.LogWarning(
+                exception,
+                "Failed to write SSE event {EventName}.",
+                eventName);
+
+            HttpContext.Abort();
+
+            return false;
+        }
     }
 
     private async Task WriteSseEventAsync<T>(
