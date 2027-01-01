@@ -65,13 +65,13 @@ The project is educational and portfolio-oriented. It is API-first, uses local O
 **Goal:** understand and implement the application-to-model boundary before introducing agent orchestration.
 
 - [x] **01.1 — Ollama provider integration**: register `IChatClient` using `OllamaSharp`; load endpoint and model from validated `AI:Ollama` configuration; cover provider registration, endpoint/model mapping, lifetime, and invalid configuration with automated tests.
-- [ ] **01.2 — Chat API contract** (Issue #3): define request/response DTOs and implement the first synchronous chat endpoint.
+- [x] **01.2 — Chat API contract** (Issue #3): define request/response DTOs and implement the first synchronous chat endpoint.
   - [x] **01.2.1 — Chat contracts**: add request/response DTOs and request validation.
   - [x] **01.2.2 — Chat application service**: implement `IChatService`/`ChatService` using `IChatClient`; keep provider details outside the application contract.
   - [x] **01.2.3 — Chat controller**: expose `POST /api/chat`, return the response DTO, and propagate request cancellation.
   - [x] **01.2.4 — Chat service unit tests**: verify response mapping, user-message forwarding, and cancellation-token forwarding with `FakeChatClient`.
   - [x] **01.2.5 — API integration tests**: verify valid/invalid HTTP requests and Swagger using `WebApplicationFactory` with a fake `IChatClient`.
-  - [ ] **01.2.6 — Documentation and acceptance**: bilingual README and roadmap updates are prepared; complete final Release verification, a successful live `POST /api/chat` smoke test against Ollama, and PR merge into `develop` (then close Issue #3).
+  - [x] **01.2.6 — Documentation and acceptance**: bilingual README and roadmap updates are prepared; complete final Release verification, a successful live `POST /api/chat` smoke test against Ollama, and PR merge into `develop` (then close Issue #3).
 - [ ] **01.3 — Conversation messages**: support system, user, and assistant roles; define how conversation history is passed and bounded.
 - [ ] **01.4 — Generation options**: configure temperature, context length, output token limit, and other supported parameters without leaking provider details into controllers.
 - [ ] **01.5 — Streaming**: expose streamed model output and handle client disconnects/cancellation.
