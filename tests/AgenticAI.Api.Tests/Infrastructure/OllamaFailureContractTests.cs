@@ -2,12 +2,14 @@ using System.Net;
 using System.Text;
 using System.Text.Json;
 
+using AgenticAI.Api.Application.Chat.Exceptions;
 using AgenticAI.Api.Infrastructure.Ollama;
 using AgenticAI.Api.Tests.Fakes;
 
 using Microsoft.Extensions.AI;
 
 using OllamaSharp;
+using OllamaSharp.Models.Exceptions;
 
 using Xunit;
 
@@ -23,14 +25,36 @@ public sealed class OllamaFailureContractTests
     }
 
     [Theory]
-    [InlineData(HttpStatusCode.BadRequest, "invalid request")]
-    [InlineData(HttpStatusCode.NotFound, "model 'missing-model' not found")]
-    [InlineData(HttpStatusCode.TooManyRequests, "too many requests")]
-    [InlineData(HttpStatusCode.ServiceUnavailable, "server is overloaded")]
-    [InlineData(HttpStatusCode.InternalServerError, "internal server error")]
-    public async Task HttpFailure_IsNotReportedAsSuccess(
+    [InlineData(
+        HttpStatusCode.BadRequest,
+        "invalid request",
+        typeof(ProviderException),
+        typeof(OllamaException))]
+    [InlineData(
+        HttpStatusCode.NotFound,
+        "model 'missing-model' not found",
+        typeof(ModelUnavailableException),
+        typeof(HttpRequestException))]
+    [InlineData(
+        HttpStatusCode.TooManyRequests,
+        "too many requests",
+        typeof(ProviderOverloadedException),
+        typeof(HttpRequestException))]
+    [InlineData(
+        HttpStatusCode.ServiceUnavailable,
+        "server is overloaded",
+        typeof(ProviderOverloadedException),
+        typeof(HttpRequestException))]
+    [InlineData(
+        HttpStatusCode.InternalServerError,
+        "internal server error",
+        typeof(ProviderException),
+        typeof(HttpRequestException))]
+    public async Task HttpFailure_IsMappedToLlmException(
         HttpStatusCode statusCode,
-        string errorMessage)
+        string errorMessage,
+        Type expectedExceptionType,
+        Type expectedInnerExceptionType)
     {
         // Arrange
         var responseBody = JsonSerializer.Serialize(
@@ -59,8 +83,149 @@ public sealed class OllamaFailureContractTests
             streaming: true);
 
         // Assert
+        AssertMappedException(
+            bufferedException,
+            expectedExceptionType,
+            expectedInnerExceptionType,
+            statusCode);
+
+        AssertMappedException(
+            streamingException,
+            expectedExceptionType,
+            expectedInnerExceptionType,
+            statusCode);
+    }
+
+    [Theory]
+    [InlineData(
+        HttpRequestError.ConnectionError,
+        typeof(ProviderUnavailableException))]
+    [InlineData(
+        HttpRequestError.NameResolutionError,
+        typeof(ProviderUnavailableException))]
+    [InlineData(
+        HttpRequestError.ResponseEnded,
+        typeof(ProviderException))]
+    [InlineData(
+        HttpRequestError.Unknown,
+        typeof(ProviderException))]
+    public async Task TransportFailure_IsMappedToLlmException(
+        HttpRequestError requestError,
+        Type expectedExceptionType)
+    {
+        // Arrange
+        HttpMessageHandler CreateHandler()
+        {
+            return new ScriptedOllamaHttpMessageHandler(
+                (_, _) => Task.FromException<HttpResponseMessage>(
+                    new HttpRequestException(
+                        requestError,
+                        "Simulated transport failure.")));
+        }
+
+        // Act
+        var bufferedException = await ProbeAsync(
+            CreateHandler(),
+            streaming: false);
+
+        var streamingException = await ProbeAsync(
+            CreateHandler(),
+            streaming: true);
+
+        // Assert
         Assert.NotNull(bufferedException);
         Assert.NotNull(streamingException);
+
+        Assert.Equal(
+            expectedExceptionType,
+            bufferedException.GetType());
+
+        Assert.Equal(
+            expectedExceptionType,
+            streamingException.GetType());
+
+        var bufferedInner = Assert.IsType<HttpRequestException>(
+            bufferedException.InnerException);
+
+        var streamingInner = Assert.IsType<HttpRequestException>(
+            streamingException.InnerException);
+
+        Assert.Equal(requestError, bufferedInner.HttpRequestError);
+        Assert.Equal(requestError, streamingInner.HttpRequestError);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task InvalidJson_IsMappedToInvalidProviderResponseException(
+        bool streaming)
+    {
+        // Arrange
+        var handler = new ScriptedOllamaHttpMessageHandler(
+            (_, _) => Task.FromResult(
+                new HttpResponseMessage(HttpStatusCode.OK)
+                {
+                    Content = new StringContent(
+                        "{invalid-json",
+                        Encoding.UTF8,
+                        "application/json")
+                }));
+
+        // Act
+        var exception = await ProbeAsync(handler, streaming);
+
+        // Assert
+        var mappedException =
+            Assert.IsType<InvalidProviderResponseException>(
+                exception);
+
+        Assert.IsAssignableFrom<JsonException>(
+            mappedException.InnerException);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task UnexpectedException_IsNotMapped(
+    bool streaming)
+    {
+        // Arrange
+        var expectedException = new InvalidOperationException(
+            "Unexpected application failure.");
+
+        var handler = new ScriptedOllamaHttpMessageHandler(
+            (_, _) => Task.FromException<HttpResponseMessage>(
+                expectedException));
+
+        // Act
+        var exception = await ProbeAsync(handler, streaming);
+
+        // Assert
+        Assert.Same(expectedException, exception);
+    }
+
+    private static void AssertMappedException(
+        Exception? exception,
+        Type expectedExceptionType,
+        Type expectedInnerExceptionType,
+        HttpStatusCode statusCode)
+    {
+        Assert.NotNull(exception);
+
+        Assert.Equal(
+            expectedExceptionType,
+            exception.GetType());
+
+        Assert.NotNull(exception.InnerException);
+
+        Assert.Equal(
+            expectedInnerExceptionType,
+            exception.InnerException.GetType());
+
+        if (exception.InnerException is HttpRequestException httpException)
+        {
+            Assert.Equal(statusCode, httpException.StatusCode);
+        }
     }
 
     private async Task<Exception?> ProbeAsync(

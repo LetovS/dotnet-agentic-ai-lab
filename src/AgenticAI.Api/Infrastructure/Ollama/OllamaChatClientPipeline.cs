@@ -19,6 +19,8 @@ public static class OllamaChatClientPipeline
                     OllamaOption.NumCtx,
                     contextLength);
             })
+            .Use(client =>
+                new OllamaExceptionMappingChatClient(client))
             .Build();
     }
 }
