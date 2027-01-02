@@ -232,9 +232,12 @@ public sealed class OllamaFailureContractTests
         HttpMessageHandler handler,
         bool streaming)
     {
-        using var httpClient = new HttpClient(handler)
+        using var httpClient = new HttpClient(
+            new OllamaErrorResponseHandler(handler))
         {
-            BaseAddress = new Uri("http://127.0.0.1:11434")
+            BaseAddress = new Uri("http://127.0.0.1:11434"),
+
+            Timeout = Timeout.InfiniteTimeSpan
         };
 
         using var chatClient = OllamaChatClientPipeline.Create(

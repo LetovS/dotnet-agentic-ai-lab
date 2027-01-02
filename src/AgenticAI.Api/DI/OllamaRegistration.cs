@@ -14,7 +14,7 @@ public static class OllamaRegistration
     public static IServiceCollection AddOllamaChatClient(
         this IServiceCollection services)
     {
-        services.AddKeyedSingleton<SocketsHttpHandler>(
+        services.AddKeyedSingleton<OllamaErrorResponseHandler>(
             HTTP_CLIENT_KEY,
             (serviceProvider, _) =>
             {
@@ -22,7 +22,7 @@ public static class OllamaRegistration
                     .GetRequiredService<IOptions<ReliabilityOptions>>()
                     .Value;
 
-                return new SocketsHttpHandler
+                var handler = new SocketsHttpHandler
                 {
                     ConnectTimeout = TimeSpan.FromSeconds(
                         reliabilityOptions.ConnectTimeoutSeconds),
@@ -30,6 +30,8 @@ public static class OllamaRegistration
                     PooledConnectionLifetime =
                         TimeSpan.FromMinutes(5)
                 };
+
+                return new OllamaErrorResponseHandler(handler);
             });
 
         services.AddKeyedSingleton<HttpClient>(
@@ -41,7 +43,7 @@ public static class OllamaRegistration
                     .Value;
 
                 var handler = serviceProvider
-                    .GetRequiredKeyedService<SocketsHttpHandler>(
+                    .GetRequiredKeyedService<OllamaErrorResponseHandler>(
                         HTTP_CLIENT_KEY);
 
                 return new HttpClient(

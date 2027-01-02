@@ -360,10 +360,99 @@ public sealed class OllamaTimeoutContractTests
         }
     }
 
+    [Theory]
+    [InlineData(false, false)]
+    [InlineData(true, false)]
+    [InlineData(false, true)]
+    [InlineData(true, true)]
+    public async Task BadRequest_WhenErrorBodyStalls_CancelsReadAndDisposesBody(
+        bool streaming,
+        bool cancelByCaller)
+    {
+        // Arrange
+        using var body = new StallingResponseStream();
+
+        var handler = new ScriptedOllamaHttpMessageHandler(
+            (_, _) => Task.FromResult(
+                new HttpResponseMessage(HttpStatusCode.BadRequest)
+                {
+                    Content = new StreamContent(body)
+                }));
+
+        using var httpClient = CreateHttpClient(handler);
+
+        using var chatClient = OllamaChatClientPipeline.Create(
+            new OllamaApiClient(httpClient, "qwen2.5:3b"),
+            contextLength: 4096,
+            requestTimeout: cancelByCaller
+                ? TimeSpan.FromSeconds(30)
+                : TimeSpan.FromSeconds(2));
+
+        var testToken =
+            TestContext.Current.CancellationToken;
+
+        using var callerSource =
+            CancellationTokenSource.CreateLinkedTokenSource(
+                testToken);
+
+        // Act
+        var operation = ExecuteAsync(
+            chatClient,
+            streaming,
+            callerSource.Token);
+
+        try
+        {
+            await body.ReadBlocked.WaitAsync(
+                _testGuard,
+                testToken);
+
+            if (cancelByCaller)
+            {
+                callerSource.Cancel();
+            }
+
+            var exception = await Record.ExceptionAsync(
+                () => operation.WaitAsync(
+                    _testGuard,
+                    testToken));
+
+            // Assert
+            if (cancelByCaller)
+            {
+                var cancellationException =
+                    Assert.IsAssignableFrom<OperationCanceledException>(
+                        exception);
+
+                Assert.Equal(
+                    callerSource.Token,
+                    cancellationException.CancellationToken);
+            }
+            else
+            {
+                Assert.IsType<ProviderTimeoutException>(
+                    exception);
+            }
+
+            Assert.True(body.ReadWasCancelled);
+            Assert.True(body.IsDisposed);
+
+            Assert.Equal(1, handler.RequestCount);
+        }
+        finally
+        {
+            body.Release();
+
+            _ = await Record.ExceptionAsync(
+                () => operation.WaitAsync(_testGuard));
+        }
+    }
+
     private static HttpClient CreateHttpClient(
         HttpMessageHandler handler)
     {
-        return new HttpClient(handler)
+        return new HttpClient(
+            new OllamaErrorResponseHandler(handler))
         {
             BaseAddress = new Uri("http://127.0.0.1:11434"),
 

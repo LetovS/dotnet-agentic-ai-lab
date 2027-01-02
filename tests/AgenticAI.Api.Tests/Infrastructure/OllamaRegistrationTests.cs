@@ -1,4 +1,5 @@
 using AgenticAI.Api.DI;
+using AgenticAI.Api.Infrastructure.Ollama;
 using AgenticAI.Api.Options;
 
 using Microsoft.Extensions.AI;
@@ -174,9 +175,12 @@ public sealed class OllamaRegistrationTests
             .GetRequiredKeyedService<HttpClient>(
                 OllamaRegistration.HTTP_CLIENT_KEY);
 
-        var handler = serviceProvider
-            .GetRequiredKeyedService<SocketsHttpHandler>(
+        var errorHandler = serviceProvider
+            .GetRequiredKeyedService<OllamaErrorResponseHandler>(
                 OllamaRegistration.HTTP_CLIENT_KEY);
+
+        var handler = Assert.IsType<SocketsHttpHandler>(
+            errorHandler.InnerHandler);
 
         var reliabilityOptions = serviceProvider
             .GetRequiredService<IOptions<ReliabilityOptions>>()
