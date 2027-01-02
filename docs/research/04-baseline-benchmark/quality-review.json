@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "method": "Manual text-level review of distinct observed primary answers; labels are not automatic LLM grades or an aggregate accuracy estimate. Counts include dependent repeated observations.",
+  "answers": [
+    {
+      "prompt": "Q01",
+      "text": "",
+      "verdict": "no_final_text",
+      "comment_en": "Generation exhausted its budget without a final answer.",
+      "comment_ru": "Бюджет исчерпан без финального ответа."
+    },
+    {
+      "prompt": "Q01",
+      "text": "HTTP 502 indicates a bad gateway error where the server received an invalid response from an upstream server, while HTTP 503 signifies a service unavailable error due to server overload or maintenance. Essentially, 502 is a backend communication failure, whereas 503 means the server is temporarily unable to handle requests.",
+      "verdict": "pass_with_caveat",
+      "comment_en": "Correct upstream-gateway distinction and two sentences; longer than requested.",
+      "comment_ru": "Корректное различие upstream/gateway, два предложения; ответ длиннее желаемого."
+    },
+    {
+      "prompt": "Q01",
+      "text": "HTTP 502 indicates that the server, while reachable, encountered an error while processing the request. HTTP 503 indicates that the server is temporarily unavailable or undergoing maintenance.",
+      "verdict": "partial",
+      "comment_en": "503 is described, but 502 is not distinguished as an invalid upstream response received by a gateway.",
+      "comment_ru": "503 описан, но для 502 не выделен некорректный upstream-ответ, полученный шлюзом."
+    },
+    {
+      "prompt": "Q02",
+      "text": "",
+      "verdict": "no_final_text",
+      "comment_en": "Generation exhausted its budget without a final answer.",
+      "comment_ru": "Бюджет исчерпан без финального ответа."
+    },
+    {
+      "prompt": "Q02",
+      "text": "391",
+      "verdict": "pass",
+      "comment_en": "Exact expected integer 391.",
+      "comment_ru": "Точное ожидаемое число 391."
+    },
+    {
+      "prompt": "Q03",
+      "text": "",
+      "verdict": "no_final_text",
+      "comment_en": "Generation exhausted its budget without a final answer.",
+      "comment_ru": "Бюджет исчерпан без финального ответа."
+    },
+    {
+      "prompt": "Q03",
+      "text": "2",
+      "verdict": "fail",
+      "comment_en": "Two retries do not mean two total attempts. Expected 3.",
+      "comment_ru": "Два повтора не равны двум попыткам всего. Ожидается 3."
+    },
+    {
+      "prompt": "Q03",
+      "text": "3",
+      "verdict": "pass",
+      "comment_en": "Initial attempt plus two retries.",
+      "comment_ru": "Первая попытка плюс два повтора."
+    },
+    {
+      "prompt": "Q04",
+      "text": "",
+      "verdict": "no_final_text",
+      "comment_en": "Generation exhausted its budget without a final answer.",
+      "comment_ru": "Бюджет исчерпан без финального ответа."
+    },
+    {
+      "prompt": "Q04",
+      "text": "- It allows the operation to be immediately aborted when the application is shutting down or the result is no longer needed, preventing unnecessary resource consumption.\n- It enables the I/O task to check for cancellation requests periodically, ensuring the operation terminates gracefully rather than hanging indefinitely.",
+      "verdict": "partial",
+      "comment_en": "Two relevant points, but immediate abortion is not guaranteed by cooperative cancellation.",
+      "comment_ru": "Два релевантных пункта, но кооперативная отмена не гарантирует немедленного прерывания."
+    },
+    {
+      "prompt": "Q04",
+      "text": "- To allow for graceful termination of asynchronous operations, preventing resource leaks or unnecessary work.\n- To enable cancellation of operations before they complete, allowing for efficient resource management and handling of user-initiated cancellations.",
+      "verdict": "pass_with_caveat",
+      "comment_en": "Two relevant bullets about graceful cancellation and avoiding wasted work; cooperation is implicit, not explained.",
+      "comment_ru": "Два релевантных пункта о корректной отмене и предотвращении лишней работы; кооперативность подразумевается, но не объясняется."
+    },
+    {
+      "prompt": "Q04",
+      "text": "- To allow for graceful termination of asynchronous operations, preventing resource leaks or unnecessary work.\n- To enable cancellation of operations before they complete, saving resources and time.",
+      "verdict": "pass_with_caveat",
+      "comment_en": "Two relevant bullets about graceful cancellation and avoiding wasted work; cooperation is implicit, not explained.",
+      "comment_ru": "Два релевантных пункта о корректной отмене и предотвращении лишней работы; кооперативность подразумевается, но не объясняется."
+    },
+    {
+      "prompt": "Q05",
+      "text": "",
+      "verdict": "no_final_text",
+      "comment_en": "Generation exhausted its budget without a final answer.",
+      "comment_ru": "Бюджет исчерпан без финального ответа."
+    },
+    {
+      "prompt": "Q05",
+      "text": "alpha, beta, delta, gamma",
+      "verdict": "pass",
+      "comment_en": "Exact reference string.",
+      "comment_ru": "Точное совпадение с эталоном."
+    },
+    {
+      "prompt": "Q05",
+      "text": "alpha, beta, gamma, delta",
+      "verdict": "fail",
+      "comment_en": "Wrong ordering: gamma precedes delta.",
+      "comment_ru": "Неверный порядок: gamma перед delta."
+    },
+    {
+      "prompt": "Q05",
+      "text": "alpha,beta,delta,gamma",
+      "verdict": "pass_with_caveat",
+      "comment_en": "Correct ordering and comma separation; differs from the reference spacing, which the prompt did not explicitly require.",
+      "comment_ru": "Порядок и разделение запятыми верны; пробелы отличаются от эталона, но явно не требовались в запросе."
+    }
+  ]
+}

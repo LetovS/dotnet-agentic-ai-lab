@@ -30,7 +30,7 @@
 
 ## Текущий прогресс — Stage 01
 
-Контрольная точка 2027-01-02: **01.1–01.6 завершены**. PR #14 merged, Issue #13 closed; `develop` синхронизирован с `origin/develop`, merge commit `8180f3feaee7732456f4be487ce354bf3d111a5a` до актуализации документации. Следующее запланированное исследование — 01.7.
+Контрольная точка 2027-01-02: **01.1–01.6 завершены; измерения и офлайн-анализ 01.7 готовы** в ветке Issue #15. Финальная локальная/CI-приёмка и merge ещё требуют подтверждения. Ранее подтверждённый merge PR #14, Issue #13 closed, commit `8180f3feaee7732456f4be487ce354bf3d111a5a`.
 
 Foundation: 00.1–00.3 выполнены; 00.4 остаётся открытым до явной проверки всех удалённых правил/metadata (DEV-01 workflow уже применён на реальном PR). 00.5 — миграция на .NET 10 LTS — открытая задача P0.
 
@@ -73,17 +73,26 @@ Foundation: 00.1–00.3 выполнены; 00.4 остаётся открыты
   - [x] `01.6.8` — Reliability Regression: всего 345 тестов PASS; три дополнительных запуска 28 сценариев (84/84).
   - [x] `01.6.9` — Fault Injection Experiments: 49/49 проверок в 14 отчётах; реальные и контролируемые отказы, Recovery, Cancellation и подсчёт Retry.
   - [x] `01.6.10` — Documentation & Acceptance: [исследование](docs/research/03-reliability/README.ru.md), [воспроизведение](docs/research/03-reliability/reproduction.ru.md), [evidence](docs/research/03-reliability/evidence/manifest.json), [шпаргалка](docs/cheatsheets/reliability-cheatsheet.ru.md) EN/RU; финальные локальные тесты прошли, PR #14 merged, Issue #13 closed.
-- [ ] `01.7` — Baseline Benchmark: cold model / warm model / repeated prompt, токены, finish reason, load/prefill/decode, TTFT и throughput; сравнение Qwen2.5:3b и Qwen3.5:9b с явным thinking mode, если поддерживается.
+- [x] `01.7` — Baseline Benchmark ([Issue #15](https://github.com/LetovS/dotnet-agentic-ai-lab/issues/15)): исследование проверено офлайн; финальная интеграционная/PR-приёмка ещё не подтверждена.
+  - [x] `01.7.1` — Benchmark Design & Environment: [дизайн](docs/research/04-baseline-benchmark/design.ru.md), закреплённые профили и ожидания.
+  - [x] `01.7.2` — Native Ollama Metrics: пять проб, CPU-only guard.
+  - [x] `01.7.3` — Native Benchmark Harness: Smoke/Pilot, проверка версии, Compatibility Smoke.
+  - [x] `01.7.4` — Cold / Warm / Repeated Prompt: 30 измерений сопоставленных задач.
+  - [x] `01.7.5` — Model & Thinking Comparison: 15 дополнительных измерений, бюджеты 256/1024, отдельный учёт отсутствия текста.
+  - [x] `01.7.6` — Application Benchmark Harness: точный Replay, Deferred Capture; 46 запросов Smoke/Pilot, 10 сопоставимых пар.
+  - [x] `01.7.7` — Comparative Experiments: 170 запросов, 80 измерений, 40/40 пар.
+  - [x] `01.7.8` — Results & Analysis: раздельные inference/client metrics, оценка текста, 125 основных измерений.
+  - [x] `01.7.9` — Documentation & Acceptance: [отчёт](docs/research/04-baseline-benchmark/README.ru.md), [воспроизведение](docs/research/04-baseline-benchmark/reproduction.ru.md), архивы и офлайн-анализ проверены; до закрытия Issue #15 обязательны локальные build/tests, CI и merge.
 
 Соглашение по тестовым данным: до пяти простых коротких сценариев оставляем в `InlineData`; объёмные и сложные сценарии выносим в типизированные `TheoryData`/`ClassData` в `TestData` соответствующей функциональности. При необходимости используем `MemberData`.
 
-**Следующее исследование — `01.7 Baseline Benchmark`.** Этап остаётся открытым до получения воспроизводимых измерений модели и API. Миграция на .NET 10 LTS — отдельная задача P0; не смешиваем изменения runtime с переменными сравнения моделей. Факультатив: [LLM Internals / Mental Models](docs/research/01-generation-options/mental-models.ru.md).
+**Далее — подтвердить финальную приёмку 01.7.** Миграция на .NET 10 LTS — отдельная задача P0; не смешиваем изменения runtime с историческим baseline. Затем Stage 02. Факультатив: [LLM Internals / Mental Models](docs/research/01-generation-options/mental-models.ru.md).
 
 Подробные критерии и дальнейшие этапы находятся в [ROADMAP.md](ROADMAP.md).
 
-## Ретроспектива после 01.6
+## Ретроспектива после 01.7
 
-Первые шесть этапов LLM Fundamentals сформировали границу между приложением и моделью до перехода к агентам. Генерация рассматривается как внешняя операция с типизированным контрактом, Cancellation, валидацией и явной семантикой отказов. Автономные агенты, инструменты, persistent sessions, RAG, KAG и готовый к эксплуатации Service Desk ещё не реализованы.
+Семь этапов LLM Fundamentals сформировали границу между приложением и моделью до перехода к агентам. Генерация рассматривается как внешняя операция с типизированным контрактом, Cancellation, валидацией и явной семантикой отказов. Автономные агенты, инструменты, persistent sessions, RAG, KAG и готовый к эксплуатации Service Desk ещё не реализованы.
 
 | Этап | Инженерный результат / ментальная модель |
 |---|---|
@@ -93,6 +102,7 @@ Foundation: 00.1–00.3 выполнены; 00.4 остаётся открыты
 | 01.4 | Sampling controls и размер контекста — разные вещи; предыдущий prompt/cache state может влиять на ответ даже с фиксированным seed. HTTP-успех не равен качеству. |
 | 01.5 | Streaming улучшает воспринимаемую отзывчивость в измеренных условиях. TTFC не равен TTFT, SSE chunk не равен токену. |
 | 01.6 | Deadline владеет бюджетом Retry; Cancellation должен достигать потребителя ресурса; транспортный успех не равен семантическому; Fault Injection подтверждает контракты и Recovery. |
+| 01.7 | Residency, KV Cache, бюджет и выбор модели доминируют в локальной последовательной серии; Replay и Residual Delta разделяют inference и доставку; качество проверяется отдельно. |
 | DEV-01 | Воспроизводимый Issue-to-merge workflow на PowerShell, явный staging, локальные и CI gates. |
 
 За Reliability количество тестов выросло с 183 до 345 (+162, +88,5%). Из 49 успешных экспериментальных проверок 29 выполнены в окружении реальной Ollama, 20 — с Controlled HTTP Fake; негативные случаи считаются пройденными при ожидаемом отказе. В четырёх заключительных отчётах напрямую зафиксировано 20 upstream-запросов на 14 API-запросов. Это доказательство поведения в проверенных условиях, не Production throughput или Availability. См. [исследование](docs/research/03-reliability/README.ru.md).
@@ -105,7 +115,7 @@ Foundation: 00.1–00.3 выполнены; 00.4 остаётся открыты
 |---|---|
 | P0 / 00.5 | Переход всех проектов на .NET 10 LTS; проверка зависимостей, IDE, CI, Swagger и тестов. Не позиционировать неподдерживаемый baseline как production-ready. |
 | 00.4 | Явная проверка удалённых branch protection, required checks и metadata: наличие скриптов и успешного PR не доказывает все настройки. |
-| 01.7 / 09.2 | Фиксация реальной модели/digest/quantization, контекста и thinking, provider token counts/finish reason/timings и клиентских TTFC/total; разделение cold model, warm changed-prompt и repeated-prompt. |
+| 09.2 | Расширить завершённый последовательный baseline 01.7: конкурентная нагрузка, ресурсная телеметрия, больше задач и моделей. |
 | 09.1 / 09.4 | Structured Logging, корреляция traces/metrics и безопасные диагностические данные. Ожидаемые отказы пока порождают error-логи .NET 9 exception middleware; безопасность публичного ответа не равна безопасности серверных логов. |
 | 09.4 / 09.5 | Ограничить размер error body и потребление ресурсов; проверить trust boundaries, concurrency, admission control и backpressure. |
 | 09.6 | Оценить Circuit Breaker, Bulkhead, Retry-After, backoff/jitter и идемпотентность до обобщения текущей Retry Policy прямой Ollama. |
@@ -116,9 +126,9 @@ Foundation: 00.1–00.3 выполнены; 00.4 остаётся открыты
 
 Исходные отчёты не пересериализуем и не перезаписываем. SHA256 манифеста Reliability рассчитаны по первоначальным байтам. При ревью репозитория обнаружено, что правило `*.json text eol=lf` преобразовало все 14 исходных CRLF-отчётов. Оригиналы восстановлены побайтно; локальный `.gitattributes` в evidence отключает нормализацию только для `reliability-*.json`. Исходный манифест не изменён. Проверены и PowerShell harnesses: после приведения CRLF к LF хеши текущего Streaming, финального Reliability и Cancellation скриптов совпадают с историческими. В новых отчётах сохраняем фактический хеш выполненного скрипта; эквивалентность после нормализации не означает идентичность байтов или сохранность ранних версий harness.
 
-### Подготовка к 01.7
+### Результаты Benchmark и дальнейшая работа
 
-Перед измерениями фиксируем ревизии приложения и harness, dirty state и фактическую конфигурацию Ollama/модели; разделяем нативные метрики Ollama и метрики доставки через API. Заранее задаём prompts и критерии оценки. Повторяем измерения, различаем токены и SSE delta, сохраняем исходные отчёты с контрольными суммами. Сравниваем модели при явно описанных сопоставимых условиях, фиксируем truncation и thinking behavior; не делаем выводов о качестве и throughput только по HTTP-статусам. Подэтапы и критерии приёмки уточним при открытии Benchmark Issue.
+[Итог 01.7](docs/research/04-baseline-benchmark/README.ru.md): офлайн-анализ проверяет 2904 файла внутри архивов и 970 исходных SHA256 основных запросов/ответов. 40/40 прикладных пар сопоставимы; средний Residual Delta +1,293 мс Buffered / +0,477 мс Streaming. Это локальные последовательные тайминги, не CPU-time или SLA. Семь Thinking-ответов без текста; малая модель стабильно ошибается в задаче на контекст. Следующие учебные цели — Structured Output, детерминированные tools и Evaluation; Model Routing и конкурентная нагрузка остаются дальнейшей работой.
 
 ## GitHub workflow
 

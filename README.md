@@ -6,7 +6,7 @@ A .NET laboratory for building local LLM applications, AI agents, intelligent wo
 
 ## Current state — LLM Fundamentals
 
-Stages **01.1–01.6 are complete**. The next planned research stage is **01.7 — Baseline Benchmark**. The last accepted implementation is PR #14 (Issue #13), merged into `develop` on 2027-01-02 at `8180f3feaee7732456f4be487ce354bf3d111a5a`.
+Stages **01.1–01.6 are complete**. The **01.7 — Baseline Benchmark** measurements and offline analysis are complete on the research branch (Issue #15); final local/CI acceptance and merge must be confirmed. Last previously confirmed merge: PR #14 (Issue #13), `8180f3feaee7732456f4be487ce354bf3d111a5a`.
 
 - ASP.NET Core Web API on `net9.0` with classic Swagger UI in Development.
 - Four text-generation endpoints: single-message and stateless conversation, each with buffered JSON and streamed SSE responses.
@@ -24,6 +24,7 @@ Stages **01.1–01.6 are complete**. The next planned research stage is **01.7 �
 | Repeated reliability regression | 84/84 executions passed |
 | Streaming study | 36 requests, 9 measured pairs |
 | Fault injection study | 49/49 contract checks passed, 14 reports |
+| Baseline benchmark | 230 main requests, 125 measurements, 40/40 comparable application pairs |
 
 Negative fault injection cases pass when the expected failure contract is observed, not necessarily when HTTP 200 is returned. These are historical local acceptance results, not a live CI status, a code coverage percentage or a production SLA.
 
@@ -39,6 +40,8 @@ Negative fault injection cases pass when the expected failure contract is observ
 | Streaming | [Research](docs/research/02-streaming/README.md) | [Research](docs/research/02-streaming/README.ru.md) |
 | Reliability | [Research](docs/research/03-reliability/README.md) | [Research](docs/research/03-reliability/README.ru.md) |
 | Reliability experiments | [Reproduction](docs/research/03-reliability/reproduction.md) | [Reproduction](docs/research/03-reliability/reproduction.ru.md) |
+| Baseline benchmark | [Research](docs/research/04-baseline-benchmark/README.md) | [Research](docs/research/04-baseline-benchmark/README.ru.md) |
+| Benchmark reproduction | [Guide](docs/research/04-baseline-benchmark/reproduction.md) | [Guide](docs/research/04-baseline-benchmark/reproduction.ru.md) |
 | Reliability engineering | [Cheatsheet](docs/cheatsheets/reliability-cheatsheet.md) | [Cheatsheet](docs/cheatsheets/reliability-cheatsheet.ru.md) |
 | Repository automation | [Workflow](scripts/github/README.md) | [Workflow](scripts/github/README.ru.md) |
 
@@ -192,7 +195,7 @@ All fields are optional. Missing `options`, `null` or `{}` apply no caller overr
 
 `GenerationOptionsDto` maps to the provider-independent application `GenerationOptions`, then to Microsoft.Extensions.AI `ChatOptions`. Calls have independent options. Context length is configured with `AI:Ollama:ContextLength` (default 4096, allowed 1024–32768), validated at startup and mapped by the provider adapter to `num_ctx`. It is not a request option; the configuration range does not imply every model supports every value.
 
-**Research:** [Generation Options — EN](docs/research/01-generation-options/README.md) | [RU](docs/research/01-generation-options/README.ru.md). Includes reproducibility, cache diagnostics, prompt optimization, k6 evidence, formal evaluation and mental models. Qwen2.5:3b experiments are documented; comparison with Qwen3.5:9b moves to 01.7.
+**Research:** [Generation Options — EN](docs/research/01-generation-options/README.md) | [RU](docs/research/01-generation-options/README.ru.md). Includes reproducibility, cache diagnostics, prompt optimization, k6 evidence, formal evaluation and mental models. Qwen2.5:3b generation-option experiments are documented; the separate [01.7 benchmark](docs/research/04-baseline-benchmark/README.md) compares it with Qwen3.5:9b.
 
 ### Streaming (01.5)
 
@@ -448,7 +451,7 @@ $env:AI__Reliability__RetryDelayMilliseconds = '250'
 
 Restart the application when changing the registered provider/model or reliability configuration. Do not assume experiment label arguments reconfigure the running server. For a LAN host, replace the endpoint with a reachable address and restrict the listener/network access to trusted clients. Keep the fault server on loopback. Keep credentials in User Secrets or the appropriate secret store; never commit them or model binaries.
 
-Historical research setup: Windows, Ryzen 5 5600, 32 GB RAM, CPU inference, Ollama 0.40.3 and `qwen2.5:3b` (model ID `357c53fb659c`, context 4096 for the measured reliability series). The current runner must be checked independently (`ollama --version`, `ollama list`, `ollama ps`). No benchmark comparison with `qwen3.5:9b` has been completed yet.
+Historical research setup: Windows, Ryzen 5 5600, 32 GB RAM, CPU inference, Ollama 0.40.3 and `qwen2.5:3b` (model ID `357c53fb659c`, context 4096 for the measured reliability series). The current runner must be checked independently (`ollama --version`, `ollama list`, `ollama ps`). The later [01.7 benchmark](docs/research/04-baseline-benchmark/README.md) used Ollama 0.40.26 for all primary measurements and compared Qwen2.5:3b with Qwen3.5:9b (thinking on/off).
 
 ## Repository workflow
 
@@ -464,8 +467,8 @@ GitHub Actions runs restore, build, and tests for pushes and Pull Requests targe
 
 ## Next steps
 
-- **01.7 — Baseline Benchmark**: compare `qwen2.5:3b` and `qwen3.5:9b`, separate cold/warm/repeated prompts and distinguish client text-delivery metrics from provider inference metrics. Thinking settings must be recorded where supported.
+- **01.7 — Baseline Benchmark**: [report and reproducible analysis](docs/research/04-baseline-benchmark/README.md) completed; confirm local/CI acceptance, PR merge and Issue #15 closure.
 - **00.5 — .NET 10 LTS migration** remains P0. Keep it a separately verified change; record the framework/runtime revision in all benchmark runs and do not silently mix baselines.
 - **02 — Structured Output and Classification**, then tools, agents, workflows and retrieval. These are planned capabilities, not implemented functionality.
 
-The [roadmap retrospective and technical debt](ROADMAP.md#retrospective-after-016) summarize the remaining engineering work.
+The [roadmap retrospective and technical debt](ROADMAP.md#retrospective-after-017) summarize the remaining engineering work.
