@@ -1,5 +1,7 @@
 using System.Runtime.CompilerServices;
 
+using AgenticAI.Api.Application.Chat.Exceptions;
+
 using Microsoft.Extensions.AI;
 
 namespace AgenticAI.Api.Application.Chat;
@@ -67,6 +69,13 @@ public sealed class ChatService : IChatService
             chatOptions,
             cancellationToken);
 
+        cancellationToken.ThrowIfCancellationRequested();
+
+        if (string.IsNullOrWhiteSpace(response.Text))
+        {
+            throw new InvalidProviderResponseException();
+        }
+
         return response.Text;
     }
 
@@ -88,7 +97,7 @@ public sealed class ChatService : IChatService
             cancellationToken);
     }
 
-    public async IAsyncEnumerable<string> GetConversationStreamingResponseAsync(
+    public async IAsyncEnumerable<string>  GetConversationStreamingResponseAsync(
         IReadOnlyList<ConversationMessage> messages,
         GenerationOptions? options = null,
         [EnumeratorCancellation] CancellationToken cancellationToken = default)
@@ -106,6 +115,8 @@ public sealed class ChatService : IChatService
             chatOptions,
             cancellationToken);
 
+        var hasText = false;
+
         await foreach (var update in updates
             .WithCancellation(cancellationToken))
         {
@@ -113,13 +124,25 @@ public sealed class ChatService : IChatService
 
             var text = update.Text;
 
-            if (!string.IsNullOrEmpty(text))
+            if (string.IsNullOrEmpty(text))
             {
-                yield return text;
+                continue;
             }
+
+            if (!string.IsNullOrWhiteSpace(text))
+            {
+                hasText = true;
+            }
+
+            yield return text;
         }
 
         cancellationToken.ThrowIfCancellationRequested();
+
+        if (!hasText)
+        {
+            throw new InvalidProviderResponseException();
+        }
     }
 
     private static ChatMessage MapMessage(

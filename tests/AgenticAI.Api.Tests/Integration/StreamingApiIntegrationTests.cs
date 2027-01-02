@@ -117,7 +117,7 @@ public sealed class StreamingApiIntegrationTests
     [Theory]
     [InlineData(CHAT_STREAM)]
     [InlineData(CONVERSATION_STREAM)]
-    public async Task PostStream_WhenProviderReturnsNoText_ReturnsCompleted(
+    public async Task PostStream_WhenProviderReturnsNoText_ReturnsFailure(
         string endpoint)
     {
         // Arrange
@@ -136,17 +136,18 @@ public sealed class StreamingApiIntegrationTests
             HttpCompletionOption.ResponseHeadersRead,
             source.Token);
 
-        var events = await ReadAllEventsAsync(
-            response,
-            source.Token);
-
         // Assert
-        AssertSseResponse(response);
+        Assert.Equal(
+            HttpStatusCode.InternalServerError,
+            response.StatusCode);
 
-        var item = Assert.Single(events);
+        Assert.NotEqual(
+            SSE_CONTENT_TYPE,
+            response.Content.Headers.ContentType?.MediaType);
 
-        Assert.Equal("completed", item.Name);
-        Assert.Equal(1, factory.FakeChatClient.StreamingDisposeCount);
+        Assert.Equal(
+            1,
+            factory.FakeChatClient.StreamingDisposeCount);
     }
 
     [Theory]

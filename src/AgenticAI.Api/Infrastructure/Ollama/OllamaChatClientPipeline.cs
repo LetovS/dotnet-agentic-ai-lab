@@ -19,6 +19,13 @@ public static class OllamaChatClientPipeline
             TimeSpan.FromSeconds(
                 ReliabilityOptions.DEFAULT_REQUEST_TIMEOUT_SECONDS);
 
+        var serializerOptions =
+            innerClient.IncomingJsonSerializerOptions;
+
+        serializerOptions.Converters.Add(
+            new OllamaChatResponseJsonConverter(
+                serializerOptions));
+
         return ((IChatClient)innerClient)
             .AsBuilder()
             .Use(client =>
@@ -31,6 +38,8 @@ public static class OllamaChatClientPipeline
             })
             .Use(client =>
                 new OllamaExceptionMappingChatClient(client))
+            .Use(client =>
+                new OllamaResponseValidationChatClient(client))
             .Build();
     }
 }
