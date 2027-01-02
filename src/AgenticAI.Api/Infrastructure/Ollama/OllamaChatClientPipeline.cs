@@ -1,3 +1,6 @@
+using AgenticAI.Api.Infrastructure.Reliability;
+using AgenticAI.Api.Options;
+
 using Microsoft.Extensions.AI;
 
 using OllamaSharp;
@@ -9,10 +12,17 @@ public static class OllamaChatClientPipeline
 {
     public static IChatClient Create(
         OllamaApiClient innerClient,
-        int contextLength)
+        int contextLength,
+        TimeSpan? requestTimeout = null)
     {
+        var timeout = requestTimeout ??
+            TimeSpan.FromSeconds(
+                ReliabilityOptions.DEFAULT_REQUEST_TIMEOUT_SECONDS);
+
         return ((IChatClient)innerClient)
             .AsBuilder()
+            .Use(client =>
+                new TimeoutChatClient(client, timeout))
             .ConfigureOptions(options =>
             {
                 options.AddOllamaOption(
