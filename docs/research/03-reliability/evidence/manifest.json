@@ -1,0 +1,148 @@
+{
+  "reportCount": 14,
+  "measurementCount": 49,
+  "passed": 49,
+  "failed": 0,
+  "reports": [
+    {
+      "file": "reliability-baseline-20270102-143035.json",
+      "scenario": "baseline",
+      "gitCommit": "ca2e53165a8c9a5901d7ab3d5abfac632cc7f71f",
+      "recordedAtUtc": "2027-01-02T14:30:42.5370546+03:00",
+      "sha256": "B203408C64544B83AB649F5E88D3A805E7002E36800E9B23BE4F657387DE5490",
+      "measurements": 4,
+      "passed": 4,
+      "failed": 0
+    },
+    {
+      "file": "reliability-baseline-20270102-152121.json",
+      "scenario": "baseline",
+      "gitCommit": "ca2e53165a8c9a5901d7ab3d5abfac632cc7f71f",
+      "recordedAtUtc": "2027-01-02T15:21:26.9249508+03:00",
+      "sha256": "30F7217758E242D87B17D536F8B630AF29786852207E036843A9C706B924BA02",
+      "measurements": 4,
+      "passed": 4,
+      "failed": 0
+    },
+    {
+      "file": "reliability-cancellation-20270102-151809.json",
+      "scenario": "client-cancellation",
+      "gitCommit": "ca2e53165a8c9a5901d7ab3d5abfac632cc7f71f",
+      "recordedAtUtc": "2027-01-02T15:18:12.4509067+03:00",
+      "sha256": "38A243B3870DB2EC83C7010A7147D7382E967CCD3AFE2322CEE8101D0681CFB2",
+      "measurements": 4,
+      "passed": 4,
+      "failed": 0
+    },
+    {
+      "file": "reliability-cancellation-real-20270102-152337.json",
+      "scenario": "client-cancellation-real-ollama",
+      "gitCommit": "ca2e53165a8c9a5901d7ab3d5abfac632cc7f71f",
+      "recordedAtUtc": "2027-01-02T15:23:40.6246896+03:00",
+      "sha256": "D07229D4DFB761CCA27CDE6F2004BA64D59ECC5C586B7F7A65B94CF843CE0B22",
+      "measurements": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "file": "reliability-invalid-response-after-delta-20270102-153217.json",
+      "scenario": "invalid-response-after-delta",
+      "gitCommit": "ca2e53165a8c9a5901d7ab3d5abfac632cc7f71f",
+      "recordedAtUtc": "2027-01-02T15:32:17.6126413+03:00",
+      "sha256": "18868C2E1782D8815A9B0C07CECADFFD32BB1156D5E405647176359FFB1B9A26",
+      "measurements": 2,
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "file": "reliability-invalid-response-before-delta-20270102-153136.json",
+      "scenario": "invalid-response-before-delta",
+      "gitCommit": "ca2e53165a8c9a5901d7ab3d5abfac632cc7f71f",
+      "recordedAtUtc": "2027-01-02T15:31:36.8287017+03:00",
+      "sha256": "149BB5CE1E808BB5B88504814016125D52A5C0C8FDD4F7F44B988457FB66FAFA",
+      "measurements": 4,
+      "passed": 4,
+      "failed": 0
+    },
+    {
+      "file": "reliability-model-unavailable-20270102-144646.json",
+      "scenario": "model-unavailable",
+      "gitCommit": "ca2e53165a8c9a5901d7ab3d5abfac632cc7f71f",
+      "recordedAtUtc": "2027-01-02T14:46:47.2423551+03:00",
+      "sha256": "68822ACC3806681556991F461A30E73E5A546C16D18D2D798B84A93618D51F52",
+      "measurements": 4,
+      "passed": 4,
+      "failed": 0
+    },
+    {
+      "file": "reliability-provider-unavailable-20270102-143455.json",
+      "scenario": "provider-unavailable",
+      "gitCommit": "ca2e53165a8c9a5901d7ab3d5abfac632cc7f71f",
+      "recordedAtUtc": "2027-01-02T14:35:08.3125094+03:00",
+      "sha256": "2EE758A08874372D2FE6C9518F07CFE7ED3A5BEE5F6630F06036E16B67C8D086",
+      "measurements": 4,
+      "passed": 4,
+      "failed": 0
+    },
+    {
+      "file": "reliability-recovery-20270102-144357.json",
+      "scenario": "recovery",
+      "gitCommit": "ca2e53165a8c9a5901d7ab3d5abfac632cc7f71f",
+      "recordedAtUtc": "2027-01-02T14:44:02.003208+03:00",
+      "sha256": "F623112966E47D69168544624564B57C81F3FDFD44BC60C3A6A1E1DFC09D4EB5",
+      "measurements": 4,
+      "passed": 4,
+      "failed": 0
+    },
+    {
+      "file": "reliability-recovery-20270102-152414.json",
+      "scenario": "recovery",
+      "gitCommit": "ca2e53165a8c9a5901d7ab3d5abfac632cc7f71f",
+      "recordedAtUtc": "2027-01-02T15:24:17.1613512+03:00",
+      "sha256": "C5090B1BAD7F0A7CC9B1C4AF5545D6030FB2B7923F482384FFFB8A2D1FF20E94",
+      "measurements": 4,
+      "passed": 4,
+      "failed": 0
+    },
+    {
+      "file": "reliability-retry-exhaustion-20270102-153303.json",
+      "scenario": "retry-exhaustion",
+      "gitCommit": "ca2e53165a8c9a5901d7ab3d5abfac632cc7f71f",
+      "recordedAtUtc": "2027-01-02T15:33:05.0913093+03:00",
+      "sha256": "8AE4241DCBD1F5E2A70F8755FF0019DCEB487D2B68AE934540516A250D8C0C38",
+      "measurements": 4,
+      "passed": 4,
+      "failed": 0
+    },
+    {
+      "file": "reliability-retry-recovery-20270102-153241.json",
+      "scenario": "retry-recovery",
+      "gitCommit": "ca2e53165a8c9a5901d7ab3d5abfac632cc7f71f",
+      "recordedAtUtc": "2027-01-02T15:32:41.8398897+03:00",
+      "sha256": "5A6154FC3BAFE72F7DC0F63CE03ACCBED3CCD6611A5DCCDD4DCFF3D92D2F887B",
+      "measurements": 4,
+      "passed": 4,
+      "failed": 0
+    },
+    {
+      "file": "reliability-timeout-after-first-delta-20270102-151211.json",
+      "scenario": "timeout-after-first-delta",
+      "gitCommit": "ca2e53165a8c9a5901d7ab3d5abfac632cc7f71f",
+      "recordedAtUtc": "2027-01-02T15:12:18.0366658+03:00",
+      "sha256": "D068D36D06AEF291422CAB0EC4387D1C59CC12B9A44FC74CFD26ECE51E4187C3",
+      "measurements": 2,
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "file": "reliability-timeout-before-first-delta-20270102-145151.json",
+      "scenario": "timeout-before-first-delta",
+      "gitCommit": "ca2e53165a8c9a5901d7ab3d5abfac632cc7f71f",
+      "recordedAtUtc": "2027-01-02T14:51:55.6055073+03:00",
+      "sha256": "B2B66085DB8B1D069E850DF9236F0C1905BC700BBFFACF2254CABCC5F984F1E0",
+      "measurements": 4,
+      "passed": 4,
+      "failed": 0
+    }
+  ]
+}
