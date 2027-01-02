@@ -22,6 +22,8 @@ public sealed class FakeChatClient : IChatClient
 
     public Func<CancellationToken, IAsyncEnumerable<ChatResponseUpdate>>? StreamingResponseFactory { get; set; }
 
+    public Exception? BufferedException { get; set; }
+
     public FakeChatClient(string responseText)
     {
         _response = new ChatResponse(
@@ -33,10 +35,18 @@ public sealed class FakeChatClient : IChatClient
         ChatOptions? options = null,
         CancellationToken cancellationToken = default)
     {
-        ReceivedMessages = chatMessages.ToArray();
+        ReceivedMessages = [.. chatMessages];
         ReceivedOptions = options;
         ReceivedCancellationToken = cancellationToken;
         GetResponseCallCount++;
+
+        cancellationToken.ThrowIfCancellationRequested();
+
+        if (BufferedException is not null)
+        {
+            return Task.FromException<ChatResponse>(
+                BufferedException);
+        }
 
         return Task.FromResult(_response);
     }
