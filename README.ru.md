@@ -6,7 +6,7 @@
 
 ## Текущее состояние — LLM Fundamentals
 
-Этапы **01.1–01.6 завершены**. Следующее запланированное исследование — **01.7 — Baseline Benchmark**. Последняя принятая реализация — PR #14 (Issue #13), влитый в `develop` 2027-01-02, commit `8180f3feaee7732456f4be487ce354bf3d111a5a`.
+Этапы **01.1–01.6 завершены**. Измерения и офлайн-анализ **01.7 — Baseline Benchmark** завершены в исследовательской ветке (Issue #15); финальную локальную/CI-приёмку и merge необходимо подтвердить. Последний ранее подтверждённый merge — PR #14 (Issue #13), commit `8180f3feaee7732456f4be487ce354bf3d111a5a`.
 
 - ASP.NET Core Web API на `net9.0`, классический Swagger UI в Development.
 - Четыре endpoint текстовой генерации: одиночный запрос и stateless-диалог, каждый с Buffered JSON и Streaming SSE.
@@ -24,6 +24,7 @@
 | Повторный Reliability Regression | 84/84 запусков сценариев PASS |
 | Исследование Streaming | 36 запросов, 9 измеренных пар |
 | Fault Injection | 49/49 проверок контракта PASS, 14 отчётов |
+| Baseline Benchmark | 230 запросов основных серий, 125 измерений, 40/40 сопоставимых прикладных пар |
 
 Негативный Fault Injection считается пройденным, когда наблюдается ожидаемый контракт отказа, а не обязательно HTTP 200. Это исторические результаты локальной приёмки, не текущий статус CI, процент покрытия кода или Production SLA.
 
@@ -39,6 +40,8 @@
 | Streaming | [Исследование](docs/research/02-streaming/README.md) | [Исследование](docs/research/02-streaming/README.ru.md) |
 | Reliability | [Исследование](docs/research/03-reliability/README.md) | [Исследование](docs/research/03-reliability/README.ru.md) |
 | Reliability Experiments | [Воспроизведение](docs/research/03-reliability/reproduction.md) | [Воспроизведение](docs/research/03-reliability/reproduction.ru.md) |
+| Baseline Benchmark | [Исследование](docs/research/04-baseline-benchmark/README.md) | [Исследование](docs/research/04-baseline-benchmark/README.ru.md) |
+| Benchmark Reproduction | [Инструкция](docs/research/04-baseline-benchmark/reproduction.md) | [Инструкция](docs/research/04-baseline-benchmark/reproduction.ru.md) |
 | Reliability Engineering | [Шпаргалка](docs/cheatsheets/reliability-cheatsheet.md) | [Шпаргалка](docs/cheatsheets/reliability-cheatsheet.ru.md) |
 | Автоматизация репозитория | [Workflow](scripts/github/README.md) | [Workflow](scripts/github/README.ru.md) |
 
@@ -193,7 +196,7 @@ Invoke-RestMethod `
 
 `GenerationOptionsDto` преобразуется в независимую от провайдера Application-модель `GenerationOptions`, затем в `ChatOptions` Microsoft.Extensions.AI. Каждый вызов имеет собственные опции. Контекст конфигурируется в `AI:Ollama:ContextLength` (по умолчанию 4096, допустимый диапазон 1024–32768); он передаётся адаптером в `num_ctx` и проверяется при запуске. Это не клиентский параметр, и допустимый диапазон не гарантирует поддержку любого размера каждой моделью.
 
-**Исследование:** [Generation Options — RU](docs/research/01-generation-options/README.ru.md) | [EN](docs/research/01-generation-options/README.md). Хронология, результаты k6, диагностика KV Cache, формальная оценка, воспроизведение и ментальные модели. Измерения выполнены на Qwen2.5:3b; сравнение с Qwen3.5:9b перенесено в 01.7.
+**Исследование:** [Generation Options — RU](docs/research/01-generation-options/README.ru.md) | [EN](docs/research/01-generation-options/README.md). Хронология, результаты k6, диагностика KV Cache, формальная оценка, воспроизведение и ментальные модели. Измерения параметров выполнены на Qwen2.5:3b; сравнение с Qwen3.5:9b проведено в отдельном [исследовании 01.7](docs/research/04-baseline-benchmark/README.ru.md).
 
 ### Streaming (01.5)
 
@@ -449,7 +452,7 @@ $env:AI__Reliability__RetryDelayMilliseconds = '250'
 
 При изменении зарегистрированного провайдера/модели или Reliability-конфигурации перезапускаем приложение. Аргументы harness с описанием конфигурации не меняют настройки работающего API. Для LAN заменяем endpoint доступным адресом, ограничиваем listener и сетевой доступ доверенными клиентами. Fault Server оставляем на loopback. Секреты храним в User Secrets или подходящем хранилище; не добавляем в Git ключи, пароли и бинарные файлы моделей.
 
-Историческое окружение исследования: Windows, Ryzen 5 5600, 32 GB RAM, CPU inference, Ollama 0.40.3 и `qwen2.5:3b` (model ID `357c53fb659c`, context 4096 для измерений Reliability). Текущее состояние runner проверяем отдельно (`ollama --version`, `ollama list`, `ollama ps`). Benchmark-сравнение с `qwen3.5:9b` ещё не выполнено.
+Историческое окружение исследования: Windows, Ryzen 5 5600, 32 GB RAM, CPU inference, Ollama 0.40.3 и `qwen2.5:3b` (model ID `357c53fb659c`, context 4096 для измерений Reliability). Текущее состояние runner проверяем отдельно (`ollama --version`, `ollama list`, `ollama ps`). В последующем [исследовании 01.7](docs/research/04-baseline-benchmark/README.ru.md) все основные измерения выполнены на Ollama 0.40.26; сравнивались Qwen2.5:3b и Qwen3.5:9b (Thinking ON/OFF).
 
 ## Работа с репозиторием
 
@@ -465,8 +468,8 @@ GitHub Actions выполняет restore, build и test при push и Pull Req
 
 ## Ближайшие этапы
 
-- **01.7 — Baseline Benchmark**: сравнить `qwen2.5:3b` и `qwen3.5:9b`, разделить cold/warm/repeated prompt и клиентские метрики доставки текста от метрик inference провайдера. Фиксировать thinking settings там, где они поддерживаются.
+- **01.7 — Baseline Benchmark**: [отчёт и воспроизводимый анализ](docs/research/04-baseline-benchmark/README.ru.md) подготовлены; подтвердить локальную/CI-приёмку, merge PR и закрытие Issue #15.
 - **00.5 — Переход на .NET 10 LTS** остаётся P0. Выполнить отдельным проверяемым изменением; фиксировать версию платформы/runtime в benchmark и не смешивать baseline неявно.
 - **02 — Structured Output and Classification**, затем tools, agents, workflows и retrieval. Это запланированные возможности, не реализованная функциональность.
 
-[Ретроспектива и технический долг](ROADMAP.ru.md#ретроспектива-после-016) описывают оставшиеся инженерные задачи.
+[Ретроспектива и технический долг](ROADMAP.ru.md#ретроспектива-после-017) описывают оставшиеся инженерные задачи.

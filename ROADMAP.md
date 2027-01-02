@@ -32,7 +32,7 @@ The project is educational and portfolio-oriented. It is API-first, uses local O
 
 ## Current baseline
 
-Status checkpoint: **2027-01-02, 01.6 accepted**. PR #14 merged; Issue #13 closed; `develop` synchronized with `origin/develop` at `8180f3feaee7732456f4be487ce354bf3d111a5a` (reported acceptance state before this documentation update).
+Status checkpoint: **2027-01-02, 01.7 research and offline analysis complete** on the Issue #15 branch. Final local/CI acceptance, merge and Issue closure remain to be confirmed. Last previously confirmed merge: PR #14, Issue #13 closed, `8180f3feaee7732456f4be487ce354bf3d111a5a`.
 
 | Area | Current state |
 |---|---|
@@ -42,7 +42,7 @@ Status checkpoint: **2027-01-02, 01.6 accepted**. PR #14 merged; Issue #13 close
 | Reliability | Shared deadline; caller cancellation; bounded buffered retry; typed failure mapping; wire and text validation; ProblemDetails/SSE errors |
 | Tests | xUnit v3 / Microsoft Testing Platform; 345 passing tests at 01.6 acceptance; scripted transport and full DI regression; no live provider dependency |
 | Local inference | API and Ollama on the same Windows PC in the latest study; `qwen2.5:3b`, CPU mode, context 4096; separate LAN host also supported |
-| Research | Generation options, streaming and reliability reports EN/RU; reliability 14 reports / 49 passing checks; model benchmark still pending |
+| Research | Generation options, streaming and reliability reports EN/RU; reliability 14 reports / 49 passing checks; baseline benchmark 230 primary requests / 125 measurements / 40 comparable application pairs; [report](docs/research/04-baseline-benchmark/README.md) |
 | Coding style | `.editorconfig`: no primary constructors, private `_camelCase` fields, uppercase constants, AAA tests |
 | Secrets | Local credentials belong in ASP.NET Core User Secrets; never commit secrets |
 | Branches | `main` for stable milestones, `develop` for integration |
@@ -107,15 +107,24 @@ Status checkpoint: **2027-01-02, 01.6 accepted**. PR #14 merged; Issue #13 close
   - [x] **01.6.8 — Reliability Regression**: 345 total tests passed; 28-case full application/transport suite repeated three times (84/84).
   - [x] **01.6.9 — Fault Injection Experiments**: 49/49 contract checks across 14 reports; real Ollama and separate controlled HTTP server; observed recovery, cancellation and retry counts.
   - [x] **01.6.10 — Documentation & Acceptance**: [research](docs/research/03-reliability/README.md), [reproduction guide](docs/research/03-reliability/reproduction.md), [evidence](docs/research/03-reliability/evidence/manifest.json), [cheatsheet](docs/cheatsheets/reliability-cheatsheet.md) EN/RU; final local tests passed, PR #14 merged and Issue #13 closed.
-- [ ] **01.7 — Baseline benchmark**: record actual model identity, quantization, context, prompt/output token counts, finish reason, load/prefill/decode time, streaming TTFT and tokens/sec. Distinguish cold model, warm model and repeated prompt; compare Qwen2.5:3b and Qwen3.5:9b with explicit thinking settings where supported. See [research methodology](docs/research/01-generation-options/methodology.md).
+- [x] **01.7 — Baseline Benchmark** ([Issue #15](https://github.com/LetovS/dotnet-agentic-ai-lab/issues/15)): research deliverables verified offline; final integration/PR gate to be confirmed.
+  - [x] **01.7.1 — Benchmark Design & Environment**: [design](docs/research/04-baseline-benchmark/design.md), pinned profiles and task expectations.
+  - [x] **01.7.2 — Native Ollama Metrics**: five exploratory probes; explicit CPU-only guard.
+  - [x] **01.7.3 — Native Benchmark Harness**: smoke/pilot accepted, version-drift guard and compatibility smoke.
+  - [x] **01.7.4 — Cold / Warm / Repeated Prompt**: 30 matched task measurements.
+  - [x] **01.7.5 — Model & Thinking Comparison**: 15 additional measurements, budgets 256/1024; no-final-text tracked separately.
+  - [x] **01.7.6 — Application Benchmark Harness**: exact upstream replay, deferred capture; 46 Smoke/Pilot requests, 10 comparable pairs.
+  - [x] **01.7.7 — Comparative Experiments**: 170 requests, 80 measurements, 40/40 comparable pairs.
+  - [x] **01.7.8 — Results & Analysis**: separate inference/client metrics and text-level quality review; 125 primary measurements.
+  - [x] **01.7.9 — Documentation & Acceptance**: [bilingual report](docs/research/04-baseline-benchmark/README.md), [reproduction](docs/research/04-baseline-benchmark/reproduction.md), archived evidence and offline analysis verified; local build/tests, CI and merge must still pass before closing Issue #15.
 
-Optional learning: [LLM internals and mental models](docs/research/01-generation-options/mental-models.md). **Next planned research: 01.7 Baseline Benchmark.** Do not treat 01.7 as complete until measured provider/client metrics, actual model identity and documented reproduction are available. `.NET 10 LTS` migration remains P0; keep framework/runtime changes distinct from model-comparison variables.
+Optional learning: [LLM internals and mental models](docs/research/01-generation-options/mental-models.md). Next: confirm 01.7 repository acceptance, address the independently tracked P0 .NET 10 LTS migration, then Stage 02. Do not mix framework changes into the historical baseline.
 
 **Exit criteria:** Chat API works through `IChatClient`; provider configuration is externalized; request validation, service behavior, HTTP contract, Swagger, and cancellation propagation have deterministic automated coverage; a live Ollama request is verified; provider-failure handling and a repeatable local benchmark are completed in 01.6 and 01.7 respectively.
 
-## Retrospective after 01.6
+## Retrospective after 01.7
 
-The first six LLM Fundamentals stages establish the application-to-model boundary before adding agents. The lab now treats model generation as an external operation with a typed contract, cancellation, validation and explicit failure semantics. It does not yet implement autonomous agents, tool execution, persistent sessions, RAG, KAG or a production-ready service desk.
+The seven LLM Fundamentals stages establish the application-to-model boundary before adding agents. The lab now treats model generation as an external operation with a typed contract, cancellation, validation and explicit failure semantics. It does not yet implement autonomous agents, tool execution, persistent sessions, RAG, KAG or a production-ready service desk.
 
 | Completed stage | Engineering result / reusable lesson |
 |---|---|
@@ -125,6 +134,7 @@ The first six LLM Fundamentals stages establish the application-to-model boundar
 | 01.4 | Sampling controls and context configuration are different concerns; prompt/cache state can affect output even at fixed seed. Separate HTTP success from response quality. |
 | 01.5 | Incremental delivery improves perceived responsiveness in the measured setup; TTFC is not model TTFT and an SSE chunk is not a token. |
 | 01.6 | Deadline owns retry budget; cancellation must reach resources; transport success is not semantic success; fault injection verifies failure contracts and recovery. |
+| 01.7 | Residency, prefix cache, token budgets and model selection dominate this sequential CPU study; exact replay and paired residuals distinguish inference from delivery; evaluation remains independent. |
 | DEV-01 | Issue-to-merge workflow is repeatable with PowerShell, explicit staging and local/CI gates. |
 
 Reliability grew the test count from 183 to 345 (+162, +88.5%). The 49/49 fault injection checks include expected errors; 29 ran in the real-provider environment and 20 against the controlled HTTP server. The final four controlled reports observed 20 upstream requests for 14 API requests. This is evidence for behavior under the tested conditions, not production throughput or availability. See the [research](docs/research/03-reliability/README.md) for RED/GREEN dependency regression and experiment limitations.
@@ -137,7 +147,7 @@ These are follow-up candidates linked to existing roadmap areas, not newly accep
 |---|---|
 | P0 / 00.5 | Migrate all projects to .NET 10 LTS; verify dependencies, IDE, CI, Swagger and tests. Do not publish or deploy the unsupported baseline as production-ready. |
 | 00.4 | Explicitly verify remote branch protection, required checks and metadata; local scripts and a successful PR are not proof of every remote rule. |
-| 01.7 / 09.2 | Capture actual model/digest/quantization, effective context and thinking settings, provider token counts/finish reasons/timings and client TTFC/total latency; separate cold model, warm changed-prompt and repeated-prompt conditions. |
+| 09.2 | Extend the completed 01.7 sequential baseline to concurrency, resource telemetry, more models/tasks and controlled load. |
 | 09.1 / 09.4 | Structured logging, trace/metric correlation and safe diagnostic payloads. Expected provider failures still generate error logs in the .NET 9 exception middleware; public error sanitization is not server-log sanitization. |
 | 09.4 / 09.5 | Bound HTTP error body size and resource consumption; audit trust boundaries, concurrency, admission control and backpressure. |
 | 09.6 | Evaluate Circuit Breaker, Bulkhead, Retry-After, backoff/jitter and operation idempotency before generalizing the current direct-Ollama retry policy. |
@@ -148,9 +158,9 @@ These are follow-up candidates linked to existing roadmap areas, not newly accep
 
 Historical raw reports must not be reserialized or overwritten. The reliability manifest hashes refer to the original report bytes. A repository audit found that `*.json text eol=lf` normalized all 14 original CRLF reports. Each original is restored byte-for-byte; the evidence-local `.gitattributes` disables text conversion for `reliability-*.json` only. The original manifest is unchanged. The archive audit also found PowerShell harnesses checked out with CRLF: after LF normalization, the current streaming, final reliability and cancellation script hashes match their recorded historical hashes. Keep reporting the actual hash of an executed script; do not mistake line-ending equivalence for identical executed bytes or infer that earlier harness revisions are preserved.
 
-### Preparation for 01.7
+### Benchmark follow-up
 
-Before measuring: pin the application and harness revision, record dirty state and actual Ollama runner/model settings; separate native Ollama metrics from API delivery metrics; design prompts and evaluation criteria before the matrix. Use repeated observations, distinguish measured token counts from SSE delta counts, and preserve raw reports with checksums. Compare models under explicitly documented comparable conditions, report truncation and thinking behavior, and avoid drawing quality or throughput conclusions from HTTP status alone. Exact substeps and acceptance criteria will be defined when opening the benchmark Issue.
+Primary baseline: [01.7 report](docs/research/04-baseline-benchmark/README.md). Offline analysis verifies 2904 archived files and 970 primary entity hashes. All 40 application pairs are comparable; average residual deltas +1.293 ms buffered / +0.477 ms streaming. These are local sequential timings, not CPU-time or SLA claims. Seven thinking responses had no final text; the small model repeatedly returned a wrong context answer. Next learning goals: structured output, deterministic tool execution and task-specific evaluation; model routing and concurrency remain separate future work.
 
 ## Stage 02 — Structured Output and Classification
 

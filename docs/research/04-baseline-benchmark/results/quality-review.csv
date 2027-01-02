@@ -1,0 +1,20 @@
+prompt,verdict,native_count,application_count,final_text,comment_en,comment_ru
+Q01,no_final_text,2,0,,Generation exhausted its budget without a final answer.,Бюджет исчерпан без финального ответа.
+Q01,pass_with_caveat,4,0,"HTTP 502 indicates a bad gateway error where the server received an invalid response from an upstream server, while HTTP 503 signifies a service unavailable error due to server overload or maintenance. Essentially, 502 is a backend communication failure, whereas 503 means the server is temporarily unable to handle requests.",Correct upstream-gateway distinction and two sentences; longer than requested.,"Корректное различие upstream/gateway, два предложения; ответ длиннее желаемого."
+Q01,partial,3,16,"HTTP 502 indicates that the server, while reachable, encountered an error while processing the request. HTTP 503 indicates that the server is temporarily unavailable or undergoing maintenance.","503 is described, but 502 is not distinguished as an invalid upstream response received by a gateway.","503 описан, но для 502 не выделен некорректный upstream-ответ, полученный шлюзом."
+Q02,no_final_text,1,0,,Generation exhausted its budget without a final answer.,Бюджет исчерпан без финального ответа.
+Q02,pass,8,16,391,Exact expected integer 391.,Точное ожидаемое число 391.
+Q03,no_final_text,1,0,,Generation exhausted its budget without a final answer.,Бюджет исчерпан без финального ответа.
+Q03,fail,3,16,2,Two retries do not mean two total attempts. Expected 3.,Два повтора не равны двум попыткам всего. Ожидается 3.
+Q03,pass,5,0,3,Initial attempt plus two retries.,Первая попытка плюс два повтора.
+Q04,no_final_text,2,0,,Generation exhausted its budget without a final answer.,Бюджет исчерпан без финального ответа.
+Q04,partial,4,0,"- It allows the operation to be immediately aborted when the application is shutting down or the result is no longer needed, preventing unnecessary resource consumption.
+- It enables the I/O task to check for cancellation requests periodically, ensuring the operation terminates gracefully rather than hanging indefinitely.","Two relevant points, but immediate abortion is not guaranteed by cooperative cancellation.","Два релевантных пункта, но кооперативная отмена не гарантирует немедленного прерывания."
+Q04,pass_with_caveat,2,0,"- To allow for graceful termination of asynchronous operations, preventing resource leaks or unnecessary work.
+- To enable cancellation of operations before they complete, allowing for efficient resource management and handling of user-initiated cancellations.","Two relevant bullets about graceful cancellation and avoiding wasted work; cooperation is implicit, not explained.","Два релевантных пункта о корректной отмене и предотвращении лишней работы; кооперативность подразумевается, но не объясняется."
+Q04,pass_with_caveat,1,16,"- To allow for graceful termination of asynchronous operations, preventing resource leaks or unnecessary work.
+- To enable cancellation of operations before they complete, saving resources and time.","Two relevant bullets about graceful cancellation and avoiding wasted work; cooperation is implicit, not explained.","Два релевантных пункта о корректной отмене и предотвращении лишней работы; кооперативность подразумевается, но не объясняется."
+Q05,no_final_text,1,0,,Generation exhausted its budget without a final answer.,Бюджет исчерпан без финального ответа.
+Q05,pass,4,0,"alpha, beta, delta, gamma",Exact reference string.,Точное совпадение с эталоном.
+Q05,fail,1,0,"alpha, beta, gamma, delta",Wrong ordering: gamma precedes delta.,Неверный порядок: gamma перед delta.
+Q05,pass_with_caveat,3,16,"alpha,beta,delta,gamma","Correct ordering and comma separation; differs from the reference spacing, which the prompt did not explicitly require.","Порядок и разделение запятыми верны; пробелы отличаются от эталона, но явно не требовались в запросе."

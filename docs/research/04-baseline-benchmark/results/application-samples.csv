@@ -1,0 +1,205 @@
+index,mode,prompt,arm,phase,pair,request_sha,total_ms,native_ms,residual_ms,ttfc_ms,prompt_tokens,cached_tokens,generated_tokens,final_text
+1,Buffered,Q01,Application,discovery,0,A57767F465DD130E763D629834031664C2C8F1B0553EBBE229930840833E139B,4561.0033,4380.4901,180.51320000000032,,52,0,38,"HTTP 502 indicates that the server, while reachable, encountered an error while processing the request. HTTP 503 indicates that the server is temporarily unavailable or undergoing maintenance."
+2,Buffered,Q01,Application,warmup,1,A57767F465DD130E763D629834031664C2C8F1B0553EBBE229930840833E139B,2321.9808,2315.246,6.734799999999723,,52,51,38,"HTTP 502 indicates that the server, while reachable, encountered an error while processing the request. HTTP 503 indicates that the server is temporarily unavailable or undergoing maintenance."
+3,Buffered,Q01,Application,measurement,1,A57767F465DD130E763D629834031664C2C8F1B0553EBBE229930840833E139B,2283.0787,2279.1965,3.8822000000000116,,52,51,38,"HTTP 502 indicates that the server, while reachable, encountered an error while processing the request. HTTP 503 indicates that the server is temporarily unavailable or undergoing maintenance."
+4,Buffered,Q01,Replay,warmup,1,A57767F465DD130E763D629834031664C2C8F1B0553EBBE229930840833E139B,2323.7951,2321.5071,2.288000000000011,,52,51,38,"HTTP 502 indicates that the server, while reachable, encountered an error while processing the request. HTTP 503 indicates that the server is temporarily unavailable or undergoing maintenance."
+5,Buffered,Q01,Replay,measurement,1,A57767F465DD130E763D629834031664C2C8F1B0553EBBE229930840833E139B,2321.8199,2319.4959,2.324000000000069,,52,51,38,"HTTP 502 indicates that the server, while reachable, encountered an error while processing the request. HTTP 503 indicates that the server is temporarily unavailable or undergoing maintenance."
+6,Buffered,Q01,Replay,warmup,2,A57767F465DD130E763D629834031664C2C8F1B0553EBBE229930840833E139B,2679.6917,2678.1054,1.5862999999999374,,52,51,38,"HTTP 502 indicates that the server, while reachable, encountered an error while processing the request. HTTP 503 indicates that the server is temporarily unavailable or undergoing maintenance."
+7,Buffered,Q01,Replay,measurement,2,A57767F465DD130E763D629834031664C2C8F1B0553EBBE229930840833E139B,2575.7128,2574.0167,1.6960999999996602,,52,51,38,"HTTP 502 indicates that the server, while reachable, encountered an error while processing the request. HTTP 503 indicates that the server is temporarily unavailable or undergoing maintenance."
+8,Buffered,Q01,Application,warmup,2,A57767F465DD130E763D629834031664C2C8F1B0553EBBE229930840833E139B,2565.3805,2562.0482,3.332300000000032,,52,51,38,"HTTP 502 indicates that the server, while reachable, encountered an error while processing the request. HTTP 503 indicates that the server is temporarily unavailable or undergoing maintenance."
+9,Buffered,Q01,Application,measurement,2,A57767F465DD130E763D629834031664C2C8F1B0553EBBE229930840833E139B,2563.5639,2560.5218,3.0421000000001186,,52,51,38,"HTTP 502 indicates that the server, while reachable, encountered an error while processing the request. HTTP 503 indicates that the server is temporarily unavailable or undergoing maintenance."
+10,Buffered,Q01,Application,warmup,3,A57767F465DD130E763D629834031664C2C8F1B0553EBBE229930840833E139B,2566.7856,2563.6832,3.102400000000216,,52,51,38,"HTTP 502 indicates that the server, while reachable, encountered an error while processing the request. HTTP 503 indicates that the server is temporarily unavailable or undergoing maintenance."
+11,Buffered,Q01,Application,measurement,3,A57767F465DD130E763D629834031664C2C8F1B0553EBBE229930840833E139B,2528.9335,2525.7875,3.1460000000001855,,52,51,38,"HTTP 502 indicates that the server, while reachable, encountered an error while processing the request. HTTP 503 indicates that the server is temporarily unavailable or undergoing maintenance."
+12,Buffered,Q01,Replay,warmup,3,A57767F465DD130E763D629834031664C2C8F1B0553EBBE229930840833E139B,2591.5868,2591.1222,0.4646000000002459,,52,51,38,"HTTP 502 indicates that the server, while reachable, encountered an error while processing the request. HTTP 503 indicates that the server is temporarily unavailable or undergoing maintenance."
+13,Buffered,Q01,Replay,measurement,3,A57767F465DD130E763D629834031664C2C8F1B0553EBBE229930840833E139B,2559.2638,2557.6511,1.6127000000001317,,52,51,38,"HTTP 502 indicates that the server, while reachable, encountered an error while processing the request. HTTP 503 indicates that the server is temporarily unavailable or undergoing maintenance."
+14,Buffered,Q01,Replay,warmup,4,A57767F465DD130E763D629834031664C2C8F1B0553EBBE229930840833E139B,2526.4285,2524.9657,1.4627999999997883,,52,51,38,"HTTP 502 indicates that the server, while reachable, encountered an error while processing the request. HTTP 503 indicates that the server is temporarily unavailable or undergoing maintenance."
+15,Buffered,Q01,Replay,measurement,4,A57767F465DD130E763D629834031664C2C8F1B0553EBBE229930840833E139B,2383.0756,2381.7595,1.3161000000000058,,52,51,38,"HTTP 502 indicates that the server, while reachable, encountered an error while processing the request. HTTP 503 indicates that the server is temporarily unavailable or undergoing maintenance."
+16,Buffered,Q01,Application,warmup,4,A57767F465DD130E763D629834031664C2C8F1B0553EBBE229930840833E139B,2335.9719,2332.4418,3.5300999999999476,,52,51,38,"HTTP 502 indicates that the server, while reachable, encountered an error while processing the request. HTTP 503 indicates that the server is temporarily unavailable or undergoing maintenance."
+17,Buffered,Q01,Application,measurement,4,A57767F465DD130E763D629834031664C2C8F1B0553EBBE229930840833E139B,2346.7114,2343.5221,3.189300000000003,,52,51,38,"HTTP 502 indicates that the server, while reachable, encountered an error while processing the request. HTTP 503 indicates that the server is temporarily unavailable or undergoing maintenance."
+18,Buffered,Q02,Application,discovery,0,18388387B742C8FD9C956BB9C00F7E736CC909243320A4BED25FB84A667BB876,422.2232,418.9461,3.2771000000000186,,45,24,4,391
+19,Buffered,Q02,Application,warmup,1,18388387B742C8FD9C956BB9C00F7E736CC909243320A4BED25FB84A667BB876,278.0194,274.9543,3.0651000000000295,,45,44,4,391
+20,Buffered,Q02,Application,measurement,1,18388387B742C8FD9C956BB9C00F7E736CC909243320A4BED25FB84A667BB876,277.2237,274.4868,2.7368999999999915,,45,44,4,391
+21,Buffered,Q02,Replay,warmup,1,18388387B742C8FD9C956BB9C00F7E736CC909243320A4BED25FB84A667BB876,297.8803,296.3479,1.5323999999999955,,45,44,4,391
+22,Buffered,Q02,Replay,measurement,1,18388387B742C8FD9C956BB9C00F7E736CC909243320A4BED25FB84A667BB876,278.4857,277.8408,0.6449000000000069,,45,44,4,391
+23,Buffered,Q02,Replay,warmup,2,18388387B742C8FD9C956BB9C00F7E736CC909243320A4BED25FB84A667BB876,288.0316,286.531,1.50060000000002,,45,44,4,391
+24,Buffered,Q02,Replay,measurement,2,18388387B742C8FD9C956BB9C00F7E736CC909243320A4BED25FB84A667BB876,287.1511,285.6394,1.511699999999962,,45,44,4,391
+25,Buffered,Q02,Application,warmup,2,18388387B742C8FD9C956BB9C00F7E736CC909243320A4BED25FB84A667BB876,291.4842,288.7409,2.7432999999999765,,45,44,4,391
+26,Buffered,Q02,Application,measurement,2,18388387B742C8FD9C956BB9C00F7E736CC909243320A4BED25FB84A667BB876,284.3019,281.5535,2.7484000000000037,,45,44,4,391
+27,Buffered,Q02,Application,warmup,3,18388387B742C8FD9C956BB9C00F7E736CC909243320A4BED25FB84A667BB876,286.9711,284.0848,2.8863000000000056,,45,44,4,391
+28,Buffered,Q02,Application,measurement,3,18388387B742C8FD9C956BB9C00F7E736CC909243320A4BED25FB84A667BB876,293.4435,289.5781,3.8653999999999655,,45,44,4,391
+29,Buffered,Q02,Replay,warmup,3,18388387B742C8FD9C956BB9C00F7E736CC909243320A4BED25FB84A667BB876,282.81,281.4201,1.3899000000000115,,45,44,4,391
+30,Buffered,Q02,Replay,measurement,3,18388387B742C8FD9C956BB9C00F7E736CC909243320A4BED25FB84A667BB876,287.0437,285.435,1.608699999999999,,45,44,4,391
+31,Buffered,Q02,Replay,warmup,4,18388387B742C8FD9C956BB9C00F7E736CC909243320A4BED25FB84A667BB876,296.5625,294.6158,1.9467000000000212,,45,44,4,391
+32,Buffered,Q02,Replay,measurement,4,18388387B742C8FD9C956BB9C00F7E736CC909243320A4BED25FB84A667BB876,278.5954,277.3056,1.289799999999957,,45,44,4,391
+33,Buffered,Q02,Application,warmup,4,18388387B742C8FD9C956BB9C00F7E736CC909243320A4BED25FB84A667BB876,284.3564,282.6931,1.6632999999999925,,45,44,4,391
+34,Buffered,Q02,Application,measurement,4,18388387B742C8FD9C956BB9C00F7E736CC909243320A4BED25FB84A667BB876,281.3225,278.3484,2.9740999999999644,,45,44,4,391
+35,Buffered,Q03,Application,discovery,0,E888B2A3D4C033491EA029B95E6A4F16F74864FE381E1125CBD6D4670B6E1429,453.3987,450.6333,2.7653999999999996,,66,24,2,2
+36,Buffered,Q03,Application,warmup,1,E888B2A3D4C033491EA029B95E6A4F16F74864FE381E1125CBD6D4670B6E1429,149.0527,145.9494,3.10329999999999,,66,65,2,2
+37,Buffered,Q03,Application,measurement,1,E888B2A3D4C033491EA029B95E6A4F16F74864FE381E1125CBD6D4670B6E1429,151.3203,146.753,4.567300000000017,,66,65,2,2
+38,Buffered,Q03,Replay,warmup,1,E888B2A3D4C033491EA029B95E6A4F16F74864FE381E1125CBD6D4670B6E1429,148.4777,145.579,2.898699999999991,,66,65,2,2
+39,Buffered,Q03,Replay,measurement,1,E888B2A3D4C033491EA029B95E6A4F16F74864FE381E1125CBD6D4670B6E1429,146.5519,144.613,1.9388999999999896,,66,65,2,2
+40,Buffered,Q03,Replay,warmup,2,E888B2A3D4C033491EA029B95E6A4F16F74864FE381E1125CBD6D4670B6E1429,146.2714,145.3939,0.8774999999999977,,66,65,2,2
+41,Buffered,Q03,Replay,measurement,2,E888B2A3D4C033491EA029B95E6A4F16F74864FE381E1125CBD6D4670B6E1429,145.8103,145.3736,0.43670000000000186,,66,65,2,2
+42,Buffered,Q03,Application,warmup,2,E888B2A3D4C033491EA029B95E6A4F16F74864FE381E1125CBD6D4670B6E1429,148.0259,145.5882,2.4377000000000066,,66,65,2,2
+43,Buffered,Q03,Application,measurement,2,E888B2A3D4C033491EA029B95E6A4F16F74864FE381E1125CBD6D4670B6E1429,149.3425,147.5853,1.7572000000000116,,66,65,2,2
+44,Buffered,Q03,Application,warmup,3,E888B2A3D4C033491EA029B95E6A4F16F74864FE381E1125CBD6D4670B6E1429,152.2678,149.8527,2.4150999999999954,,66,65,2,2
+45,Buffered,Q03,Application,measurement,3,E888B2A3D4C033491EA029B95E6A4F16F74864FE381E1125CBD6D4670B6E1429,148.4574,146.1123,2.345100000000002,,66,65,2,2
+46,Buffered,Q03,Replay,warmup,3,E888B2A3D4C033491EA029B95E6A4F16F74864FE381E1125CBD6D4670B6E1429,150.0598,148.6133,1.4464999999999861,,66,65,2,2
+47,Buffered,Q03,Replay,measurement,3,E888B2A3D4C033491EA029B95E6A4F16F74864FE381E1125CBD6D4670B6E1429,147.7121,146.4217,1.2904000000000053,,66,65,2,2
+48,Buffered,Q03,Replay,warmup,4,E888B2A3D4C033491EA029B95E6A4F16F74864FE381E1125CBD6D4670B6E1429,146.4754,144.9275,1.5478999999999985,,66,65,2,2
+49,Buffered,Q03,Replay,measurement,4,E888B2A3D4C033491EA029B95E6A4F16F74864FE381E1125CBD6D4670B6E1429,146.9316,145.9306,1.0010000000000048,,66,65,2,2
+50,Buffered,Q03,Application,warmup,4,E888B2A3D4C033491EA029B95E6A4F16F74864FE381E1125CBD6D4670B6E1429,153.6147,147.4589,6.155799999999999,,66,65,2,2
+51,Buffered,Q03,Application,measurement,4,E888B2A3D4C033491EA029B95E6A4F16F74864FE381E1125CBD6D4670B6E1429,150.4905,148.0463,2.444199999999995,,66,65,2,2
+52,Buffered,Q04,Application,discovery,0,9FB19258B28EF63C90F69403A989F33EC75897E976880B398986187484218708,3107.9464,3104.7959,3.150499999999738,,51,24,42,"- To allow for graceful termination of asynchronous operations, preventing resource leaks or unnecessary work.
+- To enable cancellation of operations before they complete, allowing for efficient resource management and handling of user-initiated cancellations."
+53,Buffered,Q04,Application,warmup,1,9FB19258B28EF63C90F69403A989F33EC75897E976880B398986187484218708,2222.6273,2219.9233,2.7040000000001783,,51,50,33,"- To allow for graceful termination of asynchronous operations, preventing resource leaks or unnecessary work.
+- To enable cancellation of operations before they complete, saving resources and time."
+54,Buffered,Q04,Application,measurement,1,9FB19258B28EF63C90F69403A989F33EC75897E976880B398986187484218708,2229.014,2225.9402,3.0738000000001193,,51,50,33,"- To allow for graceful termination of asynchronous operations, preventing resource leaks or unnecessary work.
+- To enable cancellation of operations before they complete, saving resources and time."
+55,Buffered,Q04,Replay,warmup,1,9FB19258B28EF63C90F69403A989F33EC75897E976880B398986187484218708,2215.5113,2214.3707,1.1406000000001768,,51,50,33,"- To allow for graceful termination of asynchronous operations, preventing resource leaks or unnecessary work.
+- To enable cancellation of operations before they complete, saving resources and time."
+56,Buffered,Q04,Replay,measurement,1,9FB19258B28EF63C90F69403A989F33EC75897E976880B398986187484218708,2202.7207,2201.1222,1.5985000000000582,,51,50,33,"- To allow for graceful termination of asynchronous operations, preventing resource leaks or unnecessary work.
+- To enable cancellation of operations before they complete, saving resources and time."
+57,Buffered,Q04,Replay,warmup,2,9FB19258B28EF63C90F69403A989F33EC75897E976880B398986187484218708,2320.3242,2319.0075,1.3166999999998552,,51,50,33,"- To allow for graceful termination of asynchronous operations, preventing resource leaks or unnecessary work.
+- To enable cancellation of operations before they complete, saving resources and time."
+58,Buffered,Q04,Replay,measurement,2,9FB19258B28EF63C90F69403A989F33EC75897E976880B398986187484218708,2150.9673,2149.4257,1.5416000000000167,,51,50,33,"- To allow for graceful termination of asynchronous operations, preventing resource leaks or unnecessary work.
+- To enable cancellation of operations before they complete, saving resources and time."
+59,Buffered,Q04,Application,warmup,2,9FB19258B28EF63C90F69403A989F33EC75897E976880B398986187484218708,2200.717,2197.6783,3.0387000000000626,,51,50,33,"- To allow for graceful termination of asynchronous operations, preventing resource leaks or unnecessary work.
+- To enable cancellation of operations before they complete, saving resources and time."
+60,Buffered,Q04,Application,measurement,2,9FB19258B28EF63C90F69403A989F33EC75897E976880B398986187484218708,2244.7614,2242.5019,2.2594999999996617,,51,50,33,"- To allow for graceful termination of asynchronous operations, preventing resource leaks or unnecessary work.
+- To enable cancellation of operations before they complete, saving resources and time."
+61,Buffered,Q04,Application,warmup,3,9FB19258B28EF63C90F69403A989F33EC75897E976880B398986187484218708,2230.8453,2226.5672,4.278099999999995,,51,50,33,"- To allow for graceful termination of asynchronous operations, preventing resource leaks or unnecessary work.
+- To enable cancellation of operations before they complete, saving resources and time."
+62,Buffered,Q04,Application,measurement,3,9FB19258B28EF63C90F69403A989F33EC75897E976880B398986187484218708,2233.1543,2231.4301,1.7242000000001099,,51,50,33,"- To allow for graceful termination of asynchronous operations, preventing resource leaks or unnecessary work.
+- To enable cancellation of operations before they complete, saving resources and time."
+63,Buffered,Q04,Replay,warmup,3,9FB19258B28EF63C90F69403A989F33EC75897E976880B398986187484218708,2244.5629,2243.3481,1.214799999999741,,51,50,33,"- To allow for graceful termination of asynchronous operations, preventing resource leaks or unnecessary work.
+- To enable cancellation of operations before they complete, saving resources and time."
+64,Buffered,Q04,Replay,measurement,3,9FB19258B28EF63C90F69403A989F33EC75897E976880B398986187484218708,2219.7572,2218.7881,0.9690999999997985,,51,50,33,"- To allow for graceful termination of asynchronous operations, preventing resource leaks or unnecessary work.
+- To enable cancellation of operations before they complete, saving resources and time."
+65,Buffered,Q04,Replay,warmup,4,9FB19258B28EF63C90F69403A989F33EC75897E976880B398986187484218708,2295.4111,2294.177,1.2340999999996711,,51,50,33,"- To allow for graceful termination of asynchronous operations, preventing resource leaks or unnecessary work.
+- To enable cancellation of operations before they complete, saving resources and time."
+66,Buffered,Q04,Replay,measurement,4,9FB19258B28EF63C90F69403A989F33EC75897E976880B398986187484218708,2295.6504,2293.1225,2.527900000000045,,51,50,33,"- To allow for graceful termination of asynchronous operations, preventing resource leaks or unnecessary work.
+- To enable cancellation of operations before they complete, saving resources and time."
+67,Buffered,Q04,Application,warmup,4,9FB19258B28EF63C90F69403A989F33EC75897E976880B398986187484218708,2215.7732,2213.5379,2.2353000000002794,,51,50,33,"- To allow for graceful termination of asynchronous operations, preventing resource leaks or unnecessary work.
+- To enable cancellation of operations before they complete, saving resources and time."
+68,Buffered,Q04,Application,measurement,4,9FB19258B28EF63C90F69403A989F33EC75897E976880B398986187484218708,2219.8399,2217.828,2.0118999999999687,,51,50,33,"- To allow for graceful termination of asynchronous operations, preventing resource leaks or unnecessary work.
+- To enable cancellation of operations before they complete, saving resources and time."
+69,Buffered,Q05,Application,discovery,0,EFB5C8D0F04390051B95931B64DE6DABFCDF761F82F41D5FA0D83C9A9227507A,768.0515,765.9126,2.138900000000035,,53,24,8,"alpha,beta,delta,gamma"
+70,Buffered,Q05,Application,warmup,1,EFB5C8D0F04390051B95931B64DE6DABFCDF761F82F41D5FA0D83C9A9227507A,565.6161,564.7277,0.8883999999999332,,53,52,8,"alpha,beta,delta,gamma"
+71,Buffered,Q05,Application,measurement,1,EFB5C8D0F04390051B95931B64DE6DABFCDF761F82F41D5FA0D83C9A9227507A,558.9566,556.9835,1.9730999999999312,,53,52,8,"alpha,beta,delta,gamma"
+72,Buffered,Q05,Replay,warmup,1,EFB5C8D0F04390051B95931B64DE6DABFCDF761F82F41D5FA0D83C9A9227507A,551.8786,550.7377,1.1408999999999878,,53,52,8,"alpha,beta,delta,gamma"
+73,Buffered,Q05,Replay,measurement,1,EFB5C8D0F04390051B95931B64DE6DABFCDF761F82F41D5FA0D83C9A9227507A,562.6895,561.3089,1.3805999999999585,,53,52,8,"alpha,beta,delta,gamma"
+74,Buffered,Q05,Replay,warmup,2,EFB5C8D0F04390051B95931B64DE6DABFCDF761F82F41D5FA0D83C9A9227507A,604.0622,602.9837,1.0784999999999627,,53,52,8,"alpha,beta,delta,gamma"
+75,Buffered,Q05,Replay,measurement,2,EFB5C8D0F04390051B95931B64DE6DABFCDF761F82F41D5FA0D83C9A9227507A,550.0482,548.7906,1.2575999999999112,,53,52,8,"alpha,beta,delta,gamma"
+76,Buffered,Q05,Application,warmup,2,EFB5C8D0F04390051B95931B64DE6DABFCDF761F82F41D5FA0D83C9A9227507A,548.9597,548.1123,0.8473999999999933,,53,52,8,"alpha,beta,delta,gamma"
+77,Buffered,Q05,Application,measurement,2,EFB5C8D0F04390051B95931B64DE6DABFCDF761F82F41D5FA0D83C9A9227507A,560.4193,558.4016,2.0176999999999907,,53,52,8,"alpha,beta,delta,gamma"
+78,Buffered,Q05,Application,warmup,3,EFB5C8D0F04390051B95931B64DE6DABFCDF761F82F41D5FA0D83C9A9227507A,553.9255,551.936,1.989500000000021,,53,52,8,"alpha,beta,delta,gamma"
+79,Buffered,Q05,Application,measurement,3,EFB5C8D0F04390051B95931B64DE6DABFCDF761F82F41D5FA0D83C9A9227507A,554.826,552.5433,2.282699999999977,,53,52,8,"alpha,beta,delta,gamma"
+80,Buffered,Q05,Replay,warmup,3,EFB5C8D0F04390051B95931B64DE6DABFCDF761F82F41D5FA0D83C9A9227507A,553.1226,551.8298,1.2928000000000566,,53,52,8,"alpha,beta,delta,gamma"
+81,Buffered,Q05,Replay,measurement,3,EFB5C8D0F04390051B95931B64DE6DABFCDF761F82F41D5FA0D83C9A9227507A,548.7707,547.6454,1.1253000000000384,,53,52,8,"alpha,beta,delta,gamma"
+82,Buffered,Q05,Replay,warmup,4,EFB5C8D0F04390051B95931B64DE6DABFCDF761F82F41D5FA0D83C9A9227507A,548.2814,547.2241,1.057299999999941,,53,52,8,"alpha,beta,delta,gamma"
+83,Buffered,Q05,Replay,measurement,4,EFB5C8D0F04390051B95931B64DE6DABFCDF761F82F41D5FA0D83C9A9227507A,557.9085,556.8751,1.0334000000000287,,53,52,8,"alpha,beta,delta,gamma"
+84,Buffered,Q05,Application,warmup,4,EFB5C8D0F04390051B95931B64DE6DABFCDF761F82F41D5FA0D83C9A9227507A,548.7215,547.7653,0.9561999999999671,,53,52,8,"alpha,beta,delta,gamma"
+85,Buffered,Q05,Application,measurement,4,EFB5C8D0F04390051B95931B64DE6DABFCDF761F82F41D5FA0D83C9A9227507A,560.6636,558.7376,1.9259999999999309,,53,52,8,"alpha,beta,delta,gamma"
+86,Streaming,Q01,Application,discovery,0,7284021F261CB89FF168C5B2C116F3CEBA75D0812769242BEF1C3639EC3B45E1,2596.1975,2580.1037,16.0938000000001,101.6866,52,51,38,"HTTP 502 indicates that the server, while reachable, encountered an error while processing the request. HTTP 503 indicates that the server is temporarily unavailable or undergoing maintenance."
+87,Streaming,Q01,Application,warmup,1,7284021F261CB89FF168C5B2C116F3CEBA75D0812769242BEF1C3639EC3B45E1,2572.2062,2569.3357,2.8704999999999927,84.3396,52,51,38,"HTTP 502 indicates that the server, while reachable, encountered an error while processing the request. HTTP 503 indicates that the server is temporarily unavailable or undergoing maintenance."
+88,Streaming,Q01,Application,measurement,1,7284021F261CB89FF168C5B2C116F3CEBA75D0812769242BEF1C3639EC3B45E1,2623.8075,2622.1045,1.7029999999999745,79.7282,52,51,38,"HTTP 502 indicates that the server, while reachable, encountered an error while processing the request. HTTP 503 indicates that the server is temporarily unavailable or undergoing maintenance."
+89,Streaming,Q01,Replay,warmup,1,7284021F261CB89FF168C5B2C116F3CEBA75D0812769242BEF1C3639EC3B45E1,2530.0363,2528.8824,1.1539000000002488,80.3928,52,51,38,"HTTP 502 indicates that the server, while reachable, encountered an error while processing the request. HTTP 503 indicates that the server is temporarily unavailable or undergoing maintenance."
+90,Streaming,Q01,Replay,measurement,1,7284021F261CB89FF168C5B2C116F3CEBA75D0812769242BEF1C3639EC3B45E1,2484.1155,2482.829,1.2864999999997053,78.8433,52,51,38,"HTTP 502 indicates that the server, while reachable, encountered an error while processing the request. HTTP 503 indicates that the server is temporarily unavailable or undergoing maintenance."
+91,Streaming,Q01,Replay,warmup,2,7284021F261CB89FF168C5B2C116F3CEBA75D0812769242BEF1C3639EC3B45E1,2556.5814,2556.4965,0.08489999999983411,78.427,52,51,38,"HTTP 502 indicates that the server, while reachable, encountered an error while processing the request. HTTP 503 indicates that the server is temporarily unavailable or undergoing maintenance."
+92,Streaming,Q01,Replay,measurement,2,7284021F261CB89FF168C5B2C116F3CEBA75D0812769242BEF1C3639EC3B45E1,2595.0373,2593.82,1.2172999999997955,77.0182,52,51,38,"HTTP 502 indicates that the server, while reachable, encountered an error while processing the request. HTTP 503 indicates that the server is temporarily unavailable or undergoing maintenance."
+93,Streaming,Q01,Application,warmup,2,7284021F261CB89FF168C5B2C116F3CEBA75D0812769242BEF1C3639EC3B45E1,2658.5146,2655.5399,2.974699999999757,85.3846,52,51,38,"HTTP 502 indicates that the server, while reachable, encountered an error while processing the request. HTTP 503 indicates that the server is temporarily unavailable or undergoing maintenance."
+94,Streaming,Q01,Application,measurement,2,7284021F261CB89FF168C5B2C116F3CEBA75D0812769242BEF1C3639EC3B45E1,2558.0458,2556.226,1.8197999999997592,82.9414,52,51,38,"HTTP 502 indicates that the server, while reachable, encountered an error while processing the request. HTTP 503 indicates that the server is temporarily unavailable or undergoing maintenance."
+95,Streaming,Q01,Application,warmup,3,7284021F261CB89FF168C5B2C116F3CEBA75D0812769242BEF1C3639EC3B45E1,2582.5327,2580.8109,1.7218000000002576,85.4398,52,51,38,"HTTP 502 indicates that the server, while reachable, encountered an error while processing the request. HTTP 503 indicates that the server is temporarily unavailable or undergoing maintenance."
+96,Streaming,Q01,Application,measurement,3,7284021F261CB89FF168C5B2C116F3CEBA75D0812769242BEF1C3639EC3B45E1,2565.8655,2563.9394,1.9260999999996784,79.0061,52,51,38,"HTTP 502 indicates that the server, while reachable, encountered an error while processing the request. HTTP 503 indicates that the server is temporarily unavailable or undergoing maintenance."
+97,Streaming,Q01,Replay,warmup,3,7284021F261CB89FF168C5B2C116F3CEBA75D0812769242BEF1C3639EC3B45E1,2552.0257,2551.0166,1.0091000000002168,80.5946,52,51,38,"HTTP 502 indicates that the server, while reachable, encountered an error while processing the request. HTTP 503 indicates that the server is temporarily unavailable or undergoing maintenance."
+98,Streaming,Q01,Replay,measurement,3,7284021F261CB89FF168C5B2C116F3CEBA75D0812769242BEF1C3639EC3B45E1,2627.4466,2626.4243,1.0223000000000866,78.5525,52,51,38,"HTTP 502 indicates that the server, while reachable, encountered an error while processing the request. HTTP 503 indicates that the server is temporarily unavailable or undergoing maintenance."
+99,Streaming,Q01,Replay,warmup,4,7284021F261CB89FF168C5B2C116F3CEBA75D0812769242BEF1C3639EC3B45E1,2555.9721,2554.8334,1.1386999999999716,79.0974,52,51,38,"HTTP 502 indicates that the server, while reachable, encountered an error while processing the request. HTTP 503 indicates that the server is temporarily unavailable or undergoing maintenance."
+100,Streaming,Q01,Replay,measurement,4,7284021F261CB89FF168C5B2C116F3CEBA75D0812769242BEF1C3639EC3B45E1,2573.8012,2572.5353,1.2658999999998741,79.2637,52,51,38,"HTTP 502 indicates that the server, while reachable, encountered an error while processing the request. HTTP 503 indicates that the server is temporarily unavailable or undergoing maintenance."
+101,Streaming,Q01,Application,warmup,4,7284021F261CB89FF168C5B2C116F3CEBA75D0812769242BEF1C3639EC3B45E1,2546.4779,2544.5277,1.950199999999768,79.4698,52,51,38,"HTTP 502 indicates that the server, while reachable, encountered an error while processing the request. HTTP 503 indicates that the server is temporarily unavailable or undergoing maintenance."
+102,Streaming,Q01,Application,measurement,4,7284021F261CB89FF168C5B2C116F3CEBA75D0812769242BEF1C3639EC3B45E1,2557.6142,2556.8181,0.796100000000024,79.0128,52,51,38,"HTTP 502 indicates that the server, while reachable, encountered an error while processing the request. HTTP 503 indicates that the server is temporarily unavailable or undergoing maintenance."
+103,Streaming,Q02,Application,discovery,0,491EBEC946A7A4DF55CC2B0E50146630B8DBC1372F96E34461C6D648389926FC,448.0778,445.4007,2.6771000000000527,247.2457,45,24,4,391
+104,Streaming,Q02,Application,warmup,1,491EBEC946A7A4DF55CC2B0E50146630B8DBC1372F96E34461C6D648389926FC,282.124,279.989,2.1350000000000477,81.009,45,44,4,391
+105,Streaming,Q02,Application,measurement,1,491EBEC946A7A4DF55CC2B0E50146630B8DBC1372F96E34461C6D648389926FC,287.2906,285.6386,1.6519999999999868,82.1776,45,44,4,391
+106,Streaming,Q02,Replay,warmup,1,491EBEC946A7A4DF55CC2B0E50146630B8DBC1372F96E34461C6D648389926FC,280.6272,279.5053,1.1219000000000392,78.5161,45,44,4,391
+107,Streaming,Q02,Replay,measurement,1,491EBEC946A7A4DF55CC2B0E50146630B8DBC1372F96E34461C6D648389926FC,335.7302,334.6981,1.032100000000014,78.1138,45,44,4,391
+108,Streaming,Q02,Replay,warmup,2,491EBEC946A7A4DF55CC2B0E50146630B8DBC1372F96E34461C6D648389926FC,283.9161,283.7674,0.14869999999996253,78.9615,45,44,4,391
+109,Streaming,Q02,Replay,measurement,2,491EBEC946A7A4DF55CC2B0E50146630B8DBC1372F96E34461C6D648389926FC,282.1511,281.1317,1.019399999999962,79.4524,45,44,4,391
+110,Streaming,Q02,Application,warmup,2,491EBEC946A7A4DF55CC2B0E50146630B8DBC1372F96E34461C6D648389926FC,282.9348,281.255,1.6798000000000002,82.0283,45,44,4,391
+111,Streaming,Q02,Application,measurement,2,491EBEC946A7A4DF55CC2B0E50146630B8DBC1372F96E34461C6D648389926FC,289.7009,287.714,1.9868999999999915,81.2467,45,44,4,391
+112,Streaming,Q02,Application,warmup,3,491EBEC946A7A4DF55CC2B0E50146630B8DBC1372F96E34461C6D648389926FC,286.2726,284.5472,1.725400000000036,81.0047,45,44,4,391
+113,Streaming,Q02,Application,measurement,3,491EBEC946A7A4DF55CC2B0E50146630B8DBC1372F96E34461C6D648389926FC,302.5944,301.1293,1.4651000000000067,90.2153,45,44,4,391
+114,Streaming,Q02,Replay,warmup,3,491EBEC946A7A4DF55CC2B0E50146630B8DBC1372F96E34461C6D648389926FC,283.8978,282.9725,0.9252999999999929,77.8952,45,44,4,391
+115,Streaming,Q02,Replay,measurement,3,491EBEC946A7A4DF55CC2B0E50146630B8DBC1372F96E34461C6D648389926FC,282.0838,280.6272,1.4565999999999804,77.8835,45,44,4,391
+116,Streaming,Q02,Replay,warmup,4,491EBEC946A7A4DF55CC2B0E50146630B8DBC1372F96E34461C6D648389926FC,281.0778,280.0997,0.9781000000000404,78.7982,45,44,4,391
+117,Streaming,Q02,Replay,measurement,4,491EBEC946A7A4DF55CC2B0E50146630B8DBC1372F96E34461C6D648389926FC,283.8068,282.9837,0.8231000000000108,78.6565,45,44,4,391
+118,Streaming,Q02,Application,warmup,4,491EBEC946A7A4DF55CC2B0E50146630B8DBC1372F96E34461C6D648389926FC,282.1405,280.1191,2.0213999999999714,79.4351,45,44,4,391
+119,Streaming,Q02,Application,measurement,4,491EBEC946A7A4DF55CC2B0E50146630B8DBC1372F96E34461C6D648389926FC,283.0758,281.7542,1.3215999999999894,79.7905,45,44,4,391
+120,Streaming,Q03,Application,discovery,0,7C7DB37D503CB44E78900186656FE0BA46876C2B65B628F8D82B8F4EBD57905E,152.5505,150.9692,1.5812999999999988,81.6644,66,65,2,2
+121,Streaming,Q03,Application,warmup,1,7C7DB37D503CB44E78900186656FE0BA46876C2B65B628F8D82B8F4EBD57905E,150.9758,149.3309,1.6448999999999785,82.8561,66,65,2,2
+122,Streaming,Q03,Application,measurement,1,7C7DB37D503CB44E78900186656FE0BA46876C2B65B628F8D82B8F4EBD57905E,146.824,145.105,1.7190000000000225,78.8723,66,65,2,2
+123,Streaming,Q03,Replay,warmup,1,7C7DB37D503CB44E78900186656FE0BA46876C2B65B628F8D82B8F4EBD57905E,148.9982,147.8358,1.162399999999991,80.7017,66,65,2,2
+124,Streaming,Q03,Replay,measurement,1,7C7DB37D503CB44E78900186656FE0BA46876C2B65B628F8D82B8F4EBD57905E,147.0983,145.9697,1.1286000000000058,77.7016,66,65,2,2
+125,Streaming,Q03,Replay,warmup,2,7C7DB37D503CB44E78900186656FE0BA46876C2B65B628F8D82B8F4EBD57905E,149.1046,147.9798,1.1247999999999934,79.9499,66,65,2,2
+126,Streaming,Q03,Replay,measurement,2,7C7DB37D503CB44E78900186656FE0BA46876C2B65B628F8D82B8F4EBD57905E,146.983,145.8547,1.1282999999999959,79.5403,66,65,2,2
+127,Streaming,Q03,Application,warmup,2,7C7DB37D503CB44E78900186656FE0BA46876C2B65B628F8D82B8F4EBD57905E,148.5669,146.8494,1.7175000000000011,79.9606,66,65,2,2
+128,Streaming,Q03,Application,measurement,2,7C7DB37D503CB44E78900186656FE0BA46876C2B65B628F8D82B8F4EBD57905E,148.4858,146.7235,1.7623000000000104,78.9341,66,65,2,2
+129,Streaming,Q03,Application,warmup,3,7C7DB37D503CB44E78900186656FE0BA46876C2B65B628F8D82B8F4EBD57905E,148.9594,148.6816,0.27779999999998495,79.7306,66,65,2,2
+130,Streaming,Q03,Application,measurement,3,7C7DB37D503CB44E78900186656FE0BA46876C2B65B628F8D82B8F4EBD57905E,147.576,145.8932,1.682799999999986,79.1313,66,65,2,2
+131,Streaming,Q03,Replay,warmup,3,7C7DB37D503CB44E78900186656FE0BA46876C2B65B628F8D82B8F4EBD57905E,150.4189,149.7841,0.6348000000000127,79.4058,66,65,2,2
+132,Streaming,Q03,Replay,measurement,3,7C7DB37D503CB44E78900186656FE0BA46876C2B65B628F8D82B8F4EBD57905E,147.1921,146.1868,1.0053000000000054,77.3677,66,65,2,2
+133,Streaming,Q03,Replay,warmup,4,7C7DB37D503CB44E78900186656FE0BA46876C2B65B628F8D82B8F4EBD57905E,147.1949,146.1499,1.0449999999999875,79.5495,66,65,2,2
+134,Streaming,Q03,Replay,measurement,4,7C7DB37D503CB44E78900186656FE0BA46876C2B65B628F8D82B8F4EBD57905E,148.4248,147.1971,1.2276999999999987,79.1354,66,65,2,2
+135,Streaming,Q03,Application,warmup,4,7C7DB37D503CB44E78900186656FE0BA46876C2B65B628F8D82B8F4EBD57905E,145.7085,144.2466,1.4618999999999858,81.4848,66,65,2,2
+136,Streaming,Q03,Application,measurement,4,7C7DB37D503CB44E78900186656FE0BA46876C2B65B628F8D82B8F4EBD57905E,140.2168,138.6701,1.5467000000000155,76.0348,66,65,2,2
+137,Streaming,Q04,Application,discovery,0,0010E9249A9B4F54EE9B2064DF9746EECF1DB920958669F66111C2D0EDE4E547,2186.0983,2184.7838,1.3144999999999527,75.7128,51,50,33,"- To allow for graceful termination of asynchronous operations, preventing resource leaks or unnecessary work.
+- To enable cancellation of operations before they complete, saving resources and time."
+138,Streaming,Q04,Application,warmup,1,0010E9249A9B4F54EE9B2064DF9746EECF1DB920958669F66111C2D0EDE4E547,2213.8552,2212.1462,1.7089999999998327,79.9318,51,50,33,"- To allow for graceful termination of asynchronous operations, preventing resource leaks or unnecessary work.
+- To enable cancellation of operations before they complete, saving resources and time."
+139,Streaming,Q04,Application,measurement,1,0010E9249A9B4F54EE9B2064DF9746EECF1DB920958669F66111C2D0EDE4E547,2275.3278,2273.4666,1.861199999999826,84.5864,51,50,33,"- To allow for graceful termination of asynchronous operations, preventing resource leaks or unnecessary work.
+- To enable cancellation of operations before they complete, saving resources and time."
+140,Streaming,Q04,Replay,warmup,1,0010E9249A9B4F54EE9B2064DF9746EECF1DB920958669F66111C2D0EDE4E547,2222.5592,2220.0482,2.5109999999999673,80.1793,51,50,33,"- To allow for graceful termination of asynchronous operations, preventing resource leaks or unnecessary work.
+- To enable cancellation of operations before they complete, saving resources and time."
+141,Streaming,Q04,Replay,measurement,1,0010E9249A9B4F54EE9B2064DF9746EECF1DB920958669F66111C2D0EDE4E547,2228.8856,2227.7619,1.123700000000099,80.2799,51,50,33,"- To allow for graceful termination of asynchronous operations, preventing resource leaks or unnecessary work.
+- To enable cancellation of operations before they complete, saving resources and time."
+142,Streaming,Q04,Replay,warmup,2,0010E9249A9B4F54EE9B2064DF9746EECF1DB920958669F66111C2D0EDE4E547,2158.7099,2157.4412,1.268699999999626,80.4243,51,50,33,"- To allow for graceful termination of asynchronous operations, preventing resource leaks or unnecessary work.
+- To enable cancellation of operations before they complete, saving resources and time."
+143,Streaming,Q04,Replay,measurement,2,0010E9249A9B4F54EE9B2064DF9746EECF1DB920958669F66111C2D0EDE4E547,2059.1692,2057.2389,1.9302999999999884,74.6285,51,50,33,"- To allow for graceful termination of asynchronous operations, preventing resource leaks or unnecessary work.
+- To enable cancellation of operations before they complete, saving resources and time."
+144,Streaming,Q04,Application,warmup,2,0010E9249A9B4F54EE9B2064DF9746EECF1DB920958669F66111C2D0EDE4E547,2050.669,2048.9041,1.7648999999996704,76.7056,51,50,33,"- To allow for graceful termination of asynchronous operations, preventing resource leaks or unnecessary work.
+- To enable cancellation of operations before they complete, saving resources and time."
+145,Streaming,Q04,Application,measurement,2,0010E9249A9B4F54EE9B2064DF9746EECF1DB920958669F66111C2D0EDE4E547,2046.8762,2046.6232,0.25299999999992906,73.9931,51,50,33,"- To allow for graceful termination of asynchronous operations, preventing resource leaks or unnecessary work.
+- To enable cancellation of operations before they complete, saving resources and time."
+146,Streaming,Q04,Application,warmup,3,0010E9249A9B4F54EE9B2064DF9746EECF1DB920958669F66111C2D0EDE4E547,2047.14,2045.6941,1.4459000000001652,74.5532,51,50,33,"- To allow for graceful termination of asynchronous operations, preventing resource leaks or unnecessary work.
+- To enable cancellation of operations before they complete, saving resources and time."
+147,Streaming,Q04,Application,measurement,3,0010E9249A9B4F54EE9B2064DF9746EECF1DB920958669F66111C2D0EDE4E547,2047.0177,2045.2529,1.7648000000001502,74.7104,51,50,33,"- To allow for graceful termination of asynchronous operations, preventing resource leaks or unnecessary work.
+- To enable cancellation of operations before they complete, saving resources and time."
+148,Streaming,Q04,Replay,warmup,3,0010E9249A9B4F54EE9B2064DF9746EECF1DB920958669F66111C2D0EDE4E547,2042.4887,2041.6725,0.8162000000002081,77.9219,51,50,33,"- To allow for graceful termination of asynchronous operations, preventing resource leaks or unnecessary work.
+- To enable cancellation of operations before they complete, saving resources and time."
+149,Streaming,Q04,Replay,measurement,3,0010E9249A9B4F54EE9B2064DF9746EECF1DB920958669F66111C2D0EDE4E547,2071.0948,2070.0752,1.0195999999996275,74.4703,51,50,33,"- To allow for graceful termination of asynchronous operations, preventing resource leaks or unnecessary work.
+- To enable cancellation of operations before they complete, saving resources and time."
+150,Streaming,Q04,Replay,warmup,4,0010E9249A9B4F54EE9B2064DF9746EECF1DB920958669F66111C2D0EDE4E547,2057.873,2056.7674,1.1055999999998676,73.7751,51,50,33,"- To allow for graceful termination of asynchronous operations, preventing resource leaks or unnecessary work.
+- To enable cancellation of operations before they complete, saving resources and time."
+151,Streaming,Q04,Replay,measurement,4,0010E9249A9B4F54EE9B2064DF9746EECF1DB920958669F66111C2D0EDE4E547,2064.5227,2063.8755,0.6471999999998843,73.4029,51,50,33,"- To allow for graceful termination of asynchronous operations, preventing resource leaks or unnecessary work.
+- To enable cancellation of operations before they complete, saving resources and time."
+152,Streaming,Q04,Application,warmup,4,0010E9249A9B4F54EE9B2064DF9746EECF1DB920958669F66111C2D0EDE4E547,2104.3833,2102.6885,1.6947999999997592,74.7427,51,50,33,"- To allow for graceful termination of asynchronous operations, preventing resource leaks or unnecessary work.
+- To enable cancellation of operations before they complete, saving resources and time."
+153,Streaming,Q04,Application,measurement,4,0010E9249A9B4F54EE9B2064DF9746EECF1DB920958669F66111C2D0EDE4E547,2401.9961,2401.5136,0.482499999999618,86.1779,51,50,33,"- To allow for graceful termination of asynchronous operations, preventing resource leaks or unnecessary work.
+- To enable cancellation of operations before they complete, saving resources and time."
+154,Streaming,Q05,Application,discovery,0,135ED0A2345D1A4A4422D53B420878D60EEF90940C302AA42FAE7AA22110C62C,550.0212,548.3294,1.6918000000000575,83.394,53,52,8,"alpha,beta,delta,gamma"
+155,Streaming,Q05,Application,warmup,1,135ED0A2345D1A4A4422D53B420878D60EEF90940C302AA42FAE7AA22110C62C,553.2459,551.3379,1.9080000000000155,80.7869,53,52,8,"alpha,beta,delta,gamma"
+156,Streaming,Q05,Application,measurement,1,135ED0A2345D1A4A4422D53B420878D60EEF90940C302AA42FAE7AA22110C62C,554.9424,553.0689,1.8735000000000355,80.1913,53,52,8,"alpha,beta,delta,gamma"
+157,Streaming,Q05,Replay,warmup,1,135ED0A2345D1A4A4422D53B420878D60EEF90940C302AA42FAE7AA22110C62C,578.0557,577.0097,1.0460000000000491,81.2221,53,52,8,"alpha,beta,delta,gamma"
+158,Streaming,Q05,Replay,measurement,1,135ED0A2345D1A4A4422D53B420878D60EEF90940C302AA42FAE7AA22110C62C,511.8182,510.8414,0.9767999999999688,73.5719,53,52,8,"alpha,beta,delta,gamma"
+159,Streaming,Q05,Replay,warmup,2,135ED0A2345D1A4A4422D53B420878D60EEF90940C302AA42FAE7AA22110C62C,507.2091,506.6014,0.6076999999999657,73.8541,53,52,8,"alpha,beta,delta,gamma"
+160,Streaming,Q05,Replay,measurement,2,135ED0A2345D1A4A4422D53B420878D60EEF90940C302AA42FAE7AA22110C62C,515.6889,514.927,0.7618999999999687,72.8638,53,52,8,"alpha,beta,delta,gamma"
+161,Streaming,Q05,Application,warmup,2,135ED0A2345D1A4A4422D53B420878D60EEF90940C302AA42FAE7AA22110C62C,506.3954,504.8288,1.566599999999994,73.7345,53,52,8,"alpha,beta,delta,gamma"
+162,Streaming,Q05,Application,measurement,2,135ED0A2345D1A4A4422D53B420878D60EEF90940C302AA42FAE7AA22110C62C,508.1489,506.5506,1.5983000000000516,74.357,53,52,8,"alpha,beta,delta,gamma"
+163,Streaming,Q05,Application,warmup,3,135ED0A2345D1A4A4422D53B420878D60EEF90940C302AA42FAE7AA22110C62C,506.8316,505.5644,1.2672000000000025,73.9644,53,52,8,"alpha,beta,delta,gamma"
+164,Streaming,Q05,Application,measurement,3,135ED0A2345D1A4A4422D53B420878D60EEF90940C302AA42FAE7AA22110C62C,505.6837,504.0893,1.5944000000000074,74.54,53,52,8,"alpha,beta,delta,gamma"
+165,Streaming,Q05,Replay,warmup,3,135ED0A2345D1A4A4422D53B420878D60EEF90940C302AA42FAE7AA22110C62C,506.5951,505.3937,1.2013999999999783,72.3111,53,52,8,"alpha,beta,delta,gamma"
+166,Streaming,Q05,Replay,measurement,3,135ED0A2345D1A4A4422D53B420878D60EEF90940C302AA42FAE7AA22110C62C,506.9546,506.4566,0.4980000000000473,74.5214,53,52,8,"alpha,beta,delta,gamma"
+167,Streaming,Q05,Replay,warmup,4,135ED0A2345D1A4A4422D53B420878D60EEF90940C302AA42FAE7AA22110C62C,509.7452,509.514,0.23120000000000118,72.7643,53,52,8,"alpha,beta,delta,gamma"
+168,Streaming,Q05,Replay,measurement,4,135ED0A2345D1A4A4422D53B420878D60EEF90940C302AA42FAE7AA22110C62C,504.1084,503.2563,0.8521000000000072,72.8115,53,52,8,"alpha,beta,delta,gamma"
+169,Streaming,Q05,Application,warmup,4,135ED0A2345D1A4A4422D53B420878D60EEF90940C302AA42FAE7AA22110C62C,507.472,505.4968,1.9751999999999725,74.3486,53,52,8,"alpha,beta,delta,gamma"
+170,Streaming,Q05,Application,measurement,4,135ED0A2345D1A4A4422D53B420878D60EEF90940C302AA42FAE7AA22110C62C,508.7243,506.5688,2.1555000000000177,74.9824,53,52,8,"alpha,beta,delta,gamma"
