@@ -225,6 +225,141 @@ public sealed class OllamaTimeoutContractTests
             cancellationException.InnerException);
     }
 
+    [Theory]
+    [InlineData(false, false)]
+    [InlineData(true, false)]
+    [InlineData(false, true)]
+    [InlineData(true, true)]
+    public async Task Streaming_WhenResponseBodyStalls_CancelsReadAndDisposesBody(
+    bool sendFirstDelta,
+    bool cancelByCaller)
+    {
+        // Arrange
+        const string firstDelta = """
+        {"model":"qwen2.5:3b","created_at":"2027-01-02T10:00:00Z","message":{"role":"assistant","content":"Partial response"},"done":false}
+        """;
+
+        using var body = new StallingResponseStream(
+            sendFirstDelta
+                ? firstDelta + "\n"
+                : string.Empty);
+
+        var attempts = 0;
+
+        var handler = new ScriptedOllamaHttpMessageHandler(
+            (_, _) =>
+            {
+                if (Interlocked.Increment(ref attempts) == 1)
+                {
+                    return Task.FromResult(
+                        new HttpResponseMessage(HttpStatusCode.OK)
+                        {
+                            Content = new StreamContent(body)
+                        });
+                }
+
+                return Task.FromResult(
+                    CreateSuccessfulResponse());
+            });
+
+        using var httpClient = CreateHttpClient(handler);
+
+        using var chatClient = OllamaChatClientPipeline.Create(
+            new OllamaApiClient(httpClient, "qwen2.5:3b"),
+            contextLength: 4096,
+            requestTimeout: cancelByCaller
+                ? TimeSpan.FromSeconds(30)
+                : TimeSpan.FromSeconds(2));
+
+        var testToken =
+            TestContext.Current.CancellationToken;
+
+        using var callerSource =
+            CancellationTokenSource.CreateLinkedTokenSource(
+                testToken);
+
+        var receivedText = new StringBuilder();
+
+        async Task ConsumeAsync()
+        {
+            await foreach (var update in chatClient
+                .GetStreamingResponseAsync(
+                    "Hello",
+                    cancellationToken: callerSource.Token))
+            {
+                receivedText.Append(update.Text);
+            }
+        }
+
+        // Act
+        var operation = ConsumeAsync();
+
+        try
+        {
+            await body.ReadBlocked.WaitAsync(
+                _testGuard,
+                testToken);
+
+            if (cancelByCaller)
+            {
+                callerSource.Cancel();
+            }
+
+            var exception = await Record.ExceptionAsync(
+                () => operation.WaitAsync(
+                    _testGuard,
+                    testToken));
+
+            // Assert
+            if (cancelByCaller)
+            {
+                var cancellationException =
+                    Assert.IsAssignableFrom<OperationCanceledException>(
+                        exception);
+
+                Assert.Equal(
+                    callerSource.Token,
+                    cancellationException.CancellationToken);
+            }
+            else
+            {
+                Assert.IsType<ProviderTimeoutException>(
+                    exception);
+            }
+
+            Assert.True(body.ReadWasCancelled);
+            Assert.True(body.IsDisposed);
+
+            Assert.Equal(
+                sendFirstDelta
+                    ? "Partial response"
+                    : string.Empty,
+                receivedText.ToString());
+
+            Assert.Equal(1, handler.RequestCount);
+
+            var recoveredResponse = await ExecuteAsync(
+                    chatClient,
+                    streaming: true,
+                    testToken)
+                .WaitAsync(_testGuard, testToken);
+
+            Assert.Equal(
+                "Recovered response",
+                recoveredResponse);
+
+            Assert.Equal(2, handler.RequestCount);
+        }
+        finally
+        {
+            // Release the fake even when the regression fails.
+            body.Release();
+
+            _ = await Record.ExceptionAsync(
+                () => operation.WaitAsync(_testGuard));
+        }
+    }
+
     private static HttpClient CreateHttpClient(
         HttpMessageHandler handler)
     {
