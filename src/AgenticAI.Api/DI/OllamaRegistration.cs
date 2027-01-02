@@ -78,8 +78,11 @@ public static class OllamaRegistration
                 return OllamaChatClientPipeline.Create(
                     ollamaClient,
                     options.ContextLength,
-                    TimeSpan.FromSeconds(
-                        reliabilityOptions.RequestTimeoutSeconds));
+                    requestTimeout: TimeSpan.FromSeconds(
+                        reliabilityOptions.RequestTimeoutSeconds),
+                    maxRetries: reliabilityOptions.MaxRetries,
+                    retryDelay: TimeSpan.FromMilliseconds(
+                        reliabilityOptions.RetryDelayMilliseconds));
             },
             ServiceLifetime.Singleton);
 
