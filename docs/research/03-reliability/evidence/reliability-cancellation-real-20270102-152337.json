@@ -1,0 +1,25 @@
+{
+  "scenario": "client-cancellation-real-ollama",
+  "providerKind": "real-ollama",
+  "model": "qwen2.5:3b",
+  "gitCommit": "ca2e53165a8c9a5901d7ab3d5abfac632cc7f71f",
+  "recordedAtUtc": "2027-01-02T12:23:40.6246896+00:00",
+  "requestTimeoutSeconds": 180,
+  "clientTimeoutSeconds": 3,
+  "request": {
+    "message": "List integers from 1 to 200, one per line. Do not stop early.",
+    "options": {
+      "temperature": 0,
+      "maxOutputTokens": 256,
+      "seed": 42,
+      "topP": 0.9
+    }
+  },
+  "statusCode": 200,
+  "curlExitCode": 28,
+  "deltaCount": 49,
+  "hasTerminalEvent": false,
+  "totalMs": 3077.444,
+  "body": "event: delta\ndata: {\"text\":\"1\"}\n\nevent: delta\ndata: {\"text\":\"\\n\"}\n\nevent: delta\ndata: {\"text\":\"2\"}\n\nevent: delta\ndata: {\"text\":\"\\n\"}\n\nevent: delta\ndata: {\"text\":\"3\"}\n\nevent: delta\ndata: {\"text\":\"\\n\"}\n\nevent: delta\ndata: {\"text\":\"4\"}\n\nevent: delta\ndata: {\"text\":\"\\n\"}\n\nevent: delta\ndata: {\"text\":\"5\"}\n\nevent: delta\ndata: {\"text\":\"\\n\"}\n\nevent: delta\ndata: {\"text\":\"6\"}\n\nevent: delta\ndata: {\"text\":\"\\n\"}\n\nevent: delta\ndata: {\"text\":\"7\"}\n\nevent: delta\ndata: {\"text\":\"\\n\"}\n\nevent: delta\ndata: {\"text\":\"8\"}\n\nevent: delta\ndata: {\"text\":\"\\n\"}\n\nevent: delta\ndata: {\"text\":\"9\"}\n\nevent: delta\ndata: {\"text\":\"\\n\"}\n\nevent: delta\ndata: {\"text\":\"1\"}\n\nevent: delta\ndata: {\"text\":\"0\"}\n\nevent: delta\ndata: {\"text\":\"\\n\"}\n\nevent: delta\ndata: {\"text\":\"1\"}\n\nevent: delta\ndata: {\"text\":\"1\"}\n\nevent: delta\ndata: {\"text\":\"\\n\"}\n\nevent: delta\ndata: {\"text\":\"1\"}\n\nevent: delta\ndata: {\"text\":\"2\"}\n\nevent: delta\ndata: {\"text\":\"\\n\"}\n\nevent: delta\ndata: {\"text\":\"1\"}\n\nevent: delta\ndata: {\"text\":\"3\"}\n\nevent: delta\ndata: {\"text\":\"\\n\"}\n\nevent: delta\ndata: {\"text\":\"1\"}\n\nevent: delta\ndata: {\"text\":\"4\"}\n\nevent: delta\ndata: {\"text\":\"\\n\"}\n\nevent: delta\ndata: {\"text\":\"1\"}\n\nevent: delta\ndata: {\"text\":\"5\"}\n\nevent: delta\ndata: {\"text\":\"\\n\"}\n\nevent: delta\ndata: {\"text\":\"1\"}\n\nevent: delta\ndata: {\"text\":\"6\"}\n\nevent: delta\ndata: {\"text\":\"\\n\"}\n\nevent: delta\ndata: {\"text\":\"1\"}\n\nevent: delta\ndata: {\"text\":\"7\"}\n\nevent: delta\ndata: {\"text\":\"\\n\"}\n\nevent: delta\ndata: {\"text\":\"1\"}\n\nevent: delta\ndata: {\"text\":\"8\"}\n\nevent: delta\ndata: {\"text\":\"\\n\"}\n\nevent: delta\ndata: {\"text\":\"1\"}\n\nevent: delta\ndata: {\"text\":\"9\"}\n\nevent: delta\ndata: {\"text\":\"\\n\"}\n\nevent: delta\ndata: {\"text\":\"2\"}\n\n",
+  "passed": true
+}

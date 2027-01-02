@@ -1,0 +1,113 @@
+{
+  "scenario": "recovery",
+  "model": "qwen2.5:3b",
+  "baseUrl": "http://127.0.0.1:5006",
+  "providerKind": "real-ollama",
+  "providerEndpoint": "http://127.0.0.1:11434",
+  "requestTimeoutSeconds": 180,
+  "prompt": "Reply with a short greeting in English.",
+  "generationOptions": {
+    "temperature": 0,
+    "topP": 0.9,
+    "maxOutputTokens": 32,
+    "seed": 42
+  },
+  "gitCommit": "ca2e53165a8c9a5901d7ab3d5abfac632cc7f71f",
+  "gitWorkingTreeDirty": true,
+  "gitStatus": [
+    "?? tests/experiments/Measure-ChatCancellation.ps1",
+    "?? tests/experiments/Measure-ChatReliability.ps1",
+    "?? tests/experiments/OllamaFaultServer/"
+  ],
+  "scriptSha256": "6DF5F06D9FD57265E8CEAF438800F9C592381A2676971B9BF1FB13938A3D0BF0",
+  "powerShellVersion": "7.6.11",
+  "recordedAtUtc": "2027-01-02T12:24:17.1613512+00:00",
+  "results": [
+    {
+      "endpoint": "/api/chat",
+      "startedAtUtc": "2027-01-02T12:24:14.5397088+00:00",
+      "expectedStatus": 200,
+      "expectedCode": null,
+      "statusCode": 200,
+      "contentType": "application/json",
+      "errorCode": null,
+      "traceId": null,
+      "headersMs": 706.978,
+      "totalMs": 707.365,
+      "events": [],
+      "body": "{\"response\":\"Hello! How can I assist you today?\"}",
+      "passed": true,
+      "diagnostic": null
+    },
+    {
+      "endpoint": "/api/chat/conversation",
+      "startedAtUtc": "2027-01-02T12:24:15.2473855+00:00",
+      "expectedStatus": 200,
+      "expectedCode": null,
+      "statusCode": 200,
+      "contentType": "application/json",
+      "errorCode": null,
+      "traceId": null,
+      "headersMs": 624.92,
+      "totalMs": 625.25,
+      "events": [],
+      "body": "{\"response\":\"Hello! How can I assist you today?\"}",
+      "passed": true,
+      "diagnostic": null
+    },
+    {
+      "endpoint": "/api/chat/stream",
+      "startedAtUtc": "2027-01-02T12:24:15.8729615+00:00",
+      "expectedStatus": 200,
+      "expectedCode": null,
+      "statusCode": 200,
+      "contentType": "text/event-stream",
+      "errorCode": null,
+      "traceId": null,
+      "headersMs": 83.654,
+      "totalMs": 659.137,
+      "events": [
+        "delta",
+        "delta",
+        "delta",
+        "delta",
+        "delta",
+        "delta",
+        "delta",
+        "delta",
+        "delta",
+        "completed"
+      ],
+      "body": "event: delta\ndata: {\"text\":\"Hello\"}\n\nevent: delta\ndata: {\"text\":\"!\"}\n\nevent: delta\ndata: {\"text\":\" How\"}\n\nevent: delta\ndata: {\"text\":\" can\"}\n\nevent: delta\ndata: {\"text\":\" I\"}\n\nevent: delta\ndata: {\"text\":\" assist\"}\n\nevent: delta\ndata: {\"text\":\" you\"}\n\nevent: delta\ndata: {\"text\":\" today\"}\n\nevent: delta\ndata: {\"text\":\"?\"}\n\nevent: completed\ndata: {}\n\n",
+      "passed": true,
+      "diagnostic": null
+    },
+    {
+      "endpoint": "/api/chat/conversation/stream",
+      "startedAtUtc": "2027-01-02T12:24:16.5323879+00:00",
+      "expectedStatus": 200,
+      "expectedCode": null,
+      "statusCode": 200,
+      "contentType": "text/event-stream",
+      "errorCode": null,
+      "traceId": null,
+      "headersMs": 89.873,
+      "totalMs": 628.745,
+      "events": [
+        "delta",
+        "delta",
+        "delta",
+        "delta",
+        "delta",
+        "delta",
+        "delta",
+        "delta",
+        "delta",
+        "completed"
+      ],
+      "body": "event: delta\ndata: {\"text\":\"Hello\"}\n\nevent: delta\ndata: {\"text\":\"!\"}\n\nevent: delta\ndata: {\"text\":\" How\"}\n\nevent: delta\ndata: {\"text\":\" can\"}\n\nevent: delta\ndata: {\"text\":\" I\"}\n\nevent: delta\ndata: {\"text\":\" assist\"}\n\nevent: delta\ndata: {\"text\":\" you\"}\n\nevent: delta\ndata: {\"text\":\" today\"}\n\nevent: delta\ndata: {\"text\":\"?\"}\n\nevent: completed\ndata: {}\n\n",
+      "passed": true,
+      "diagnostic": null
+    }
+  ]
+}

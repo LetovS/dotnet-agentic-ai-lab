@@ -5,7 +5,9 @@ using System.Text;
 using System.Text.Json;
 
 using AgenticAI.Api.Tests.Infrastructure;
+using AgenticAI.Api.Tests.TestData.Reliability;
 
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.AI;
 
@@ -117,7 +119,7 @@ public sealed class StreamingApiIntegrationTests
     [Theory]
     [InlineData(CHAT_STREAM)]
     [InlineData(CONVERSATION_STREAM)]
-    public async Task PostStream_WhenProviderReturnsNoText_ReturnsCompleted(
+    public async Task PostStream_WhenProviderReturnsNoText_ReturnsBadGateway(
         string endpoint)
     {
         // Arrange
@@ -136,6 +138,53 @@ public sealed class StreamingApiIntegrationTests
             HttpCompletionOption.ResponseHeadersRead,
             source.Token);
 
+        // Assert
+        Assert.Equal(
+            HttpStatusCode.BadGateway,
+            response.StatusCode);
+
+        Assert.Equal(
+            "application/problem+json",
+            response.Content.Headers.ContentType?.MediaType);
+
+        using var document = JsonDocument.Parse(
+            await response.Content.ReadAsStringAsync(
+                source.Token));
+
+        Assert.Equal(
+            "invalid_provider_response",
+            document.RootElement
+                .GetProperty("code")
+                .GetString());
+
+        Assert.Equal(
+            1,
+            factory.FakeChatClient.StreamingDisposeCount);
+    }
+
+    [Theory]
+    [InlineData(CHAT_STREAM)]
+    [InlineData(CONVERSATION_STREAM)]
+    public async Task PostStream_WhenProviderReturnsOnlyWhitespace_ReturnsSseError(
+        string endpoint)
+    {
+        // Arrange
+        using var source = CreateTestTimeout();
+
+        using var factory = new ChatApiFactory(TEST_RESPONSE);
+
+        factory.FakeChatClient.StreamingResponseFactory = _ =>
+            CreateUpdatesAsync(" ", "\t");
+
+        using var client = factory.CreateClient();
+        using var request = CreateValidRequest(endpoint);
+
+        // Act
+        using var response = await client.SendAsync(
+            request,
+            HttpCompletionOption.ResponseHeadersRead,
+            source.Token);
+
         var events = await ReadAllEventsAsync(
             response,
             source.Token);
@@ -143,10 +192,17 @@ public sealed class StreamingApiIntegrationTests
         // Assert
         AssertSseResponse(response);
 
-        var item = Assert.Single(events);
+        Assert.Equal(
+            new[] { "delta", "delta", "error" },
+            events.Select(item => item.Name).ToArray());
 
-        Assert.Equal("completed", item.Name);
-        Assert.Equal(1, factory.FakeChatClient.StreamingDisposeCount);
+        Assert.Equal(
+            "invalid_provider_response",
+            events[^1].Data.GetProperty("code").GetString());
+
+        Assert.Equal(
+            1,
+            factory.FakeChatClient.StreamingDisposeCount);
     }
 
     [Theory]
@@ -193,26 +249,27 @@ public sealed class StreamingApiIntegrationTests
     }
 
     [Theory]
-    [InlineData(CHAT_STREAM, false, false)]
-    [InlineData(CONVERSATION_STREAM, false, false)]
-    [InlineData(CHAT_STREAM, true, false)]
-    [InlineData(CONVERSATION_STREAM, true, false)]
-    [InlineData(CHAT_STREAM, true, true)]
-    public async Task PostStream_WhenProviderFails_ReturnsExpectedFailure(
+    [MemberData(
+    nameof(ChatErrorCases.AfterResponse),
+    MemberType = typeof(ChatErrorCases))]
+    public async Task PostStream_WhenProviderFailsAfterDelta_ReturnsTypedSseError(
         string endpoint,
-        bool yieldFirst,
-        bool providerCancellation)
+        string failureKind,
+        string expectedCode,
+        string expectedMessage)
     {
         // Arrange
         using var source = CreateTestTimeout();
+
         using var factory = new ChatApiFactory(TEST_RESPONSE);
 
-        Exception exception = providerCancellation
-            ? new OperationCanceledException("Provider cancelled.")
-            : new InvalidOperationException("Internal provider failure.");
+        var exception =
+            ChatErrorCases.CreateException(failureKind);
 
         factory.FakeChatClient.StreamingResponseFactory = _ =>
-            FaultingStreamAsync(yieldFirst, exception);
+            FaultingStreamAsync(
+                yieldFirst: true,
+                exception);
 
         using var client = factory.CreateClient();
         using var request = CreateValidRequest(endpoint);
@@ -223,44 +280,41 @@ public sealed class StreamingApiIntegrationTests
             HttpCompletionOption.ResponseHeadersRead,
             source.Token);
 
+        var events = await ReadAllEventsAsync(
+            response,
+            source.Token);
+
         // Assert
-        if (!yieldFirst)
-        {
-            Assert.Equal(
-                HttpStatusCode.InternalServerError,
-                response.StatusCode);
+        AssertSseResponse(response);
 
-            Assert.NotEqual(
-                SSE_CONTENT_TYPE,
-                response.Content.Headers.ContentType?.MediaType);
-        }
-        else
-        {
-            AssertSseResponse(response);
+        Assert.Equal(
+            new[] { "delta", "error" },
+            events.Select(item => item.Name).ToArray());
 
-            var events = await ReadAllEventsAsync(
-                response,
-                source.Token);
+        Assert.Equal(
+            "Hello",
+            events[0].Data.GetProperty("text").GetString());
 
-            Assert.Equal(
-                new[] { "delta", "error" },
-                events.Select(item => item.Name).ToArray());
+        var error = events[1].Data;
 
-            Assert.Equal(
-                "Hello",
-                events[0].Data.GetProperty("text").GetString());
+        Assert.Equal(
+            expectedCode,
+            error.GetProperty("code").GetString());
 
-            Assert.Equal(
-                "stream_failed",
-                events[1].Data.GetProperty("code").GetString());
+        Assert.Equal(
+            expectedMessage,
+            error.GetProperty("message").GetString());
 
-            Assert.Equal(
-                "Chat generation failed.",
-                events[1].Data.GetProperty("message").GetString());
+        Assert.False(
+            string.IsNullOrWhiteSpace(
+                error.GetProperty("traceId").GetString()));
 
-            Assert.False(
-                events[1].Data.TryGetProperty("stackTrace", out _));
-        }
+        Assert.False(
+            error.TryGetProperty("stackTrace", out _));
+
+        Assert.DoesNotContain(
+            ChatErrorCases.PRIVATE_MESSAGE,
+            error.GetRawText());
 
         Assert.Equal(
             1,

@@ -1,6 +1,7 @@
 using System.Runtime.CompilerServices;
 
 using AgenticAI.Api.Application.Chat;
+using AgenticAI.Api.Application.Chat.Exceptions;
 using AgenticAI.Api.Tests.Fakes;
 
 using Microsoft.Extensions.AI;
@@ -156,13 +157,13 @@ public sealed class ChatServiceStreamingTests
         // Assert
         Assert.Null(fakeChatClient.ReceivedOptions);
         Assert.Equal(1, fakeChatClient.GetStreamingResponseCallCount);
-    }
+    }    
 
     [Fact]
-    public async Task GetStreamingResponseAsync_WhenProviderReturnsNoUpdates_ReturnsEmptyStream()
+    public async Task GetStreamingResponseAsync_WhenProviderReturnsNoUpdates_ThrowsInvalidProviderResponseException()
     {
         // Arrange
-        var fakeChatClient = new FakeChatClient(TEST_RESPONSE)
+        using var fakeChatClient = new FakeChatClient(TEST_RESPONSE)
         {
             StreamingResponseFactory = _ => CreateUpdatesAsync()
         };
@@ -171,14 +172,44 @@ public sealed class ChatServiceStreamingTests
         var token = TestContext.Current.CancellationToken;
 
         // Act
-        var result = await ReadAllAsync(
-            service.GetStreamingResponseAsync(
-                TEST_MESSAGE,
-                cancellationToken: token),
-            token);
+        await Assert.ThrowsAsync<InvalidProviderResponseException>(
+            () => ReadAllAsync(
+                service.GetStreamingResponseAsync(
+                    TEST_MESSAGE,
+                    cancellationToken: token),
+                token));
 
         // Assert
-        Assert.Empty(result);
+        Assert.Equal(1, fakeChatClient.StreamingDisposeCount);
+    }
+
+    [Theory]
+    [InlineData("")]
+    [InlineData(" \r\n\t")]
+    public async Task GetStreamingResponseAsync_WhenUpdatesHaveNoText_ThrowsInvalidProviderResponseException(
+        string text)
+    {
+        // Arrange
+        using var fakeChatClient = new FakeChatClient(TEST_RESPONSE)
+        {
+            StreamingResponseFactory = _ => CreateUpdatesAsync(
+                new ChatResponseUpdate(),
+                new ChatResponseUpdate(ChatRole.Assistant, text),
+                new ChatResponseUpdate())
+        };
+
+        var service = new ChatService(fakeChatClient);
+        var token = TestContext.Current.CancellationToken;
+
+        // Act
+        await Assert.ThrowsAsync<InvalidProviderResponseException>(
+            () => ReadAllAsync(
+                service.GetStreamingResponseAsync(
+                    TEST_MESSAGE,
+                    cancellationToken: token),
+                token));
+
+        // Assert
         Assert.Equal(1, fakeChatClient.StreamingDisposeCount);
     }
 

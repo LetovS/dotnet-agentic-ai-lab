@@ -3,6 +3,7 @@ using System.Text.Json;
 
 using AgenticAI.Api.Application.Chat;
 using AgenticAI.Api.Contracts.Chat;
+using AgenticAI.Api.ErrorHandling;
 
 using Microsoft.AspNetCore.Http.Features;
 using Microsoft.AspNetCore.Mvc;
@@ -11,6 +12,18 @@ namespace AgenticAI.Api.Controllers;
 
 [ApiController]
 [Route("api/chat")]
+[ProducesResponseType<ProblemDetails>(
+    StatusCodes.Status500InternalServerError,
+    "application/problem+json")]
+[ProducesResponseType<ProblemDetails>(
+    StatusCodes.Status502BadGateway,
+    "application/problem+json")]
+[ProducesResponseType<ProblemDetails>(
+    StatusCodes.Status503ServiceUnavailable,
+    "application/problem+json")]
+[ProducesResponseType<ProblemDetails>(
+    StatusCodes.Status504GatewayTimeout,
+    "application/problem+json")]
 public sealed class ChatController : ControllerBase
 {
     private readonly IChatService _chatService;
@@ -136,9 +149,12 @@ public sealed class ChatController : ControllerBase
         {
             if (cancellationToken.IsCancellationRequested)
             {
-                _logger.LogDebug(
-                    exception,
-                    "Chat stream was cancelled.");
+                if (!Response.HasStarted)
+                {
+                    cancellationToken.ThrowIfCancellationRequested();
+                }
+
+                _logger.LogDebug("Chat stream was cancelled.");
 
                 return;
             }
@@ -148,16 +164,25 @@ public sealed class ChatController : ControllerBase
                 throw;
             }
 
+            var error = ApiErrorCatalog.Resolve(exception);
+
+            var traceId =
+                ApiErrorCatalog.GetTraceId(HttpContext);
+
             _logger.LogError(
-                exception,
-                "Chat stream failed after the response started.");
+                "Chat stream failed. Code: {Code}, " +
+                "ExceptionType: {ExceptionType}, TraceId: {TraceId}.",
+                error.Code,
+                exception.GetType().Name,
+                traceId);
 
             await TryWriteSseEventAsync(
                 "error",
                 new
                 {
-                    code = "stream_failed",
-                    message = "Chat generation failed."
+                    code = error.Code,
+                    message = error.Message,
+                    traceId
                 },
                 cancellationToken);
 
@@ -188,6 +213,11 @@ public sealed class ChatController : ControllerBase
         {
             if (cancellationToken.IsCancellationRequested)
             {
+                if (!Response.HasStarted)
+                {
+                    cancellationToken.ThrowIfCancellationRequested();
+                }
+
                 _logger.LogDebug(
                     exception,
                     "SSE transmission was cancelled.");

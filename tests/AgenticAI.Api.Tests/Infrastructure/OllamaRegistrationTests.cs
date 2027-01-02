@@ -1,12 +1,13 @@
 using AgenticAI.Api.DI;
+using AgenticAI.Api.Infrastructure.Ollama;
 using AgenticAI.Api.Options;
 
 using Microsoft.Extensions.AI;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
-using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
+
 using OllamaSharp;
 
 using Xunit;
@@ -161,6 +162,52 @@ public sealed class OllamaRegistrationTests
         Assert.Contains(
             nameof(OllamaOptions.ContextLength),
             exception.Message);
+    }
+
+    [Fact]
+    public void AddOllamaChatClient_RegistersConfiguredHttpTransport()
+    {
+        // Arrange
+        using var serviceProvider = CreateServiceProvider();
+
+        // Act
+        var httpClient = serviceProvider
+            .GetRequiredKeyedService<HttpClient>(
+                OllamaRegistration.HTTP_CLIENT_KEY);
+
+        var errorHandler = serviceProvider
+            .GetRequiredKeyedService<OllamaErrorResponseHandler>(
+                OllamaRegistration.HTTP_CLIENT_KEY);
+
+        var handler = Assert.IsType<SocketsHttpHandler>(
+            errorHandler.InnerHandler);
+
+        var reliabilityOptions = serviceProvider
+            .GetRequiredService<IOptions<ReliabilityOptions>>()
+            .Value;
+
+        // Assert
+        Assert.Equal(
+            new Uri(TEST_ENDPOINT),
+            httpClient.BaseAddress);
+
+        Assert.Equal(
+            Timeout.InfiniteTimeSpan,
+            httpClient.Timeout);
+
+        Assert.Equal(
+            TimeSpan.FromSeconds(
+                reliabilityOptions.ConnectTimeoutSeconds),
+            handler.ConnectTimeout);
+
+        Assert.Equal(
+            TimeSpan.FromMinutes(5),
+            handler.PooledConnectionLifetime);
+
+        Assert.Same(
+            httpClient,
+            serviceProvider.GetRequiredKeyedService<HttpClient>(
+                OllamaRegistration.HTTP_CLIENT_KEY));
     }
 
     private static ServiceProvider CreateServiceProvider(

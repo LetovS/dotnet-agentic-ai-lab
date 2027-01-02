@@ -1,4 +1,5 @@
 using AgenticAI.Api.Application.Chat;
+using AgenticAI.Api.Application.Chat.Exceptions;
 using AgenticAI.Api.Tests.Fakes;
 
 using Microsoft.Extensions.AI;
@@ -422,6 +423,33 @@ public sealed class ChatServiceTests : IDisposable
         Assert.Null(thirdReceived);
 
         Assert.Equal(3, fakeChatClient.GetResponseCallCount);
+    }
+
+    [Theory]
+    [InlineData("")]
+    [InlineData(" \t\r\n")]
+    public async Task GetResponseAsync_WhenResponseHasNoText_ThrowsInvalidProviderResponseException(
+        string responseText)
+    {
+        // Arrange
+        using var fakeChatClient =
+            new FakeChatClient(responseText);
+
+        var service = new ChatService(fakeChatClient);
+
+        var cancellationToken =
+            TestContext.Current.CancellationToken;
+
+        // Act
+        await Assert.ThrowsAsync<InvalidProviderResponseException>(
+            () => service.GetResponseAsync(
+                TEST_MESSAGE,
+                cancellationToken));
+
+        // Assert
+        Assert.Equal(
+            1,
+            fakeChatClient.GetResponseCallCount);
     }
 
     private static IReadOnlyList<ConversationMessage> CreateConversation()

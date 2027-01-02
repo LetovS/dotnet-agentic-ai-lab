@@ -16,6 +16,16 @@ public static class OptionsRegistration
                 $"{OllamaOptions.SECTION_NAME}:Endpoint must be an absolute HTTP or HTTPS URL.")
             .ValidateOnStart();
 
+        services.AddOptions<ReliabilityOptions>()
+            .BindConfiguration(ReliabilityOptions.SECTION_NAME)
+            .ValidateDataAnnotations()
+            .Validate(
+                options => options.ConnectTimeoutSeconds
+                    <= options.RequestTimeoutSeconds,
+                $"{ReliabilityOptions.SECTION_NAME}:ConnectTimeoutSeconds " +
+                "must not exceed RequestTimeoutSeconds.")
+            .ValidateOnStart();
+
         return services;
     }
 }

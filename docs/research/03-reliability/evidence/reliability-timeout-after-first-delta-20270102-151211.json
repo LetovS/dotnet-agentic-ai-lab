@@ -1,0 +1,64 @@
+{
+  "scenario": "timeout-after-first-delta",
+  "model": "qwen2.5:3b",
+  "baseUrl": "http://127.0.0.1:5006",
+  "providerKind": "controlled-http-fake",
+  "providerEndpoint": "http://127.0.0.1:11435",
+  "requestTimeoutSeconds": 3,
+  "prompt": "Reply with a short greeting in English.",
+  "generationOptions": {
+    "temperature": 0,
+    "topP": 0.9,
+    "maxOutputTokens": 32,
+    "seed": 42
+  },
+  "gitCommit": "ca2e53165a8c9a5901d7ab3d5abfac632cc7f71f",
+  "gitWorkingTreeDirty": true,
+  "gitStatus": [
+    "?? tests/experiments/Measure-ChatReliability.ps1",
+    "?? tests/experiments/OllamaFaultServer/"
+  ],
+  "scriptSha256": "6DF5F06D9FD57265E8CEAF438800F9C592381A2676971B9BF1FB13938A3D0BF0",
+  "powerShellVersion": "7.6.11",
+  "recordedAtUtc": "2027-01-02T12:12:18.0366658+00:00",
+  "results": [
+    {
+      "endpoint": "/api/chat/stream",
+      "startedAtUtc": "2027-01-02T12:12:11.8820696+00:00",
+      "expectedStatus": 200,
+      "expectedCode": "provider_timeout",
+      "statusCode": 200,
+      "contentType": "text/event-stream",
+      "errorCode": "provider_timeout",
+      "traceId": "00-6624f90e54e39a83805783ef28d9288e-9af3c3f2e484333b-00",
+      "headersMs": 271.831,
+      "totalMs": 3136.715,
+      "events": [
+        "delta",
+        "error"
+      ],
+      "body": "event: delta\ndata: {\"text\":\"Partial response\"}\n\nevent: error\ndata: {\"code\":\"provider_timeout\",\"message\":\"LLM generation timed out.\",\"traceId\":\"00-6624f90e54e39a83805783ef28d9288e-9af3c3f2e484333b-00\"}\n\n",
+      "passed": true,
+      "diagnostic": null
+    },
+    {
+      "endpoint": "/api/chat/conversation/stream",
+      "startedAtUtc": "2027-01-02T12:12:15.0190756+00:00",
+      "expectedStatus": 200,
+      "expectedCode": "provider_timeout",
+      "statusCode": 200,
+      "contentType": "text/event-stream",
+      "errorCode": "provider_timeout",
+      "traceId": "00-85555b659b2b6197e77747cd63d1dc68-8e4d5df0773b3193-00",
+      "headersMs": 12.876,
+      "totalMs": 3017.404,
+      "events": [
+        "delta",
+        "error"
+      ],
+      "body": "event: delta\ndata: {\"text\":\"Partial response\"}\n\nevent: error\ndata: {\"code\":\"provider_timeout\",\"message\":\"LLM generation timed out.\",\"traceId\":\"00-85555b659b2b6197e77747cd63d1dc68-8e4d5df0773b3193-00\"}\n\n",
+      "passed": true,
+      "diagnostic": null
+    }
+  ]
+}
