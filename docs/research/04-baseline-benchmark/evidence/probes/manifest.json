@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "kind": "exploratory-probe",
+  "serverVersion": "0.40.3",
+  "date": "2027-01-02",
+  "source": "User-supplied request, response and runtime JSON snapshots; client durations transcribed from the console. Exact Git HEAD for each probe was not captured.",
+  "probeCount": 5,
+  "sourceFileCount": 15,
+  "probes": [
+    {
+      "series": "auto-offload",
+      "profile": "P01",
+      "model": "qwen2.5:3b",
+      "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "thinkingRequested": null,
+      "clientTotalMsFromConsole": 25433,
+      "protocolCompleted": true,
+      "doneReason": "stop",
+      "finalTextPresent": true,
+      "generatedTokens": 39,
+      "decodeTokensPerSecond": 27.254354407238758,
+      "runtimeSizeBytes": 2444692027,
+      "runtimeVramBytes": 1468446801,
+      "runtimeContext": 4096,
+      "files": {
+        "request": {
+          "file": "auto-offload/P01-request.json",
+          "sha256": "B7C5AEAB17BEAD79BE555DB6B20545E6F9937815E20EBC8572B0B3713C2D8882",
+          "bytes": 471
+        },
+        "response": {
+          "file": "auto-offload/P01-response.json",
+          "sha256": "842D0721A76DC89935CF5A0DB0C53EB9E1338F1B08406FAAE3FFCB999702DF84",
+          "bytes": 527
+        },
+        "runtime": {
+          "file": "auto-offload/P01-runtime.json",
+          "sha256": "77DCAB5F091A2EC272C49FF59FDC991D285580788BAAC7D923EB0124F6FC6C54",
+          "bytes": 603
+        }
+      }
+    },
+    {
+      "series": "auto-offload",
+      "profile": "P02",
+      "model": "qwen3.5:9b",
+      "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+      "thinkingRequested": false,
+      "clientTotalMsFromConsole": 22174,
+      "protocolCompleted": true,
+      "doneReason": "stop",
+      "finalTextPresent": true,
+      "generatedTokens": 74,
+      "decodeTokensPerSecond": 6.140553960947736,
+      "runtimeSizeBytes": 6248695068,
+      "runtimeVramBytes": 387029401,
+      "runtimeContext": 4096,
+      "files": {
+        "request": {
+          "file": "auto-offload/P02-request.json",
+          "sha256": "D48A74A7B91337946535AD3CC4AD9D4ABA4E1FFB6E50FEA8B5F2D671BBB691F4",
+          "bytes": 490
+        },
+        "response": {
+          "file": "auto-offload/P02-response.json",
+          "sha256": "938BFA2F40AADAAEA2A4A9A59978AB59AE771CE04111DF8D7868C918395C2E09",
+          "bytes": 662
+        },
+        "runtime": {
+          "file": "auto-offload/P02-runtime.json",
+          "sha256": "A840878671565AD07E22C8518F3023204CA29F545A4728CEFD7AD60F41EBCF94",
+          "bytes": 604
+        }
+      }
+    },
+    {
+      "series": "cpu-only",
+      "profile": "P01",
+      "model": "qwen2.5:3b",
+      "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "thinkingRequested": null,
+      "clientTotalMsFromConsole": 4799,
+      "protocolCompleted": true,
+      "doneReason": "stop",
+      "finalTextPresent": true,
+      "generatedTokens": 38,
+      "decodeTokensPerSecond": 16.616402050464014,
+      "runtimeSizeBytes": 2164166490,
+      "runtimeVramBytes": 0,
+      "runtimeContext": 4096,
+      "files": {
+        "request": {
+          "file": "cpu-only/P01-request.json",
+          "sha256": "658A6321D4723B88F4C8DCFB98AB06D02D1553354BC54EAD6AF24DF7BE0F745D",
+          "bytes": 490
+        },
+        "response": {
+          "file": "cpu-only/P01-response.json",
+          "sha256": "65CCBA884F497142F03F37256EC6FF977BE0AD7C873304EE7EEF57D304C34912",
+          "bytes": 515
+        },
+        "runtime": {
+          "file": "cpu-only/P01-runtime.json",
+          "sha256": "1225D1A7F4CC64E5631EAACEC5210D69A6E41661AB872BF662689BBC05452EFD",
+          "bytes": 594
+        }
+      }
+    },
+    {
+      "series": "cpu-only",
+      "profile": "P02",
+      "model": "qwen3.5:9b",
+      "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+      "thinkingRequested": false,
+      "clientTotalMsFromConsole": 18836,
+      "protocolCompleted": true,
+      "doneReason": "stop",
+      "finalTextPresent": true,
+      "generatedTokens": 68,
+      "decodeTokensPerSecond": 5.37279832798516,
+      "runtimeSizeBytes": 6171079473,
+      "runtimeVramBytes": 0,
+      "runtimeContext": 4096,
+      "files": {
+        "request": {
+          "file": "cpu-only/P02-request.json",
+          "sha256": "BAB0E24FF3394DE6D27E9779F9388AA629BB185A60AF772273252B600369AD98",
+          "bytes": 509
+        },
+        "response": {
+          "file": "cpu-only/P02-response.json",
+          "sha256": "D04F242315D43253C43A4C32338A2E8F44C292D791C7C60890EEE1C8F3D64346",
+          "bytes": 654
+        },
+        "runtime": {
+          "file": "cpu-only/P02-runtime.json",
+          "sha256": "D3D4177592780554D587E07240484EC6369EFA2DE926BB4E113AC5E3F3665934",
+          "bytes": 596
+        }
+      }
+    },
+    {
+      "series": "cpu-only",
+      "profile": "P03",
+      "model": "qwen3.5:9b",
+      "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+      "thinkingRequested": true,
+      "clientTotalMsFromConsole": 50430,
+      "protocolCompleted": true,
+      "doneReason": "length",
+      "finalTextPresent": false,
+      "generatedTokens": 256,
+      "decodeTokensPerSecond": 5.7630427280767496,
+      "runtimeSizeBytes": 6171079473,
+      "runtimeVramBytes": 0,
+      "runtimeContext": 4096,
+      "files": {
+        "request": {
+          "file": "cpu-only/P03-request.json",
+          "sha256": "DA0B921C260108371F0AA712F81B21D02650A635EF812FFE053DAC36234D92E2",
+          "bytes": 508
+        },
+        "response": {
+          "file": "cpu-only/P03-response.json",
+          "sha256": "D538DAEBD2099E8EAFD894AF7E2A9D3D17FF488E23198E008C90CB0387781469",
+          "bytes": 1315
+        },
+        "runtime": {
+          "file": "cpu-only/P03-runtime.json",
+          "sha256": "54A209455E4447D309917781748583D12C7F26B232975497C83DB8AC03DDD2C1",
+          "bytes": 596
+        }
+      }
+    }
+  ]
+}
