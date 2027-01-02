@@ -32,19 +32,24 @@ The project is educational and portfolio-oriented. It is API-first, uses local O
 
 ## Current baseline
 
+Status checkpoint: **2027-01-02, 01.6 accepted**. PR #14 merged; Issue #13 closed; `develop` synchronized with `origin/develop` at `8180f3feaee7732456f4be487ce354bf3d111a5a` (reported acceptance state before this documentation update).
+
 | Area | Current state |
 |---|---|
-| API | ASP.NET Core Web API on `net9.0`; non-streaming `POST /api/chat` and stateless `POST /api/chat/conversation` are implemented |
-| API documentation | Classic Swagger UI via Swashbuckle; Chat API request/response schemas are exposed |
-| Tests | xUnit v3; AAA; unit and `WebApplicationFactory` integration tests; provider isolated with `FakeChatClient` |
-| Local inference | Ollama on a separate PC; `qwen2.5:3b` verified in CPU-only mode; live single-message and multi-turn responses observed; runtime context 4,096 tokens in the tested setup |
-| AI abstraction | `IChatClient` is registered through `OllamaSharp`; endpoint and model are loaded from validated `AI:Ollama` configuration |
-| Coding style | `.editorconfig`: no primary constructors, private `_camelCase` fields, uppercase constants |
+| API | ASP.NET Core Web API on `net9.0`; four chat endpoints for buffered/streaming single-message and stateless conversation requests |
+| API documentation | Classic Swagger UI in Development; request, response and error schemas |
+| AI abstraction | `IChatClient` via OllamaSharp 5.5.3; Microsoft.Extensions.AI 10.8.0; validated `AI:Ollama` configuration |
+| Reliability | Shared deadline; caller cancellation; bounded buffered retry; typed failure mapping; wire and text validation; ProblemDetails/SSE errors |
+| Tests | xUnit v3 / Microsoft Testing Platform; 345 passing tests at 01.6 acceptance; scripted transport and full DI regression; no live provider dependency |
+| Local inference | API and Ollama on the same Windows PC in the latest study; `qwen2.5:3b`, CPU mode, context 4096; separate LAN host also supported |
+| Research | Generation options, streaming and reliability reports EN/RU; reliability 14 reports / 49 passing checks; model benchmark still pending |
+| Coding style | `.editorconfig`: no primary constructors, private `_camelCase` fields, uppercase constants, AAA tests |
 | Secrets | Local credentials belong in ASP.NET Core User Secrets; never commit secrets |
 | Branches | `main` for stable milestones, `develop` for integration |
-| Delivery | CI only; no deployment pipeline |
+| Delivery | CI only; DEV-01 PowerShell workflow exercised through actual PR merge and Issue closure; remote protection settings not re-audited |
 
-> **Framework support warning:** `.NET 9` reached end of support on November 10, 2026. It is retained temporarily for the current IDE/tooling baseline. Before the project is used as a long-lived or public portfolio artifact, move to `.NET 10 LTS` and a compatible IDE (Visual Studio 2026 18.0 or later). See the [official .NET support policy](https://dotnet.microsoft.com/en-us/platform/support/policy) and [Visual Studio/.NET compatibility table](https://learn.microsoft.com/en-us/dotnet/articles/core/windows-prerequisites).
+> **Framework support warning:** `.NET 9` reached end of support on November 10, 2026. It is retained temporarily for the current tooling baseline. Migration to `.NET 10 LTS` and a compatible IDE remains an open P0 item (`00.5`). See the [official .NET support policy](https://dotnet.microsoft.com/en-us/platform/support/policy) and [Visual Studio/.NET compatibility table](https://learn.microsoft.com/en-us/dotnet/articles/core/windows-prerequisites).
+
 
 ---
 
@@ -55,7 +60,7 @@ The project is educational and portfolio-oriented. It is API-first, uses local O
 - [x] **00.1 — Local inference environment**: inventory the PC, install/use Ollama, verify the model, configure CPU-only inference, and make the service reachable from the laptop over LAN with VPN split tunneling.
 - [x] **00.2 — API skeleton**: create the ASP.NET Core API, classic Swagger UI, health endpoint, and initial integration tests.
 - [x] **00.3 — Engineering conventions**: add `.gitignore` and `.editorconfig`; agree on constructor, field, constant, AAA, and User Secrets conventions.
-- [ ] **00.4 — GitHub workflow**: publish/verify the private repository, `main` and `develop`, CI, Issue templates, PR template, labels, milestones, and branch rules.
+- [ ] **00.4 — GitHub workflow**: repository, `main`/`develop`, CI, Issue and PR templates, metadata scripts and [DEV-01 workflow automation](scripts/github/README.md) are in place; the actual Issue #13 / PR #14 lifecycle completed successfully. Keep the overall checklist open until remote branch protection and all metadata settings are explicitly verified.
 - [ ] **00.5 — Move to .NET 10 LTS** (`P0`): upgrade the projects, package references, CI SDK, and local development environment together; verify build, tests, and Swagger in the supported IDE.
 
 **Exit criteria:** a clean clone can be restored, built, tested, and run; CI validates Pull Requests; repository workflow and framework target are documented.
@@ -72,15 +77,15 @@ The project is educational and portfolio-oriented. It is API-first, uses local O
   - [x] **01.2.4 — Chat service unit tests**: verify response mapping, user-message forwarding, and cancellation-token forwarding with `FakeChatClient`.
   - [x] **01.2.5 — API integration tests**: verify valid/invalid HTTP requests and Swagger using `WebApplicationFactory` with a fake `IChatClient`.
   - [x] **01.2.6 — Documentation and acceptance**: documentation, live Ollama smoke test, PR merge into `develop`, and Issue #3 closure confirmed.
-- [ ] **01.3 — Conversation messages** (Issue #5): support system, user, and assistant roles; define how conversation history is passed and bounded.
+- [x] **01.3 — Conversation messages** (Issue #5): support system, user, and assistant roles; define how conversation history is passed and bounded.
   - [x] **01.3.1 — Conversation contracts**: add ordered message DTOs, role values, and the request contract; reuse the chat response.
   - [x] **01.3.2 — Conversation validation**: validate roles, content, system-message placement, final user role, null entries, and history limits (20 messages, 4,000 UTF-16 code units per message, 8,000 total); 34 new validation test cases passed.
   - [x] **01.3.3 — Application service and message mapping**: map application messages to `ChatMessage`; share the provider call with the single-message endpoint.
   - [x] **01.3.4 — Conversation endpoint**: expose `POST /api/chat/conversation`; live history and system-language instruction verified. Preserve the existing endpoint and semantic message order.
   - [x] **01.3.5 — Service unit tests**: verify response, message role/content/order, a single provider call, cancellation-token forwarding, and rejection of unsupported internal roles.
-  - [ ] **01.3.6 — API integration tests**: prepared 21 cases for Swagger, valid histories, invalid HTTP requests, and limits; extract bulky invalid JSON cases to typed `ClassData`. Confirm all integration cases and existing tests pass locally and commit the tests.
-  - [ ] **01.3.7 — Documentation and acceptance**: bilingual documentation prepared; positive live multi-turn and system-prompt checks completed. Confirm negative cases and single-message regression, final Release restore/build/test and CI, merge PR into `develop`, then close Issue #5. Persistent memory, token-based history management and tool calling remain out of scope.
-- [ ] **01.4 — Generation options** (Issue #7): provider-independent generation controls and validated provider context configuration.
+  - [x] **01.3.6 — API integration tests**: Swagger, valid/invalid histories and limits; bulky invalid JSON cases in typed `ClassData`. Integrated in the accepted regression suite.
+  - [x] **01.3.7 — Documentation and acceptance**: live multi-turn/system-prompt checks, invalid request and single-message regression, merge into `develop` and Issue #5 closure confirmed. Persistent memory, token-based history management and tool calling remain out of scope.
+- [x] **01.4 — Generation options** (Issue #7): provider-independent generation controls and validated provider context configuration.
   - [x] **01.4.1 — Contracts**: optional generation options and inclusive limits for both chat endpoints.
   - [x] **01.4.2 — DTO validation**: 27 boundary/null/invalid cases.
   - [x] **01.4.3 — Application mapping**: provider-independent options, mapping to `ChatOptions`, existing overloads preserved.
@@ -88,14 +93,64 @@ The project is educational and portfolio-oriented. It is API-first, uses local O
   - [x] **01.4.5 — Service tests**: mapping, null/zero handling, per-call isolation.
   - [x] **01.4.6 — API integration tests**: 30 HTTP/Swagger scenarios.
   - [x] **01.4.7 — Generation experiments**: [Qwen2.5:3b report](docs/research/01-generation-options/README.md) covers Temperature, TopK, TopP, Seed, MaxOutputTokens, repeatability, cache diagnostics, prompt optimization and formal evaluation.
-  - [ ] **01.4.8 — Documentation and acceptance**: bilingual documentation prepared; verify applied files and experiment script/evidence, final Release restore/build/test, CI, merge PR into `develop`, then close Issue #7.
-- [ ] **01.5 — Streaming**: expose streamed model output and handle client disconnects/cancellation.
-- [ ] **01.6 — Reliability**: handle unavailable model/server, timeouts, cancellation, invalid responses, and bounded retries where appropriate.
+  - [x] **01.4.8 — Documentation and acceptance**: bilingual research, methodology and evidence; final verification, merge into `develop` and Issue #7 closure confirmed.
+- [x] **01.5 — Streaming** (Issue #9): single-message and conversation SSE endpoints, shared contracts/options, incremental text mapping, cancellation and HTTP integration tests; final PR merged and Issue closed.
+  - [x] **01.5.7 — Streaming experiments**: [research EN/RU](docs/research/02-streaming/README.md), 36 requests including 18 warmups, 9 measured pairs with exact text equality. Client TTFC and total time measured separately; no provider token timing claimed.
+- [x] **01.6 — Reliability** ([Issue #13](https://github.com/LetovS/dotnet-agentic-ai-lab/issues/13), [PR #14](https://github.com/LetovS/dotnet-agentic-ai-lab/pull/14)): typed failure contracts and a composable reliability pipeline; accepted and merged into `develop`.
+  - [x] **01.6.1 — Failure Contract & Design**: application failure types, retry/cancellation semantics, HTTP/SSE behavior.
+  - [x] **01.6.2 — Reliability Options**: startup validation of operation/connect timeouts, retry limits and delay.
+  - [x] **01.6.3 — Provider Failure Mapping**: infrastructure translation of known provider/transport errors; unexpected exceptions remain distinct.
+  - [x] **01.6.4 — Timeout & Cancellation**: shared operation deadline; linked cancellation; cancellable error-body reads; OllamaSharp 5.5.0 → 5.5.3 RED/GREEN regression.
+  - [x] **01.6.5 — Response Validation**: JSON contract, completion markers, nonempty application text and stream validation.
+  - [x] **01.6.6 — Bounded Retry**: only confirmed connection-refused or direct-provider HTTP 503 for buffered calls; no automatic streaming retry.
+  - [x] **01.6.7 — HTTP & SSE Error Handling**: typed ProblemDetails before headers; terminal SSE error after response start; cancellation handled separately.
+  - [x] **01.6.8 — Reliability Regression**: 345 total tests passed; 28-case full application/transport suite repeated three times (84/84).
+  - [x] **01.6.9 — Fault Injection Experiments**: 49/49 contract checks across 14 reports; real Ollama and separate controlled HTTP server; observed recovery, cancellation and retry counts.
+  - [x] **01.6.10 — Documentation & Acceptance**: [research](docs/research/03-reliability/README.md), [reproduction guide](docs/research/03-reliability/reproduction.md), [evidence](docs/research/03-reliability/evidence/manifest.json), [cheatsheet](docs/cheatsheets/reliability-cheatsheet.md) EN/RU; final local tests passed, PR #14 merged and Issue #13 closed.
 - [ ] **01.7 — Baseline benchmark**: record actual model identity, quantization, context, prompt/output token counts, finish reason, load/prefill/decode time, streaming TTFT and tokens/sec. Distinguish cold model, warm model and repeated prompt; compare Qwen2.5:3b and Qwen3.5:9b with explicit thinking settings where supported. See [research methodology](docs/research/01-generation-options/methodology.md).
 
-Optional learning: [LLM internals and mental models](docs/research/01-generation-options/mental-models.md). Next implementation step after 01.4 acceptance is 01.5. The 01.3 acceptance checklist is retained from the previous snapshot; reconcile Issue #5 with GitHub.
+Optional learning: [LLM internals and mental models](docs/research/01-generation-options/mental-models.md). **Next planned research: 01.7 Baseline Benchmark.** Do not treat 01.7 as complete until measured provider/client metrics, actual model identity and documented reproduction are available. `.NET 10 LTS` migration remains P0; keep framework/runtime changes distinct from model-comparison variables.
 
 **Exit criteria:** Chat API works through `IChatClient`; provider configuration is externalized; request validation, service behavior, HTTP contract, Swagger, and cancellation propagation have deterministic automated coverage; a live Ollama request is verified; provider-failure handling and a repeatable local benchmark are completed in 01.6 and 01.7 respectively.
+
+## Retrospective after 01.6
+
+The first six LLM Fundamentals stages establish the application-to-model boundary before adding agents. The lab now treats model generation as an external operation with a typed contract, cancellation, validation and explicit failure semantics. It does not yet implement autonomous agents, tool execution, persistent sessions, RAG, KAG or a production-ready service desk.
+
+| Completed stage | Engineering result / reusable lesson |
+|---|---|
+| 01.1 | Provider abstraction and configuration validation; separate transport and model availability from application behavior. |
+| 01.2 | Explicit HTTP/Application contracts; deterministic tests independent of inference quality. |
+| 01.3 | Preserve semantic message order and stateless context; never confuse caller-provided roles with authorization. |
+| 01.4 | Sampling controls and context configuration are different concerns; prompt/cache state can affect output even at fixed seed. Separate HTTP success from response quality. |
+| 01.5 | Incremental delivery improves perceived responsiveness in the measured setup; TTFC is not model TTFT and an SSE chunk is not a token. |
+| 01.6 | Deadline owns retry budget; cancellation must reach resources; transport success is not semantic success; fault injection verifies failure contracts and recovery. |
+| DEV-01 | Issue-to-merge workflow is repeatable with PowerShell, explicit staging and local/CI gates. |
+
+Reliability grew the test count from 183 to 345 (+162, +88.5%). The 49/49 fault injection checks include expected errors; 29 ran in the real-provider environment and 20 against the controlled HTTP server. The final four controlled reports observed 20 upstream requests for 14 API requests. This is evidence for behavior under the tested conditions, not production throughput or availability. See the [research](docs/research/03-reliability/README.md) for RED/GREEN dependency regression and experiment limitations.
+
+### Open technical debt and boundaries
+
+These are follow-up candidates linked to existing roadmap areas, not newly accepted work or automatically created Issues.
+
+| Priority / area | Remaining work |
+|---|---|
+| P0 / 00.5 | Migrate all projects to .NET 10 LTS; verify dependencies, IDE, CI, Swagger and tests. Do not publish or deploy the unsupported baseline as production-ready. |
+| 00.4 | Explicitly verify remote branch protection, required checks and metadata; local scripts and a successful PR are not proof of every remote rule. |
+| 01.7 / 09.2 | Capture actual model/digest/quantization, effective context and thinking settings, provider token counts/finish reasons/timings and client TTFC/total latency; separate cold model, warm changed-prompt and repeated-prompt conditions. |
+| 09.1 / 09.4 | Structured logging, trace/metric correlation and safe diagnostic payloads. Expected provider failures still generate error logs in the .NET 9 exception middleware; public error sanitization is not server-log sanitization. |
+| 09.4 / 09.5 | Bound HTTP error body size and resource consumption; audit trust boundaries, concurrency, admission control and backpressure. |
+| 09.6 | Evaluate Circuit Breaker, Bulkhead, Retry-After, backoff/jitter and operation idempotency before generalizing the current direct-Ollama retry policy. |
+| 09.7 | Replace or regression-test the OllamaSharp incomplete-response exception-message compatibility filter during dependency upgrades; review cancellation cleanup analyzer warnings and architecture checks. |
+| 02 / 03 | Extend response validation deliberately for structured output and tool calls; the present nonempty-text contract must not be blindly applied to tool-only responses. |
+
+### Evidence integrity and reproducibility
+
+Historical raw reports must not be reserialized or overwritten. The reliability manifest hashes refer to the original report bytes. A repository audit found that `*.json text eol=lf` normalized all 14 original CRLF reports. Each original is restored byte-for-byte; the evidence-local `.gitattributes` disables text conversion for `reliability-*.json` only. The original manifest is unchanged. The archive audit also found PowerShell harnesses checked out with CRLF: after LF normalization, the current streaming, final reliability and cancellation script hashes match their recorded historical hashes. Keep reporting the actual hash of an executed script; do not mistake line-ending equivalence for identical executed bytes or infer that earlier harness revisions are preserved.
+
+### Preparation for 01.7
+
+Before measuring: pin the application and harness revision, record dirty state and actual Ollama runner/model settings; separate native Ollama metrics from API delivery metrics; design prompts and evaluation criteria before the matrix. Use repeated observations, distinguish measured token counts from SSE delta counts, and preserve raw reports with checksums. Compare models under explicitly documented comparable conditions, report truncation and thinking behavior, and avoid drawing quality or throughput conclusions from HTTP status alone. Exact substeps and acceptance criteria will be defined when opening the benchmark Issue.
 
 ## Stage 02 — Structured Output and Classification
 

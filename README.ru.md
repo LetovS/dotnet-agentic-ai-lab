@@ -2,48 +2,91 @@
 
 Учебно-практическая лаборатория на .NET для разработки локальных AI-агентов, интеллектуальных workflows и систем работы со знаниями.
 
-## Текущее состояние
+[English version](README.md) · [Дорожная карта](ROADMAP.ru.md) · [Правила разработки](CONTRIBUTING.md)
 
-- ASP.NET Core Web API на .NET 9 (временно).
-- Классический Swagger UI на Swashbuckle.AspNetCore.
-- Реализован `POST /api/chat`: принимает одно пользовательское сообщение и возвращает текст ответа через `IChatService` и независимую от провайдера абстракцию `IChatClient`.
-- Реализован `POST /api/chat/conversation`: принимает упорядоченную историю с ролями `system`, `user` и `assistant`; API не хранит состояние диалога и сохраняет порядок сообщений.
-- `[ApiController]` автоматически отклоняет некорректные сообщения и историю диалога с HTTP 400.
-- Одиночный запрос и многошаговый диалог проверены на реальной модели `qwen2.5:3b`; качество генерации варьируется.
-- Unit- и интеграционные тесты проверяют DTO, `ChatService`, HTTP-контракт и Swagger. Для изоляции от инфраструктуры используется `FakeChatClient`; запуск Ollama для автоматических тестов не требуется.
-- Ollama работает на отдельном компьютере; модель `qwen2.5:3b` проверялась в CPU-only режиме.
-- Оба chat endpoint принимают необязательные параметры генерации; `ContextLength` задаётся отдельно в серверной конфигурации Ollama.
-- GitHub Actions CI: restore, build, test.
+## Текущее состояние — LLM Fundamentals
+
+Этапы **01.1–01.6 завершены**. Следующее запланированное исследование — **01.7 — Baseline Benchmark**. Последняя принятая реализация — PR #14 (Issue #13), влитый в `develop` 2027-01-02, commit `8180f3feaee7732456f4be487ce354bf3d111a5a`.
+
+- ASP.NET Core Web API на `net9.0`, классический Swagger UI в Development.
+- Четыре endpoint текстовой генерации: одиночный запрос и stateless-диалог, каждый с Buffered JSON и Streaming SSE.
+- Валидация контрактов, необязательные Generation Options и серверная настройка контекста Ollama.
+- Компонуемый `IChatClient` Pipeline: Deadline, Cancellation, ограниченный Buffered Retry, типизация отказов и валидация ответов провайдера.
+- Единые контракты HTTP ProblemDetails и терминального SSE error; автоматический Retry для Streaming отсутствует.
+- Локальный CPU inference на `qwen2.5:3b`; в последнем исследовании API и Ollama работали на одном ПК. Отдельный inference host в LAN также поддерживается настройками.
+- Детерминированные unit-, HTTP integration- и транспортные тесты, отдельный Controlled HTTP Fault Server для экспериментов. Автоматические тесты не требуют запуска Ollama.
+- GitHub Actions CI и PowerShell-автоматизация Issue, Branch, Commit, PR. Деплоя нет.
+
+| Подтверждённая контрольная точка | Результат |
+|---|---:|
+| Автоматические тесты при приёмке 01.6 | 345 PASS |
+| Новые тесты за Reliability | 162 |
+| Повторный Reliability Regression | 84/84 запусков сценариев PASS |
+| Исследование Streaming | 36 запросов, 9 измеренных пар |
+| Fault Injection | 49/49 проверок контракта PASS, 14 отчётов |
+
+Негативный Fault Injection считается пройденным, когда наблюдается ожидаемый контракт отказа, а не обязательно HTTP 200. Это исторические результаты локальной приёмки, не текущий статус CI, процент покрытия кода или Production SLA.
+
+> **Поддержка платформы:** .NET 9 временно сохранён после окончания поддержки 10 ноября 2026 года. Переход на .NET 10 LTS остаётся открытой задачей P0 (`00.5` Roadmap). Лаборатория ещё не является готовой к промышленной эксплуатации агентной платформой.
+
+## Документация и исследования
+
+| Тема | EN | RU |
+|---|---|---|
+| Roadmap | [Подробный план](ROADMAP.md) | [Обзор](ROADMAP.ru.md) |
+| Generation Options | [Исследование](docs/research/01-generation-options/README.md) | [Исследование](docs/research/01-generation-options/README.ru.md) |
+| Ментальные модели LLM | [Заметки](docs/research/01-generation-options/mental-models.md) | [Заметки](docs/research/01-generation-options/mental-models.ru.md) |
+| Streaming | [Исследование](docs/research/02-streaming/README.md) | [Исследование](docs/research/02-streaming/README.ru.md) |
+| Reliability | [Исследование](docs/research/03-reliability/README.md) | [Исследование](docs/research/03-reliability/README.ru.md) |
+| Reliability Experiments | [Воспроизведение](docs/research/03-reliability/reproduction.md) | [Воспроизведение](docs/research/03-reliability/reproduction.ru.md) |
+| Reliability Engineering | [Шпаргалка](docs/cheatsheets/reliability-cheatsheet.md) | [Шпаргалка](docs/cheatsheets/reliability-cheatsheet.ru.md) |
+| Автоматизация репозитория | [Workflow](scripts/github/README.md) | [Workflow](scripts/github/README.ru.md) |
+
+Также см. [правила разработки](CONTRIBUTING.md) и [манифест доказательной базы Reliability](docs/research/03-reliability/evidence/manifest.json). Исследования сохраняют исторические условия экспериментов; текущее поведение приложения описано здесь и в исходниках.
 
 ## Технологический стек
 
-- .NET 9 (temporary; migration to .NET 10 LTS is tracked in ROADMAP.md)
+- .NET 9 (временно; миграция на .NET 10 LTS отслеживается в `00.5`)
 - ASP.NET Core Web API
-- Microsoft.Extensions.AI / `IChatClient`
-- Ollama / OllamaSharp
-- Swashbuckle.AspNetCore
-- xUnit v3
-- GitHub Actions
+- Microsoft.Extensions.AI 10.8.0 / `IChatClient`
+- Ollama / OllamaSharp 5.5.3
+- Swashbuckle.AspNetCore 9.0.6
+- xUnit v3 4.0.4 / Microsoft Testing Platform
+- PowerShell 7.4+, GitHub CLI, GitHub Actions
+- k6, PowerShell measurement harnesses и .NET HTTP Fault Server
 
 ## Запуск
 
-Проекты временно используют `net9.0`; установлен SDK .NET 10 для Microsoft Testing Platform (`global.json`), а для запуска нужен совместимый .NET 9 runtime. Переход на .NET 10 LTS отслеживается в `00.5`.
+Для нативного Microsoft Testing Platform runner (`global.json`) используем SDK .NET 10, а для трёх проектов — поддержку target/runtime .NET 9. CI устанавливает оба SDK. Для скриптов workflow и Reliability нужен PowerShell 7.4+. Для реальных запросов установите Ollama и модель `qwen2.5:3b` (`ollama pull qwen2.5:3b`, если модель отсутствует). Не запускайте второй Ollama listener при уже работающем первом.
 
 ```powershell
 dotnet --info
 dotnet restore AgenticAI.sln
-dotnet build AgenticAI.sln
-dotnet test --solution AgenticAI.sln --configuration Release
+dotnet build AgenticAI.sln --configuration Release --no-restore
+dotnet test --solution AgenticAI.sln --configuration Release --no-build --no-restore
+
+# Start Ollama first for live chat requests:
+ollama list
+ollama ps
 dotnet run --project src/AgenticAI.Api
 ```
 
-Swagger UI: `https://localhost:5005/swagger`.
+Development launch profile: `https://localhost:5005/swagger` (при необходимости доверьте локальный dev-сертификат HTTPS через `dotnet dev-certs https --trust` на Windows). Swagger доступен только в Development. Для локальных Fault Injection Experiments с Environment=Production используется HTTP loopback, порт 5006; см. инструкцию воспроизведения.
 
-Проверка API: `GET /api/health`.
+Проверка API: `GET /api/health`. Она подтверждает ответ самого API, но не готовность Ollama или выбранной модели. Автоматические тесты используют test doubles, а не реальную модель.
 
 ## Chat API
 
-Непотоковый endpoint для одиночного сообщения: `POST /api/chat`. Контракт этапа 01.2 сохранён без изменений.
+Все четыре chat endpoint используют POST и поддерживают одинаковые необязательные параметры генерации.
+
+| Path | Запрос | Успешный ответ |
+|---|---|---|
+| `/api/chat` | `message`, необязательные `options` | JSON `response` |
+| `/api/chat/conversation` | `messages`, необязательные `options` | JSON `response` |
+| `/api/chat/stream` | `message`, необязательные `options` | SSE |
+| `/api/chat/conversation/stream` | `messages`, необязательные `options` | SSE |
+
+Buffered-контракт одиночного сообщения из 01.2 сохранён.
 
 ### Запрос
 
@@ -75,7 +118,7 @@ Invoke-RestMethod `
     -Body $payload
 ```
 
-Автоматические unit- и интеграционные тесты подменяют `IChatClient` на `FakeChatClient`: они проверяют поведение приложения и HTTP-контракт без запуска Ollama. Для ручной проверки реального ответа необходим доступный настроенный Ollama endpoint и загруженная модель. Единая обработка ошибок провайдера запланирована в Roadmap `01.6`.
+Автоматические тесты используют `FakeChatClient` для Application/HTTP и управляемый транспорт провайдера для инфраструктурных тестов и регресса полного Pipeline. Для ручного smoke test нужны доступный Ollama endpoint и модель. Единая обработка отказов провайдера реализована в 01.6 (см. ниже).
 
 
 ### Диалог с историей (01.3) — `POST /api/chat/conversation`
@@ -116,14 +159,14 @@ Invoke-RestMethod `
 
 - Stateless API: историю формирует и передаёт клиент. Хранение истории, `ConversationId` и долговременная память пока не реализованы.
 - Порядок сообщений имеет семантический смысл: API проверяет контракт, не переставляет и не исправляет историю неявно.
-- HTTP DTO преобразуется во внутренние `ConversationMessage`/`ConversationRole`, а затем в `ChatMessage`/`ChatRole` из Microsoft.Extensions.AI. Оба endpoint используют общую реализацию сервиса и возвращают `ChatResponseDto`.
-- История передаётся одним вызовом `IChatClient.GetResponseAsync` с передачей `CancellationToken`. Роль `tool` и вызовы инструментов будут изучаться на этапе 03.
+- HTTP DTO преобразуется во внутренние `ConversationMessage`/`ConversationRole`, а затем в `ChatMessage`/`ChatRole` из Microsoft.Extensions.AI. Оба Buffered endpoint используют общую реализацию сервиса и возвращают `ChatResponseDto`; Streaming переиспользует контракты запроса.
+- История передаётся в рамках одной логической chat-операции с передачей `CancellationToken`. Ограниченный Buffered Retry может выполнить дополнительные вызовы провайдера. Роль `tool` и вызовы инструментов будут изучаться на этапе 03.
 - Системные инструкции и подготовленные сообщения `assistant` разрешены в учебном контракте. Они не являются доказательством реального предыдущего ответа модели или основанием для авторизации. В корпоративном агенте привилегированные инструкции, доверенный контекст и разрешения на действия должны контролироваться сервером.
 - Обогащение контекста позволяет передавать модели дополнительные знания без изменения её весов, но не гарантирует достоверность и не сохраняет эти знания автоматически между запросами. Ручной эксперимент с объяснением RAG — качественное наблюдение, а не реализация RAG или полноценная оценка модели.
 
 ### Параметры генерации (01.4)
 
-Оба endpoint (`POST /api/chat` и `POST /api/chat/conversation`) принимают необязательный объект `options`. Пример для одиночного запроса:
+Все четыре chat endpoint принимают необязательный объект `options`. Пример для одиночного запроса:
 
 ```json
 {
@@ -152,9 +195,121 @@ Invoke-RestMethod `
 
 **Исследование:** [Generation Options — RU](docs/research/01-generation-options/README.ru.md) | [EN](docs/research/01-generation-options/README.md). Хронология, результаты k6, диагностика KV Cache, формальная оценка, воспроизведение и ментальные модели. Измерения выполнены на Qwen2.5:3b; сравнение с Qwen3.5:9b перенесено в 01.7.
 
+### Streaming (01.5)
+
+Streaming endpoint принимают те же тела запроса, что и Buffered. Сервис возвращает текстовые фрагменты через `IAsyncEnumerable<string>`, API записывает `text/event-stream; charset=utf-8` и выполняет Flush каждого события. Серверное состояние диалога не добавляется.
+
+Пример успешного потока (пустая строка разделяет события):
+
+```text
+event: delta
+data: {"text":"RAG "}
+
+event: delta
+data: {"text":"retrieves context."}
+
+event: completed
+data: {}
+```
+
+Для чтения нужен HTTP-клиент, поддерживающий потоковый POST. Пример для Windows, PowerShell 7 и curl:
+
+```powershell
+$requestPath = Join-Path $env:TEMP ('chat-' + [guid]::NewGuid().ToString('N') + '.json')
+try {
+    '{"message":"Explain RAG in two short sentences.","options":{"temperature":0,"maxOutputTokens":128}}' |
+        Set-Content -LiteralPath $requestPath -Encoding utf8
+    curl.exe --silent --show-error --no-buffer `
+        --header 'Content-Type: application/json' `
+        --header 'Accept: text/event-stream' `
+        --data-binary "@$requestPath" `
+        'https://localhost:5005/api/chat/stream'
+} finally {
+    Remove-Item -LiteralPath $requestPath -ErrorAction SilentlyContinue
+}
+```
+
+Delta — доставленный текстовый фрагмент, не обязательно токен модели. При реконструкции текста сохраняем пробелы. Успех требует `completed`; неожиданный EOF, локальная отмена или терминальный `error` не являются успешным завершением. Одного HTTP 200 недостаточно. Браузерный `EventSource` напрямую не подходит для этих POST endpoint — нужен потоковый POST-клиент.
+
+[Исследование Streaming](docs/research/02-streaming/README.ru.md): во всех 9 измеренных парах тексты совпали в заданной конфигурации. В основных сериях ожидание первого текста сократилось примерно на 99%, а полное время осталось сопоставимым (средние Streaming немного больше). Это наблюдаемый клиентом TTFC, не TTFT модели и не tokens/sec; универсальный выигрыш производительности не доказан.
+
+### Reliability (01.6)
+
+Валидация запроса выполняется до обращения к провайдеру. Известные отказы преобразуются в прикладные исключения; до начала HTTP-ответа `IExceptionHandler` возвращает ProblemDetails с `code` и `traceId`.
+
+| Error code | HTTP до начала ответа |
+|---|---:|
+| `provider_unavailable` | 503 |
+| `model_unavailable` | 503 |
+| `provider_overloaded` | 503 |
+| `provider_timeout` | 504 |
+| `invalid_provider_response` | 502 |
+| `provider_error` | 502 |
+| `internal_error` | 500 |
+
+Некорректный контракт запроса — HTTP 400 `ValidationProblemDetails`. После начала Streaming нельзя изменить HTTP-статус; вместо этого, если соединение ещё доступно для записи, отправляется терминальный SSE error:
+
+```text
+event: error
+data: {"code":"provider_timeout","message":"LLM generation timed out.","traceId":"..."}
+```
+
+После него `completed` не отправляется. Отключившийся клиент может вообще не получить терминальное событие. В проверенных сценариях публичные ошибки не раскрывают внутренние детали исключений; безопасность серверных логов требует отдельной работы.
+
+Deadline охватывает все попытки и задержки Retry в рамках операции `IChatClient`. Connect Timeout настраивается отдельно. Cancellation передаётся в транспорт провайдера; точное время остановки вычислений реальной модели не установлено. Buffered Retry разрешён только при HTTP 503 от непосредственной Ollama или подтверждённой ConnectionRefused. Для 429, Timeout, Caller Cancellation, некорректного ответа, отсутствующей модели, неизвестной транспортной ошибки и Streaming автоматического Retry нет. Ограничения — в [отчёте](docs/research/03-reliability/README.ru.md).
+
+## Архитектура
+
+Это один проект приложения с логическими слоями и отдельной границей тестов/экспериментов, а не распределённая агентная система. Прикладная логика зависит от `IChatClient`; формат Ollama и классификация её отказов остаются в Infrastructure.
+
+```text
+HTTP Controller / ProblemDetails / SSE
+    -> IChatService / ChatService
+    -> IChatClient (singleton)
+       -> TimeoutChatClient
+       -> RetryChatClient (OllamaRetryPolicy)
+       -> ConfigureOptions (num_ctx)
+       -> OllamaExceptionMappingChatClient
+       -> OllamaResponseValidationChatClient
+       -> OllamaApiClient (+ JSON converter)
+       -> HttpClient
+       -> OllamaErrorResponseHandler
+       -> SocketsHttpHandler
+       -> Ollama
+```
+
+`IChatService` — scoped; настроенный chat pipeline и keyed HTTP transport — singleton, управляемые DI. Timeout Decorator владеет Deadline операции, Retry не создаёт независимый бюджет каждой попытки. Приложение проверяет непустой текст, адаптер провайдера — завершённость потока. Точные lifetime/disposal semantics см. в коде.
+
+```text
+src/AgenticAI.Api/
+  Application/Chat/         service, messages, options, typed LLM exceptions
+  Contracts/Chat/           HTTP DTOs and limits
+  Controllers/              health and chat endpoints
+  DI/                       validated options and provider registration
+  ErrorHandling/            HTTP error catalog and handlers
+  Infrastructure/Ollama/    provider mapping, wire validation, transport
+  Infrastructure/Reliability/  deadline and retry decorators
+  Options/                  server configuration
+tests/AgenticAI.Api.Tests/  unit, integration, transport and regression tests
+tests/experiments/          streaming/reliability/cancellation + OllamaFaultServer
+tests/k6/                   generation options experiments
+scripts/github/             repository workflow automation
+docs/research/              research, reproduction, raw and derived evidence
+docs/cheatsheets/            reusable engineering notes
+```
+
+## Проверка реализации
+
+- Unit- и HTTP integration-тесты используют `FakeChatClient` для изоляции Application и API-контрактов.
+- Управляемый `HttpMessageHandler` и зависающие потоки проверяют реальный адаптер Ollama, Cancellation, ошибки протокола, Retry и освобождение ресурсов.
+- `ReliabilityApiFactory` подменяет keyed transport провайдера, сохраняя реальный DI Pipeline приложения. Регресс из 28 сценариев дополнительно повторён трижды.
+- External Fault Injection использует отдельный loopback HTTP-сервис `tests/experiments/OllamaFaultServer`, PowerShell harnesses и эксперименты с реальной Ollama. Fault Server не является runtime-зависимостью API.
+
+Исторические доказательства храним отдельно от новых измерений. Для 14 исходных отчётов Reliability сохраняем точные байты, включая исходный CRLF; локальный `.gitattributes` в evidence отключает текстовую нормализацию `reliability-*.json`, чтобы SHA256 манифеста совпадали после Git checkout.
+
 ### Соглашения по тестированию
 
-Используем AAA (Arrange–Act–Assert). Простые `[Theory]` с количеством коротких сценариев до пяти оставляем в `InlineData`. Объёмные и сложные сценарии выносим в специализированные классы `TestData` с типизированным `TheoryData` и `ClassData` (например, `TestData/Chat/InvalidConversationRequestData.cs`). Для генерируемых наборов при необходимости используем `MemberData`. Тестовые данные должны быть явными и детерминированными. Автоматические тесты используют `FakeChatClient`; качество генерации реальной модели оценивается отдельно.
+Используем AAA (Arrange–Act–Assert). Простые `[Theory]` с количеством коротких сценариев до пяти оставляем в `InlineData`. Объёмные и сложные сценарии выносим в специализированные классы `TestData` с типизированным `TheoryData` и `ClassData` (например, `TestData/Chat/InvalidConversationRequestData.cs`). Для генерируемых наборов при необходимости используем `MemberData`. Тестовые данные должны быть явными и детерминированными. Для обычной отмены тестов используем `TestContext.Current.CancellationToken`; независимый ограниченный по времени cleanup может использовать отдельный токен. Качество генерации реальной модели оценивается отдельно.
 
 ## Настройка рабочей станции
 
@@ -192,14 +347,14 @@ gh --version
 gh auth login
 ```
 
-В мастере выберите `GitHub.com`, `HTTPS` и `Login with a web browser`. После входа в браузере настройте Git на использование учётных данных GitHub CLI и проверьте сессию:
+В мастере выберите `GitHub.com`, `HTTPS` и `Login with a web browser`. После входа в браузере проверьте сессию GitHub CLI. Если Git Credential Manager уже настроен для Git HTTPS на Windows, сохраните его:
 
 ```powershell
-gh auth setup-git
 gh auth status
+git config --show-origin --get-all credential.helper
 ```
 
-Из корня репозитория проверьте удалённый remote:
+Авторизация `gh` и учётные данные Git HTTPS — разные механизмы. Не вызывайте `gh auth setup-git` только ради работы скриптов: команда может изменить текущую конфигурацию credential helper. Из корня репозитория проверьте удалённый remote:
 
 ```powershell
 gh repo view --json nameWithOwner,url,isPrivate
@@ -248,9 +403,9 @@ Unblock-File -Path .\scripts\github\Initialize-GitHubMetadata.ps1
 .\scripts\github\Initialize-GitHubMetadata.ps1
 ```
 
-## Локальная AI-инфраструктура
+## Локальная AI-инфраструктура и конфигурация
 
-Inference Host — отдельный компьютер с Ollama. Провайдер уже подключён через `IChatClient` и `OllamaApiClient`; настройки находятся в секции `AI:Ollama` файла `appsettings.json`:
+Конфигурация по умолчанию рассчитана на API и Ollama на одном ПК. Для отдельного inference host используем доступный адрес в LAN вместо loopback. В `appsettings.json` находятся несекретные серверные настройки:
 
 ```json
 {
@@ -259,26 +414,50 @@ Inference Host — отдельный компьютер с Ollama. Провай
       "Endpoint": "http://127.0.0.1:11434",
       "Model": "qwen2.5:3b",
       "ContextLength": 4096
+    },
+    "Reliability": {
+      "RequestTimeoutSeconds": 180,
+      "ConnectTimeoutSeconds": 5,
+      "MaxRetries": 1,
+      "RetryDelayMilliseconds": 250
     }
   }
 }
 ```
 
-Если API и Ollama работают на разных компьютерах, переопределяй адрес и модель переменными окружения:
+| Параметр | Default | Диапазон включительно |
+|---|---:|---:|
+| `AI:Ollama:ContextLength` | 4096 | 1024–32768 |
+| `AI:Reliability:RequestTimeoutSeconds` | 180 | 1–900 |
+| `AI:Reliability:ConnectTimeoutSeconds` | 5 | 1–60 |
+| `AI:Reliability:MaxRetries` | 1 | 0–2 |
+| `AI:Reliability:RetryDelayMilliseconds` | 250 | 1–5000 |
+
+`ConnectTimeoutSeconds` не должен превышать `RequestTimeoutSeconds`. Endpoint — абсолютный HTTP/HTTPS URL; модель непустая. Обе секции валидируются при запуске. `HttpClient.Timeout` отключён; Deadline операции кооперативный и не является точным ограничением полной длительности HTTP-ответа.
+
+Переопределение до запуска API, например:
 
 ```powershell
-$env:AI__Ollama__Endpoint = "http://<inference-host>:11434"
-$env:AI__Ollama__Model = "qwen2.5:3b"
-$env:AI__Ollama__ContextLength = "4096"
+$env:AI__Ollama__Endpoint = 'http://127.0.0.1:11434'
+$env:AI__Ollama__Model = 'qwen2.5:3b'
+$env:AI__Ollama__ContextLength = '4096'
+$env:AI__Reliability__RequestTimeoutSeconds = '180'
+$env:AI__Reliability__ConnectTimeoutSeconds = '5'
+$env:AI__Reliability__MaxRetries = '1'
+$env:AI__Reliability__RetryDelayMilliseconds = '250'
 ```
 
-Endpoint должен быть абсолютным HTTP- или HTTPS-адресом; конфигурация проверяется при запуске приложения. Не зашивать адреса конкретных машин в код. Не добавлять в Git модели, частные датасеты, API-ключи и локальные секреты.
+При изменении зарегистрированного провайдера/модели или Reliability-конфигурации перезапускаем приложение. Аргументы harness с описанием конфигурации не меняют настройки работающего API. Для LAN заменяем endpoint доступным адресом, ограничиваем listener и сетевой доступ доверенными клиентами. Fault Server оставляем на loopback. Секреты храним в User Secrets или подходящем хранилище; не добавляем в Git ключи, пароли и бинарные файлы моделей.
 
-## Ветки
+Историческое окружение исследования: Windows, Ryzen 5 5600, 32 GB RAM, CPU inference, Ollama 0.40.3 и `qwen2.5:3b` (model ID `357c53fb659c`, context 4096 для измерений Reliability). Текущее состояние runner проверяем отдельно (`ollama --version`, `ollama list`, `ollama ps`). Benchmark-сравнение с `qwen3.5:9b` ещё не выполнено.
 
-- `main` — стабильные контрольные точки.
-- `develop` — интеграционная ветка разработки.
-- `feat/*` — отдельные задачи; создаём ветку, связанную с Issue (`gh issue develop <issue> --base develop --name <branch> --checkout`). После merge в `develop` закрываем Issue вручную, если `develop` не является default branch.
+## Работа с репозиторием
+
+`main` — стабильная релизная ветка; `develop` — интеграционная. Реализацию Roadmap обычно ведём в ветке, связанной с Issue, через squash PR в `develop`; после merge закрываем Issue, если целевая ветка не default. См. [правила разработки](CONTRIBUTING.md).
+
+Используем существующий [PowerShell workflow](scripts/github/README.ru.md) из корня репозитория в авторизованной сессии `pwsh`. `Start-RoadmapStage.ps1` подготавливает этап; `New-StageCommit.ps1` валидирует и коммитит явно staged-файлы; `Publish-RoadmapStage.ps1` выполняет Push и создаёт/переиспользует Draft PR; `Complete-RoadmapStage.ps1` выполняет локальные и удалённые проверки и запрашивает подтверждение merge. `Get-RoadmapStageStatus.ps1` показывает фактическое состояние Issue/PR, в том числе из `develop` по номеру Issue.
+
+Скрипты не обходят CI, правила веток и ревью. `New-StageCommit.ps1` требует открытый Issue и рабочую ветку; он не предназначен для произвольного документационного коммита непосредственно в `develop`.
 
 ## CI
 
@@ -286,16 +465,8 @@ GitHub Actions выполняет restore, build и test при push и Pull Req
 
 ## Ближайшие этапы
 
-1. Завершить приёмку `01.4` (Issue #7): проверить изменения документации, Release-регрессию, CI, merge PR и закрытие Issue.
-2. Потоковая выдача ответа и корректная отмена запроса (`01.5`).
-3. Обработка ошибок и повторов (`01.6`), затем baseline benchmark и сравнение моделей (`01.7`).
+- **01.7 — Baseline Benchmark**: сравнить `qwen2.5:3b` и `qwen3.5:9b`, разделить cold/warm/repeated prompt и клиентские метрики доставки текста от метрик inference провайдера. Фиксировать thinking settings там, где они поддерживаются.
+- **00.5 — Переход на .NET 10 LTS** остаётся P0. Выполнить отдельным проверяемым изменением; фиксировать версию платформы/runtime в benchmark и не смешивать baseline неявно.
+- **02 — Structured Output and Classification**, затем tools, agents, workflows и retrieval. Это запланированные возможности, не реализованная функциональность.
 
-Статус закрытия Issue #5 сверяется по GitHub; в исходной дорожной карте приёмка оставалась открытой.
-
-
-## Roadmap и правила разработки
-
-- [Исследование параметров генерации](docs/research/01-generation-options/README.ru.md) — методика, результаты и ментальные модели.
-- [ROADMAP.md](ROADMAP.md) — подробная дорожная карта (EN).
-- [ROADMAP.ru.md](ROADMAP.ru.md) — краткая русская версия.
-- [CONTRIBUTING.md](CONTRIBUTING.md) — Issues, Pull Requests, Conventional Commits, AAA и правила разработки (EN).
+[Ретроспектива и технический долг](ROADMAP.ru.md#ретроспектива-после-016) описывают оставшиеся инженерные задачи.
